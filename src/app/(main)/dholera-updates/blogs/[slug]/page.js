@@ -11,6 +11,7 @@ import { getblogs, getNews, getBlogBySlug } from "@/sanity/lib/api";
 import LeadFormSlug from "../../latest-updates/[slug]/LeadForm";
 import LeadFormBlock from "@/app/(main)/components/blog/LeadFormBlock";
 import SchemaMarkup from "../SchemaMarkup";
+import { createBlogMetadata } from "../blogMetadata";
 import SocialShare from "../../../components/blog/SocialShare";
 import TableOfContents from "../../../components/blog/TableOfContents.jsx";
 import BlogDates from "../../../components/blog/BlogDates";
@@ -910,18 +911,12 @@ function BreadcrumbChevron() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const post = await getBlogPost(slug);
+  if (!slug) notFound();
 
-  return {
-    title: post?.metaTitle,
-    description: post?.metaDescription,
-    keywords: post?.keywords,
-    alternates: {
-      canonical: `https://www.dholeratimes.com${BLOGS_PATH}/${slug}`,
-    },
-    robots: "index, follow",
-    authors: [{ name: "Dholera Times" }],
-  };
+  const post = await getBlogPost(slug);
+  if (!post) notFound();
+
+  return createBlogMetadata(post, slug);
 }
 
 /* BLOG DETAIL PAGE*/

@@ -1,9 +1,12 @@
 import { urlFor } from "@/sanity/lib/image";
 import { resolveBlogDates } from "@/lib/blogDates";
+import { getBlogSeo } from "./blogMetadata";
 
 // Latest Update Schema Markup Component
 const SchemaMarkup = ({ post, relatedBlog = [] }) => {
   if (!post) return null;
+
+  const { description } = getBlogSeo(post);
 
   // Helper function to extract plain text from Portable Text
   const extractPlainText = (portableText) => {
@@ -58,7 +61,7 @@ const SchemaMarkup = ({ post, relatedBlog = [] }) => {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": post.title,
-    "description": post.description || extractPlainText(post.body),
+    "description": description,
     "url": postUrl,
     "datePublished": publishedDate,
     "dateModified": modifiedDate,
@@ -266,38 +269,6 @@ const SchemaMarkup = ({ post, relatedBlog = [] }) => {
         }}
       />
       
-      {/* Additional meta tags for better SEO */}
-      <meta name="description" content={post.description || extractPlainText(post.body)} />
-      <meta name="keywords" content={post.tags?.join(", ") || ""} />
-      <meta name="author" content="Dholera Times" />
-      
-      {/* Open Graph meta tags */}
-      <meta property="og:type" content="article" />
-      <meta property="og:title" content={post.title} />
-      <meta property="og:description" content={post.description || extractPlainText(post.body)} />
-      <meta property="og:url" content={postUrl} />
-      <meta property="og:site_name" content="Dholera Times" />
-      {post.mainImage && (
-        <meta property="og:image" content={urlFor(post.mainImage).width(1200).height(630).url()} />
-      )}
-      {publishedDate && (
-        <meta property="article:published_time" content={publishedDate} />
-      )}
-      {modifiedDate && (
-        <meta property="article:modified_time" content={modifiedDate} />
-      )}
-      {post.tags && post.tags.map(tag => (
-        <meta key={tag} property="article:tag" content={tag} />
-      ))}
-      
-      {/* Twitter Card meta tags */}
-      <meta name="x:card" content="summary_large_image" />
-      <meta name="x:title" content={post.title} />
-      <meta name="x:description" content={post.description || extractPlainText(post.body)} />
-      {post.mainImage && (
-        <meta name="x:image" content={urlFor(post.mainImage).width(1200).height(630).url()} />
-      )}
-      <meta name="x:site" content="@dholeratimes" /> {/* Replace with your Twitter handle */}
     </>
   );
 };
