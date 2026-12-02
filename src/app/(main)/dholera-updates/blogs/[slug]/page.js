@@ -1,4 +1,4 @@
-import { PortableText } from "@portabletext/react";
+import ArticleContent from "../../../components/blog/ArticleContent";
 import { resolveRetiredHref } from "@/lib/retiredRoutes.mjs";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
@@ -16,7 +16,6 @@ import SocialShare from "../../../components/blog/SocialShare";
 import TableOfContents from "../../../components/blog/TableOfContents.jsx";
 import BlogDates from "../../../components/blog/BlogDates";
 import SanityImage from "../../../components/blog/SanityImage";
-import BlogReadMore from "./BlogReadMore";
 import { removeBlogBodyDateBlocks } from "@/lib/blogDates";
 import {
   createTableOfContents,
@@ -1001,7 +1000,7 @@ export default async function BlogDetail({ params }) {
 
       {/* ARTICLE LAYOUT*/}
 
-      <main className="mx-auto max-w-7xl px-4 py-5">
+      <main className="mx-auto max-w-7xl px-2 py-5">
         <div className="flex flex-col gap-10 lg:flex-row">
           <article className="lg:w-2/3">
             {/* BREADCRUMBS*/}
@@ -1193,15 +1192,14 @@ export default async function BlogDetail({ params }) {
             <div
               className="
                 rounded-xl border border-gray-200
-                bg-white px-8 pb-8 pt-4 leading-5 text-black shadow-2xl sm:pt-6
+                bg-white px-4 pb-8 pt-4 leading-5 text-black shadow-2xl sm:pt-6
               "
             >
-              <BlogReadMore key={slug}>
-                <PortableText
-                  value={articleBody}
-                  components={components}
-                />
-              </BlogReadMore>
+              <ArticleContent
+                key={slug}
+                value={articleBody}
+                components={components}
+              />
 
               {/* RELATED TOPICS*/}
 

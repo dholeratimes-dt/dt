@@ -1,4 +1,4 @@
-import { PortableText } from "@portabletext/react";
+import ArticleContent from "../../../components/blog/ArticleContent";
 import { resolveRetiredHref } from "@/lib/retiredRoutes.mjs";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
@@ -18,7 +18,6 @@ import SocialShare from "../../../components/blog/SocialShare";
 import TableOfContents from "../../../components/blog/TableOfContents.jsx";
 import BlogDates from "../../../components/blog/BlogDates";
 import NewsDate from "../NewsDate";
-import BlogReadMore from "../../blogs/[slug]/BlogReadMore";
 import { removeBlogBodyDateBlocks } from "@/lib/blogDates";
 import {
   createTableOfContents,
@@ -735,10 +734,12 @@ export default async function BlogDetail({ params }) {
                 )}
                 <TableOfContents items={headingTree} />
                 {/* Content */}
-                <div className="bg-white rounded-xl shadow-2xl text-black leading-5 shadow-t-2xl px-8 pb-8 pt-4 sm:pt-6 border border-gray-200">
-                  <BlogReadMore key={slug}>
-                    <PortableText value={articleBody} components={components} />
-                  </BlogReadMore>
+                <div className="bg-white rounded-xl shadow-2xl text-black leading-5 shadow-t-2xl px-4 pb-8 pt-4 sm:pt-6 border border-gray-200">
+                  <ArticleContent
+                    key={slug}
+                    value={articleBody}
+                    components={components}
+                  />
 
                   {/* Tags */}
                   {post.tags && post.tags.length > 0 && (
