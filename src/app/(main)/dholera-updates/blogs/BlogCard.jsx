@@ -32,7 +32,18 @@ function getPublicationDate(dateString) {
 
 /* BLOG CARD*/
 
-export default function BlogCard({ post }) {
+const DEFAULT_IMAGE_SIZES = `
+  (max-width: 639px) calc(100vw - 32px),
+  (max-width: 767px) calc(50vw - 28px),
+  (max-width: 1023px) calc(50vw - 76px),
+  calc(25vw - 54px)
+`;
+
+export default function BlogCard({
+  post,
+  imageSizes = DEFAULT_IMAGE_SIZES,
+  basePath = "/dholera-updates/blogs",
+}) {
   if (!post) {
     return null;
   }
@@ -41,8 +52,8 @@ export default function BlogCard({ post }) {
 
   const href =
     slug && slug !== "#"
-      ? `/dholera-updates/blogs/${slug}`
-      : "/dholera-updates/blogs";
+      ? `${basePath}/${slug}`
+      : basePath;
 
   const visibleDate = getVisibleBlogDate(post);
   const publishedDate = getPublicationDate(visibleDate?.dateTime);
@@ -87,12 +98,7 @@ export default function BlogCard({ post }) {
                 "Dholera blog"
               }
               fill
-              sizes="
-                (max-width: 639px) calc(100vw - 32px),
-                (max-width: 767px) calc(50vw - 28px),
-                (max-width: 1023px) calc(50vw - 76px),
-                calc(25vw - 54px)
-              "
+              sizes={imageSizes}
               className="
                 object-cover object-center
                 transition-transform duration-300 ease-out

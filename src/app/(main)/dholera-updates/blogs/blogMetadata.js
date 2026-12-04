@@ -56,10 +56,10 @@ export function getBlogSeo(post, slug = post?.slug?.current || "") {
   return { title, description };
 }
 
-export function createBlogMetadata(post, slug = post.slug.current) {
+export function createBlogMetadata(post, slug = post.slug.current, baseUrl = BLOGS_URL) {
   const { title, description } = getBlogSeo(post, slug);
   const { originalPublicationDate, modificationDate } = resolveBlogDates(post);
-  const url = `${BLOGS_URL}/${encodeURIComponent(slug)}`;
+  const url = `${baseUrl}/${encodeURIComponent(slug)}`;
   const imageUrl = post.ogImage || post.mainImage?.asset?.url;
   const images = imageUrl
     ? [{ url: imageUrl, alt: cleanText(post.mainImage?.alt) || title }]

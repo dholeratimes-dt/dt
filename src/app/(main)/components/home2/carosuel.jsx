@@ -3,6 +3,7 @@ import hero3 from "@/assets/hero/DT-Home-Banner-Web.webp";
 import heroM2 from "@/assets/hero/DT-Home-Banner-Phone2.webp";
 import HeroDesktopFormGate from "./HeroDesktopFormGate";
 
+
 /* RESPONSIVE HERO IMAGE*/
 
 function HeroImage() {

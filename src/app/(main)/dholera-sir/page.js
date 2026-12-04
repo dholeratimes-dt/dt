@@ -16,7 +16,6 @@ import {
 } from "@/sanity/lib/api";
 
 import { urlFor } from "@/sanity/lib/image";
-
 import hero from "@/assets/DholeraSirhero2.webp";
 import heroMobile from "@/assets/DholerSirHeroPhone.webp";
 

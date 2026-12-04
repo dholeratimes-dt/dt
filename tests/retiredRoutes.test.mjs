@@ -35,6 +35,16 @@ const auditedPaths = [
   ["/infopack", "/dholera-sir"],
 ];
 
+test("renamed legal document routes preserve old listing and article links", () => {
+  for (const suffix of ["", "/dholera-plot-plan-pass-document-verification"]) {
+    const result = redirectFor(`/dholera-updates/legal-documentation${suffix}?utm_source=saved-link`);
+    assert.equal(result.rule.permanent, true);
+    assert.equal(result.destination, `/dholera-updates/legal-document${suffix}`);
+    assert.equal(result.query.utm_source, "saved-link");
+    assert.equal(redirectFor(result.destination), undefined, "new legal URLs do not redirect");
+  }
+});
+
 test("all five audited URLs permanently redirect to a final, active route", () => {
   for (const [source, destination] of auditedPaths) {
     const result = redirectFor(`${source}?utm_source=audit&gclid=test`);

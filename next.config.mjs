@@ -21,6 +21,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: "/dholera-updates/legal-documentation/:path*",
+        destination: "/dholera-updates/legal-document/:path*",
+        permanent: true,
+      },
+      {
         source: "/projects/:slug*",
         destination: "/dholera-residential-plots/:slug*",
         permanent: true,

@@ -90,6 +90,14 @@ export default {
       of: [{ type: "reference", to: { type: "category" } }],
     },
     {
+      name: "isLegalDocumentation",
+      title: "Legal Document",
+      type: "boolean",
+      description:
+        "Show this blog on the Legal Document page. Keep the Blog category selected. Enable for new legal guides, or disable to hide a guide from this page.",
+      initialValue: false,
+    },
+    {
       name: "createdAt",
       title: "Published On",
       type: "datetime",

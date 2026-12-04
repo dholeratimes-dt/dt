@@ -122,7 +122,7 @@ function PaginationArrowButton({
 
 /* BLOG PAGINATION*/
 
-export default function BlogGrid({ children }) {
+export default function BlogGrid({ children, label = "Dholera blogs" }) {
   // Cards are rendered by the server. Only pagination needs browser JavaScript.
   const cards = Children.toArray(children);
   const [currentPage, setCurrentPage] = useState(1);
@@ -169,7 +169,7 @@ export default function BlogGrid({ children }) {
   return (
     <section
       ref={listRef}
-      aria-label="Dholera blogs"
+      aria-label={label}
       className="scroll-mt-28 space-y-7 sm:space-y-8"
     >
       {/* BLOG GRID*/}

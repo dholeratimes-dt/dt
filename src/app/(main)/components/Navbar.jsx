@@ -35,12 +35,16 @@ const MAIN_LINKS = [
     path: "/dholera-updates/blogs",
   },
   {
-    title: "Photo Gallery",
-    path: "/gallery/dholera-sir-progress",
+    title: "Legal Document",
+    path: "/dholera-updates/legal-document",
   },
 ];
 
 const MORE = [
+  {
+    title: "Photo Gallery",
+    path: "/gallery/dholera-sir-progress",
+  },
   {
     title: "About Us",
     path: "/about",
@@ -70,9 +74,10 @@ const MAIN_LINK_DELAYS = [
   "delay-[640ms]",
   "delay-[700ms]",
   "delay-[760ms]",
+  "delay-[820ms]",
 ];
 
-const MORE_LINK_DELAYS = ["delay-[820ms]", "delay-[880ms]", "delay-[940ms]"];
+const MORE_LINK_DELAYS = ["delay-[880ms]", "delay-[940ms]", "delay-[1000ms]"];
 
 const MOBILE_MOTION_DURATION = 1000;
 
@@ -218,7 +223,9 @@ function resolveElementTheme(element) {
 
 export default function Navbar({ whatsappNumber = "" }) {
   const pathname = usePathname() || "/";
-  const isBlogRoute = pathname.startsWith("/dholera-updates/blogs");
+  const isBlogRoute =
+    pathname.startsWith("/dholera-updates/blogs") ||
+    pathname.startsWith("/dholera-updates/legal-document");
 
   const uid = useId().replace(/:/g, "");
 

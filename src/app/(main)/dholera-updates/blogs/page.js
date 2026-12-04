@@ -1,15 +1,12 @@
 import { getblogs } from "@/sanity/lib/api";
 import { unstable_cache } from "next/cache";
-import { getImageProps } from "next/image";
 import { getBlogRecency } from "@/lib/blogDates";
+import BlogHero from "../../components/blog/BlogHero";
 
 import BlogCard from "./BlogCard";
 import BlogGrid from "./MobileBlog";
 import TrendingBlogItem from "./TrendingBlog";
 import LeadForm from "../../dholera-sir/LeadForm";
-
-import hero from "@/assets/DTBlogBanner.webp";
-import heroM from "@/assets/DT-Blog-phone.webp";
 
 /* SETTINGS*/
 
@@ -74,67 +71,6 @@ function normalizeUniquePosts(posts) {
     const difference = getBlogRecency(b) - getBlogRecency(a);
     return difference || a.slug.current.localeCompare(b.slug.current);
   });
-}
-
-/* RESPONSIVE HERO*/
-
-function BlogHero() {
-  const {
-    props: desktopImageProps,
-  } = getImageProps({
-    src: hero,
-    alt: "Dholera Smart City Gujarat",
-    sizes: "100vw",
-    quality: 65,
-  });
-
-  const {
-    props: mobileImageProps,
-  } = getImageProps({
-    src: heroM,
-    alt: "Dholera Smart City Gujarat",
-    sizes: "100vw",
-    quality: 65,
-  });
-
-  return (
-    <div className="relative w-full overflow-hidden bg-black">
-      <link
-        rel="preload"
-        as="image"
-        media="(min-width: 768px)"
-        imageSrcSet={desktopImageProps.srcSet}
-        imageSizes="100vw"
-        fetchPriority="high"
-      />
-      <link
-        rel="preload"
-        as="image"
-        media="(max-width: 767.98px)"
-        imageSrcSet={mobileImageProps.srcSet}
-        imageSizes="100vw"
-        fetchPriority="high"
-      />
-      <picture className="block w-full">
-        <source
-          media="(min-width: 768px)"
-          srcSet={desktopImageProps.srcSet}
-          sizes="100vw"
-          width={hero.width}
-          height={hero.height}
-        />
-
-        <img
-          {...mobileImageProps}
-          data-blog-hero=""
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-          className="block h-auto w-full"
-        />
-      </picture>
-    </div>
-  );
 }
 
 /* BLOGS PAGE*/

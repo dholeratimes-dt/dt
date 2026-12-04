@@ -18,6 +18,8 @@ export async function POST(request) {
   revalidateTag("dholera-sir-detail");
   revalidateTag("dholera-sir-project-info");
   revalidatePath("/dholera-updates/blogs");
+  revalidatePath("/dholera-updates/legal-document");
+  revalidatePath("/dholera-updates/legal-document/[slug]", "page");
   revalidatePath("/dholera-updates/blogs/[slug]", "page");
   revalidatePath("/dholera-updates/latest-updates");
   revalidatePath("/dholera-updates/latest-updates/[slug]", "page");

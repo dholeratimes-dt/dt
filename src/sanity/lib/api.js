@@ -1,4 +1,5 @@
 import { client } from "./client";
+import { getBlogRecency } from "../../lib/blogDates";
 
 const site = "dholera-times"
 // Fetch all blog posts
@@ -66,6 +67,54 @@ export async function getblogs(slugOrLimit = null, limit = null) {
     perspective: "published",
   });
   return posts;
+}
+
+// Existing guides are included without changing published CMS documents.
+// An explicit CMS switch overrides this seed list for inclusion or removal.
+const LEGAL_DOCUMENTATION_SLUGS = [
+  "dholera-plot-plan-pass-document-verification",
+  "property-card-online-verification",
+  "dholera-na-noc-documents-verification",
+  "dholera-plot-sale-deed-verification",
+  "dholera-plot-document-verification-guide",
+];
+
+export async function getLegalDocumentationBlogs() {
+  const posts = await client.fetch(`*[
+    _type == "post" && site == $site && "Blog" in categories[]->title
+    && author->name == "Dholera Times" && defined(slug.current)
+    && coalesce(isLegalDocumentation, slug.current in $legalSlugs)
+    && !(_id in path("drafts.**")) && !(_id in path("versions.**"))
+  ] {
+    _id, title, slug, mainImage,
+    createdAt, publishedAt, _createdAt, _updatedAt,
+    "noIndex": coalesce(seo.noIndex, noIndex, false)
+  }`, { site, legalSlugs: LEGAL_DOCUMENTATION_SLUGS }, {
+    cache: "no-store",
+    useCdn: false,
+    perspective: "published",
+  });
+
+  const bySlug = new Map();
+  for (const post of posts) {
+    const slug = post.slug?.current?.trim();
+    if (!slug || slug === "#") continue;
+    const existing = bySlug.get(slug);
+    if (!existing || getBlogRecency(post) > getBlogRecency(existing)) {
+      bySlug.set(slug, post);
+    }
+  }
+
+  const guideOrder = (post) => {
+    const index = LEGAL_DOCUMENTATION_SLUGS.indexOf(post.slug.current);
+    return index < 0 ? LEGAL_DOCUMENTATION_SLUGS.length : index;
+  };
+
+  return [...bySlug.values()].sort((a, b) =>
+    guideOrder(a) - guideOrder(b) ||
+    getBlogRecency(b) - getBlogRecency(a) ||
+    a.slug.current.localeCompare(b.slug.current),
+  );
 }
 
 /* News */

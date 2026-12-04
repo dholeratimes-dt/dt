@@ -29,7 +29,6 @@ import {
 
 // import nri from "@/assets/nri-hero.webp";
 import HeroNRI from "@/assets/NRIGuideHero.webp";
-
 import HeroPhonNRI from "@/assets/DTNRIPhoneView.webp";
 
 

@@ -3,7 +3,13 @@ import { resolveBlogDates } from "@/lib/blogDates";
 import { getBlogSeo } from "./blogMetadata";
 
 // Latest Update Schema Markup Component
-const SchemaMarkup = ({ post, relatedBlog = [] }) => {
+const SchemaMarkup = ({
+  post,
+  relatedBlog = [],
+  sectionPath = "/dholera-updates/blogs",
+  sectionTitle,
+  relatedPath = "/dholera-updates/blogs",
+}) => {
   if (!post) return null;
 
   const { description } = getBlogSeo(post);
@@ -49,8 +55,9 @@ const SchemaMarkup = ({ post, relatedBlog = [] }) => {
     return images;
   };
 
-  const baseUrl = "https://dholeratimes.com"; // Replace with your actual domain
-  const postUrl = `${baseUrl}/dholera-updates/blogs/${post.slug.current}`;
+  const baseUrl = sectionTitle ? "https://www.dholeratimes.com" : "https://dholeratimes.com";
+  const collectionUrl = `${baseUrl}${sectionPath}`;
+  const postUrl = `${collectionUrl}/${post.slug.current}`;
   const {
     originalPublicationDate: publishedDate,
     modificationDate: modifiedDate,
@@ -91,14 +98,14 @@ const SchemaMarkup = ({ post, relatedBlog = [] }) => {
       "@type": "WebPage",
       "@id": postUrl
     },
-    "articleSection": post.categories?.length > 0 ? post.categories[0].title : "Latest Update",
+    "articleSection": sectionTitle || (post.categories?.length > 0 ? post.categories[0].title : "Latest Update"),
     "articleBody": extractPlainText(post.body),
     "inLanguage": "en-US", // Adjust based on your content language
     "isAccessibleForFree": true,
     "isPartOf": {
-      "@type": "Latest Update",
-      "name": "Dholera Times Latest Update", // Replace with your Latest Update name
-      "url": `${baseUrl}/dholera-updates/blogs`
+      "@type": sectionTitle ? "CollectionPage" : "Latest Update",
+      "name": sectionTitle || "Dholera Times Latest Update",
+      "url": collectionUrl
     }
   };
 
@@ -167,8 +174,8 @@ const SchemaMarkup = ({ post, relatedBlog = [] }) => {
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "Dholera Times Latest Update",
-    "url": `${baseUrl}/dholera-updates/blogs`,
+    "name": sectionTitle || "Dholera Times Latest Update",
+    "url": collectionUrl,
     "publisher": {
       "@type": "Organization",
       "name": "Dholera Times",
@@ -198,8 +205,8 @@ const SchemaMarkup = ({ post, relatedBlog = [] }) => {
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Latest Updates",
-        "item": `${baseUrl}/dholera-updates/blogs`
+        "name": sectionTitle || "Latest Updates",
+        "item": collectionUrl
       },
       {
         "@type": "ListItem",
@@ -249,7 +256,7 @@ const SchemaMarkup = ({ post, relatedBlog = [] }) => {
         "item": {
           "@type": "BlogPosting",
           "headline": post.title,
-          "url": `${baseUrl}/dholera-updates/blogs/${post.slug.current}`,
+          "url": `${baseUrl}${relatedPath}/${post.slug.current}`,
           "description": post.description,
           "image": post.mainImage ? urlFor(post.mainImage).width(400).height(250).url() : undefined,
           "datePublished": post.createdAt

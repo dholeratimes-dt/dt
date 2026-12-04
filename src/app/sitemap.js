@@ -2,6 +2,10 @@
 
 import { client } from "@/sanity/lib/client";
 import { resolveBlogDates } from "@/lib/blogDates";
+import {
+  LEGAL_DOCUMENT_PATH,
+  getLegalDocumentationPosts,
+} from "@/sanity/lib/legalDocumentation";
 
 const BASE_URL = "https://www.dholeratimes.com";
 
@@ -12,7 +16,7 @@ const SANITY_OPTIONS = {
 };
 
 export default async function sitemap() {
-  const [blogs, updates, aboutDholera, redirects] = await Promise.all([
+  const [blogs, updates, aboutDholera, redirects, legalPosts] = await Promise.all([
 
     client.fetch(
       `
@@ -89,6 +93,7 @@ export default async function sitemap() {
       {},
       SANITY_OPTIONS
     ),
+    getLegalDocumentationPosts(),
   ]);
 
   const staticPages = [
@@ -117,6 +122,11 @@ export default async function sitemap() {
 
     {
       url: `${BASE_URL}/dholera-updates/blogs`,
+      priority: 0.8,
+      changeFrequency: "daily",
+    },
+    {
+      url: `${BASE_URL}${LEGAL_DOCUMENT_PATH}`,
       priority: 0.8,
       changeFrequency: "daily",
     },
@@ -159,6 +169,13 @@ export default async function sitemap() {
     priority: 0.7,
   }));
 
+  const legalUrls = legalPosts.filter((post) => !post.noIndex).map((post) => ({
+    url: `${BASE_URL}${LEGAL_DOCUMENT_PATH}/${post.slug.current}`,
+    lastModified: resolveBlogDates(post).modificationDate,
+    changeFrequency: "daily",
+    priority: 0.8,
+  }));
+
   const aboutDholeraUrls = aboutDholera.map((post) => ({
     url: `${BASE_URL}/dholera-sir/${post.slug}`,
     lastModified: post._updatedAt,
@@ -173,6 +190,7 @@ export default async function sitemap() {
     ...staticPages,
     ...updateUrls,
     ...blogUrls,
+    ...legalUrls,
     ...aboutDholeraUrls,
   ].filter(({ url }) => !redirectSources.has(new URL(url).pathname));
 }
