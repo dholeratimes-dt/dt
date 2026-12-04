@@ -153,18 +153,18 @@ const documents = [
       "A legal document that proves ownership of the property has been transferred from the seller to the buyer.",
     icon: MapPin,
   },
-{
-  title: "NA (Non-Agricultural Permission)",
-  description:
-    "Government approval to use agricultural land for residential, commercial, or other non-agricultural purposes.",
-  icon: Map,
-},
-{
-  title: "NOC (No Objection Certificate)",
-  description:
-    "Approval or clearance from the relevant authority confirming there is no objection to the proposed use or transaction.",
-  icon: ClipboardCheck,
-},
+  {
+    title: "NA (Non-Agricultural Permission)",
+    description:
+      "Government approval to use agricultural land for residential, commercial, or other non-agricultural purposes.",
+    icon: Map,
+  },
+  {
+    title: "NOC (No Objection Certificate)",
+    description:
+      "Approval or clearance from the relevant authority confirming there is no objection to the proposed use or transaction.",
+    icon: ClipboardCheck,
+  },
   {
     title: "Property Card",
     description:
@@ -884,7 +884,7 @@ export default function NRIInvestmentGuide() {
                   duration-200
 
                   hover:-translate-y-0.5
-                  hover:bg-[#d81839]
+                  hover:bg-[#EF9500]/90
 
                   sm:text-[15px]
 
@@ -2578,7 +2578,7 @@ export default function NRIInvestmentGuide() {
             duration-200
 
             hover:-translate-y-0.5
-            hover:bg-[#d81839]
+            hover:bg-[#EF9500]
 
             sm:text-[15px]
 

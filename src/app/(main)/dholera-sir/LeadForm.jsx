@@ -669,7 +669,7 @@ export default function LeadForm({
                 duration-200
 
                 hover:-translate-y-0.5
-                hover:bg-[#d81839]
+                hover:bg-[#EF9500]
                 hover:shadow-[0_12px_28px_rgba(255,160,0,0.25)]
 
                 active:translate-y-0
@@ -914,7 +914,7 @@ export default function LeadForm({
                 duration-200
 
                 hover:-translate-y-0.5
-                hover:bg-[#d81839]
+                hover:bg-[#EF9500]
                 hover:shadow-[0_12px_28px_rgba(255,160,0,0.25)]
 
                 active:translate-y-0

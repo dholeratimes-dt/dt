@@ -1148,7 +1148,7 @@ export default function ContactPage() {
                 duration-200
 
                 hover:-translate-y-0.5
-                hover:bg-[#d81839]
+                hover:bg-[#EF9500]
 
                 sm:text-[15px]
 

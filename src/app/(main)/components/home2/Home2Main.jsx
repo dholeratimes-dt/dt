@@ -34,48 +34,6 @@ const faqItems  = [
 ];
 
 
-
-export async function generateMetadata() {
-  return {
-    title: "Dholera Smart City News, Updates & Investment | Dholera Times",
-    description: "Get the latest Dholera Smart City news, project updates, infrastructure developments, semiconductor investments, real estate insights and plot investment guides with Dholera Times",
-    keywords: [
-      "Dholera Smart City",
-      "Dholera Smart City news",
-      "Dholera news",
-      "Dholera latest updates",
-      "Dholera SIR updates",
-      "Dholera development",
-      "Dholera investment insights",
-    ],
-    alternates: {
-      canonical: "https://www.dholeratimes.com/",
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
-    authors: [
-      {
-        name: "Dholera Times",
-      },
-    ],
-    openGraph: {
-      title:"Dholera Times | Dholera Smart City News, Updates & Investment Insights",
-      description:"Follow Dholera Smart City news, Dholera SIR development updates, infrastructure progress, industry announcements and investment insights with Dholera Times.",
-      url: "https://www.dholeratimes.com/",
-      siteName: "Dholera Times",
-      type: "website",
-    },
-
-    twitter: {
-      card: "summary_large_image",
-      title:"Dholera Times | Dholera Smart City News, Updates & Investment Insights",
-      description:"Follow Dholera Smart City news, Dholera SIR development updates, infrastructure progress, industry announcements and investment insights with Dholera Times.",
-    },
-  };
-}
-
 export default function Home2Main() {
   return (
     <div data-home-page className="contents">

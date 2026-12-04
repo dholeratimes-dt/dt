@@ -526,7 +526,7 @@ export default function HeroForm({
             enabled:cursor-pointer
 
             enabled:hover:-translate-y-0.5
-            enabled:hover:bg-[#D81839]
+            enabled:hover:bg-[#EF9500]
             enabled:hover:shadow-[0_12px_26px_-14px_rgb(var(--brand-accent,255_160_0)/0.70)]
 
             active:translate-y-0
