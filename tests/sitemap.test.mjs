@@ -101,17 +101,30 @@ test("new CMS redirect sources are excluded automatically, including temporary r
   assert.ok(pages.some(({ url }) => url.endsWith("/future-moved-post-followup")));
 });
 
-test("legal articles get separate URLs while existing blog URLs remain available", async () => {
+test("legal articles appear once at their canonical URL and unrelated blogs stay unchanged", async () => {
   const { pages } = await generate({
-    blogs: [post("legal-guide")],
+    blogs: [post("legal-guide"), post("hidden-guide"), post("ordinary-blog")],
     legalPosts: [
       { ...post("legal-guide"), slug: { current: "legal-guide" } },
       { ...post("hidden-guide"), slug: { current: "hidden-guide" }, noIndex: true },
     ],
   });
   assert.ok(pages.some(({ url }) => url === `${base}/dholera-updates/legal-document/legal-guide`));
-  assert.ok(pages.some(({ url }) => url === `${base}/dholera-updates/blogs/legal-guide`));
+  assert.ok(!pages.some(({ url }) => url === `${base}/dholera-updates/blogs/legal-guide`));
+  assert.equal(pages.filter(({ url }) => url.endsWith("/legal-guide")).length, 1);
+  assert.deepEqual(pages.find(({ url }) => url.endsWith("/ordinary-blog")), {
+    url: `${base}/dholera-updates/blogs/ordinary-blog`,
+    lastModified: resolveBlogDates(post("ordinary-blog")).modificationDate,
+    changeFrequency: "daily",
+    priority: 0.8,
+  });
   assert.ok(!pages.some(({ url }) => url.endsWith("/hidden-guide")));
+});
+
+test("guides removed from the legal collection keep their original blog URL", async () => {
+  const { pages } = await generate({ blogs: [post("removed-legal-guide")] });
+  assert.ok(pages.some(({ url }) => url === `${base}/dholera-updates/blogs/removed-legal-guide`));
+  assert.ok(!pages.some(({ url }) => url === `${base}/dholera-updates/legal-document/removed-legal-guide`));
 });
 
 test("sitemap queries stay scoped to this site, preserve noindex exclusions and cache for 60 seconds", async () => {

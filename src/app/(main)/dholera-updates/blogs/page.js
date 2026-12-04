@@ -1,6 +1,10 @@
 import { getblogs } from "@/sanity/lib/api";
 import { unstable_cache } from "next/cache";
 import { getBlogRecency } from "@/lib/blogDates";
+import {
+  LEGAL_DOCUMENT_PATH,
+  getLegalDocumentationPosts,
+} from "@/sanity/lib/legalDocumentation";
 import BlogHero from "../../components/blog/BlogHero";
 
 import BlogCard from "./BlogCard";
@@ -77,11 +81,16 @@ function normalizeUniquePosts(posts) {
 
 export default async function BlogsPage() {
   let posts = [];
+  let legalSlugs = new Set();
 
   try {
-    const postsData = await getCachedBlogs();
+    const [postsData, legalPosts] = await Promise.all([
+      getCachedBlogs(),
+      getLegalDocumentationPosts(),
+    ]);
 
     posts = normalizeUniquePosts(postsData);
+    legalSlugs = new Set(legalPosts.map((post) => post.slug.current));
   } catch (error) {
     console.error("Error fetching blog posts:", error);
   }
@@ -119,6 +128,10 @@ export default async function BlogsPage() {
                 <BlogCard
                   key={post._id}
                   post={post}
+                  basePath={
+                    legalSlugs.has(post.slug.current) ? LEGAL_DOCUMENT_PATH : undefined
+                  }
+                  prefetch={legalSlugs.has(post.slug.current)}
                 />
               ))}
             </BlogGrid>
@@ -174,6 +187,10 @@ export default async function BlogsPage() {
                   <TrendingBlogItem
                     key={post._id}
                     post={post}
+                    basePath={
+                      legalSlugs.has(post.slug.current) ? LEGAL_DOCUMENT_PATH : undefined
+                    }
+                    prefetch={legalSlugs.has(post.slug.current)}
                   />
                 ))}
               </div>

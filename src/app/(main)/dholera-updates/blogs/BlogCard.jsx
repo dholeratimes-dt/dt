@@ -43,6 +43,7 @@ export default function BlogCard({
   post,
   imageSizes = DEFAULT_IMAGE_SIZES,
   basePath = "/dholera-updates/blogs",
+  prefetch = false,
 }) {
   if (!post) {
     return null;
@@ -72,7 +73,7 @@ export default function BlogCard({
     >
       <Link
         href={href}
-        prefetch={false}
+        prefetch={prefetch}
         className="
           flex h-full min-w-0 flex-col rounded-[inherit]
           focus-visible:outline-none focus-visible:ring-2

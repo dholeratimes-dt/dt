@@ -125,7 +125,7 @@ const { code: routeCode } = transformSync(
   },
 );
 
-function loadMetadataRoute(post) {
+function loadMetadataRoute(post, legalPosts = []) {
   const slugs = [];
   const routeModule = { exports: {} };
   vm.runInNewContext(routeCode, {
@@ -134,7 +134,14 @@ function loadMetadataRoute(post) {
     require(name) {
       if (name === "react") return { cache: (fn) => fn };
       if (name === "next/cache") return { unstable_cache: (fn) => fn };
-      if (name === "next/navigation") return { notFound() { throw new Error("NEXT_HTTP_ERROR_FALLBACK;404"); } };
+      if (name === "next/navigation") return {
+        notFound() { throw new Error("NEXT_HTTP_ERROR_FALLBACK;404"); },
+        permanentRedirect(path) { throw new Error(`NEXT_REDIRECT;replace;${path};308;`); },
+      };
+      if (name === "@/sanity/lib/legalDocumentation") return {
+        LEGAL_DOCUMENT_PATH: "/dholera-updates/legal-document",
+        getLegalDocumentationPosts: async () => legalPosts,
+      };
       if (name === "../blogMetadata") return { createBlogMetadata };
       if (name === "@/sanity/lib/api") return {
         getBlogBySlug: async (slug) => { slugs.push(slug); return post; },
@@ -142,8 +149,29 @@ function loadMetadataRoute(post) {
       return {};
     },
   });
-  return { generateMetadata: routeModule.exports.generateMetadata, slugs };
+  return { ...routeModule.exports, slugs };
 }
+
+test("both blog rendering and metadata permanently redirect selected legal guides before loading duplicate content", async () => {
+  const legalSlugs = [
+    "dholera-plot-plan-pass-document-verification",
+    "property-card-online-verification",
+    "dholera-na-noc-documents-verification",
+    "dholera-plot-sale-deed-verification",
+    "dholera-plot-document-verification-guide",
+    "new-cms-legal-guide",
+  ];
+  const route = loadMetadataRoute({ title: "Legal guide" },
+    legalSlugs.map((slug) => ({ slug: { current: slug } })));
+  for (const slug of legalSlugs) {
+    for (const render of [route.generateMetadata, route.default]) {
+      await assert.rejects(render({ params: Promise.resolve({ slug }) }), {
+        message: `NEXT_REDIRECT;replace;/dholera-updates/legal-document/${slug};308;`,
+      });
+    }
+  }
+  assert.deepEqual(route.slugs, [], "redirects must not fetch or render a duplicate article");
+});
 
 test("the route resolves async params and uses its existing article fetch for SEO", async () => {
   const { generateMetadata, slugs } = loadMetadataRoute({

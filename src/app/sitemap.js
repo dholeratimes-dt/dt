@@ -150,7 +150,8 @@ export default async function sitemap() {
     },
   ];
 
-  const blogUrls = blogs.map((post) => {
+  const legalSlugs = new Set(legalPosts.map((post) => post.slug.current));
+  const blogUrls = blogs.filter((post) => !legalSlugs.has(post.slug)).map((post) => {
     const { modificationDate } = resolveBlogDates(post);
 
     return {

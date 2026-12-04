@@ -45,15 +45,19 @@ import { getVisibleBlogDate } from "@/lib/blogDates";
 /* ============================================================
    TRENDING BLOG ITEM
 ============================================================ */
-export default function TrendingBlogItem({ post }) {
+export default function TrendingBlogItem({
+  post,
+  basePath = "/dholera-updates/blogs",
+  prefetch = false,
+}) {
   if (!post) return null;
 
   const slug = post.slug?.current;
 
   const href =
     slug && slug !== "#"
-      ? `/dholera-updates/blogs/${slug}`
-      : "/dholera-updates/blogs";
+      ? `${basePath}/${slug}`
+      : basePath;
 
   const visibleDate = getVisibleBlogDate(post);
 
@@ -74,7 +78,7 @@ export default function TrendingBlogItem({ post }) {
     >
       <Link
         href={href}
-        prefetch={false}
+        prefetch={prefetch}
         className="
           group
 

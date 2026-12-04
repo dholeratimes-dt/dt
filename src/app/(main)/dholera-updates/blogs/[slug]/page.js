@@ -1,8 +1,12 @@
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getblogs, getNews, getBlogBySlug } from "@/sanity/lib/api";
+import {
+  LEGAL_DOCUMENT_PATH,
+  getLegalDocumentationPosts,
+} from "@/sanity/lib/legalDocumentation";
 import { createBlogMetadata } from "../blogMetadata";
 import BlogArticle from "../../../components/blog/BlogArticle";
 
@@ -30,6 +34,15 @@ const getCachedBlogBySlug = unstable_cache(
 
 const getBlogPost = cache((slug) => getCachedBlogBySlug(slug));
 
+// Legal guides have one public article URL, using the same collection as
+// the legal document listing and detail route (including CMS overrides).
+const redirectLegalDocument = cache(async (slug) => {
+  const posts = await getLegalDocumentationPosts();
+  if (posts.some((post) => post.slug.current === slug)) {
+    permanentRedirect(`${LEGAL_DOCUMENT_PATH}/${encodeURIComponent(slug)}`);
+  }
+});
+
 const getCachedTrendingBlogs = unstable_cache(
   async (slug) => getblogs(slug, 5),
   ["dholera-blog-trending-v3"],
@@ -54,6 +67,8 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   if (!slug) notFound();
 
+  await redirectLegalDocument(slug);
+
   const post = await getBlogPost(slug);
   if (!post) notFound();
 
@@ -66,6 +81,9 @@ export default async function BlogDetail({ params }) {
   const { slug } = await params;
 
   if (!slug) notFound();
+
+  // Keep redirects outside the loading-error handler so Next.js can send 308.
+  await redirectLegalDocument(slug);
 
   let post;
   let trendingBlogs = [];
