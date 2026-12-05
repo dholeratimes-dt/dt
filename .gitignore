@@ -17,6 +17,7 @@
 /.next/
 /.next-perf/
 /tmp/blog-performance/
+/tmp/di/
 /out/
 
 # production

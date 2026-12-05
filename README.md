@@ -20,6 +20,14 @@ You can start editing the page by modifying `app/page.js`. The page auto-updates
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Local cleanup
+
+Stop any local Next.js server before running `npm run clean`. This removes only
+generated output: `.next`, `.next-perf`, `tmp/blog-performance` (local audit
+reports and experiments), and `tmp/di` (temporary audit dependencies).
+Run `npm run build` to regenerate the production build before `npm start`.
+Normal builds keep the Next.js cache; cleanup is an explicit maintenance step.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
