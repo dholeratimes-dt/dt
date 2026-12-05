@@ -12,6 +12,8 @@ const nextConfig = {
   htmlLimitedBots: /.*/,
 
   images: {
+    // Preserve the existing compression levels, including the default of 75.
+    qualities: [50, 60, 65, 68, 70, 72, 75, 90, 95],
     remotePatterns: [
       { protocol: "https", hostname: "cdn.sanity.io" },
     ],

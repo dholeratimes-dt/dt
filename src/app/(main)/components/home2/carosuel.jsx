@@ -34,49 +34,30 @@ function HeroImage() {
     quality: 68,
   });
 
+  // The server-rendered picture is immediately discoverable. Prioritize the
+  // selected source directly so viewport changes cannot leave an unused preload.
   return (
-    <>
-      {/* VIEWPORT-SPECIFIC PRELOADS*/}
-      <link
-        rel="preload"
-        as="image"
+    <picture className="block w-full">
+      <source
         media="(max-width: 767px)"
-        imageSrcSet={mobileSrcSet}
-        imageSizes="100vw"
-        fetchPriority="high"
+        srcSet={mobileSrcSet}
+        sizes="100vw"
+        width={mobileWidth}
+        height={mobileHeight}
       />
-      <link
-        rel="preload"
-        as="image"
-        media="(min-width: 768px)"
-        imageSrcSet={desktopSrcSet}
-        imageSizes="100vw"
+      <img
+        src={desktopSrc}
+        srcSet={desktopSrcSet}
+        sizes="100vw"
+        width={desktopWidth}
+        height={desktopHeight}
+        alt="Dholera Times"
+        loading="eager"
+        decoding="async"
         fetchPriority="high"
+        className="block h-auto w-full"
       />
-
-      {/* SINGLE RESPONSIVE HERO*/}
-      <picture className="block w-full">
-        <source
-          media="(max-width: 767px)"
-          srcSet={mobileSrcSet}
-          sizes="100vw"
-          width={mobileWidth}
-          height={mobileHeight}
-        />
-        <img
-          src={desktopSrc}
-          srcSet={desktopSrcSet}
-          sizes="100vw"
-          width={desktopWidth}
-          height={desktopHeight}
-          alt="Dholera Times"
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-          className="block h-auto w-full"
-        />
-      </picture>
-    </>
+    </picture>
   );
 }
 
