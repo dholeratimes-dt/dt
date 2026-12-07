@@ -1,0 +1,266 @@
+.ribbon {
+  position: relative;
+  isolation: isolate;
+  order: 1;
+  width: 100%;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(105deg, #ff6900 0%, #ff8a00 54%, #ffb800 100%);
+}
+
+.ribbon::before,
+.ribbon::after {
+  position: absolute;
+  z-index: -1;
+  width: 42%;
+  height: 100px;
+  border: 9px solid rgb(255 255 255 / 10%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.ribbon::before {
+  top: -85px;
+  left: -4%;
+  transform: rotate(12deg);
+}
+
+.ribbon::after {
+  right: -10%;
+  bottom: -90px;
+  transform: rotate(-8deg);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 1536px;
+  min-height: 56px;
+  margin-inline: auto;
+  padding: 6px 10px;
+}
+
+.register {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgb(105 60 0 / 15%);
+  color: #17212f;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.register:hover {
+  background: #fff7e5;
+  box-shadow: 0 4px 12px rgb(105 60 0 / 24%);
+}
+
+.register svg {
+  width: 12px;
+  height: 12px;
+}
+
+.register:focus-visible,
+.pause:focus-visible {
+  outline: 2px solid #17212f;
+  outline-offset: 2px;
+}
+
+.viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  min-width: 200%;
+  animation: event-ribbon-scroll 28s linear infinite;
+}
+
+.announcement {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  min-width: 50%;
+  padding-inline: 0 36px;
+  white-space: nowrap;
+}
+
+.eventIcon {
+  width: 25px;
+  height: 25px;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.title strong {
+  color: #fff3ad;
+}
+
+.divider {
+  width: 1px;
+  height: 24px;
+  background: rgb(255 255 255 / 55%);
+}
+
+.date {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pause {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.pause:hover {
+  background: rgb(255 255 255 / 15%);
+}
+
+.ribbon[data-paused="true"] .track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .viewport:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes event-ribbon-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .register {
+    gap: 4px;
+    min-height: 32px;
+    padding-inline: 7px;
+  }
+
+  .register svg {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+@media (min-width: 768px) {
+  .ribbon {
+    order: -1;
+  }
+
+  .inner {
+    gap: 16px;
+    padding-inline: 24px;
+  }
+
+  .register {
+    gap: 10px;
+    min-height: 38px;
+    padding-inline: 22px;
+    font-size: 14px;
+  }
+
+  .register svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .announcement {
+    gap: 22px;
+    padding-inline: 0 48px;
+  }
+
+  .eventIcon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .date {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 12px;
+    padding-block: 10px;
+  }
+
+  .viewport {
+    order: -1;
+    flex-basis: 100%;
+  }
+
+  .track {
+    width: 100%;
+    min-width: 0;
+    animation: none;
+  }
+
+  .announcement {
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    min-width: 0;
+    padding-inline: 0;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .announcement + .announcement,
+  .eventIcon,
+  .divider,
+  .pause {
+    display: none;
+  }
+
+  .register {
+    transition: none;
+  }
+}
