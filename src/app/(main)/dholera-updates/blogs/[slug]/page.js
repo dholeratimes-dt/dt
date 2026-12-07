@@ -35,12 +35,12 @@ const getCachedBlogBySlug = unstable_cache(
 const getBlogPost = cache((slug) => getCachedBlogBySlug(slug));
 
 // Legal guides have one public article URL, using the same collection as
-// the legal document listing and detail route (including CMS overrides).
-const redirectLegalDocument = cache(async (slug) => {
+// the legal document listing and detail route (from the Legal Documents category).
+const getLegalDocumentPath = cache(async (slug) => {
   const posts = await getLegalDocumentationPosts();
-  if (posts.some((post) => post.slug.current === slug)) {
-    permanentRedirect(`${LEGAL_DOCUMENT_PATH}/${encodeURIComponent(slug)}`);
-  }
+  return posts.some((post) => post.slug.current === slug)
+    ? `${LEGAL_DOCUMENT_PATH}/${encodeURIComponent(slug)}`
+    : null;
 });
 
 const getCachedTrendingBlogs = unstable_cache(
@@ -67,7 +67,11 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   if (!slug) notFound();
 
-  await redirectLegalDocument(slug);
+  const legalPath = await getLegalDocumentPath(slug);
+  // The page handles redirects; metadata supplies the final canonical URL.
+  if (legalPath) {
+    return { alternates: { canonical: `https://www.dholeratimes.com${legalPath}` } };
+  }
 
   const post = await getBlogPost(slug);
   if (!post) notFound();
@@ -83,7 +87,8 @@ export default async function BlogDetail({ params }) {
   if (!slug) notFound();
 
   // Keep redirects outside the loading-error handler so Next.js can send 308.
-  await redirectLegalDocument(slug);
+  const legalPath = await getLegalDocumentPath(slug);
+  if (legalPath) permanentRedirect(legalPath);
 
   let post;
   let trendingBlogs = [];

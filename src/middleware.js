@@ -22,8 +22,22 @@ function refreshRedirects() {
   // Concurrent page requests share one CMS request, including on cold starts.
   if (!redirectRefresh) {
     redirectRefresh = client.fetch(
-      `*[_type == "redirect" && site == $site]{ source, destination, permanent }`,
-      { site: SITE_NAME }
+      `[
+        ...*[_type == "redirect" && site == $site]{ source, destination, permanent },
+        ...*[
+          _type == "post" && site == $contentSite
+          && "Legal Documents" in categories[]->title
+          && author->name == "Dholera Times" && defined(slug.current)
+          && slug.current != "" && slug.current != "#"
+          && !(_id in path("drafts.**")) && !(_id in path("versions.**"))
+        ]{
+          "source": "/dholera-updates/blogs/" + slug.current,
+          "destination": "/legal-document/" + slug.current,
+          "statusCode": 308
+        }
+      ]`,
+      { site: SITE_NAME, contentSite: "dholera-times" },
+      { perspective: "published" }
     ).then((redirects) => {
       if (!Array.isArray(redirects)) throw new Error("Invalid redirect data");
       redirectCache = redirects;
@@ -77,7 +91,7 @@ export async function middleware(request, event) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = match.destination;
     return NextResponse.redirect(redirectUrl, {
-      status: match.permanent ? 301 : 302,
+      status: match.statusCode || (match.permanent ? 301 : 302),
     });
   }
 

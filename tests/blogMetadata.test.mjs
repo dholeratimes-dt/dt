@@ -139,7 +139,7 @@ function loadMetadataRoute(post, legalPosts = []) {
         permanentRedirect(path) { throw new Error(`NEXT_REDIRECT;replace;${path};308;`); },
       };
       if (name === "@/sanity/lib/legalDocumentation") return {
-        LEGAL_DOCUMENT_PATH: "/dholera-updates/legal-document",
+        LEGAL_DOCUMENT_PATH: "/legal-document",
         getLegalDocumentationPosts: async () => legalPosts,
       };
       if (name === "../blogMetadata") return { createBlogMetadata };
@@ -152,7 +152,7 @@ function loadMetadataRoute(post, legalPosts = []) {
   return { ...routeModule.exports, slugs };
 }
 
-test("both blog rendering and metadata permanently redirect selected legal guides before loading duplicate content", async () => {
+test("the blog page redirects legal guides once while metadata points to their new canonical", async () => {
   const legalSlugs = [
     "dholera-plot-plan-pass-document-verification",
     "property-card-online-verification",
@@ -164,11 +164,11 @@ test("both blog rendering and metadata permanently redirect selected legal guide
   const route = loadMetadataRoute({ title: "Legal guide" },
     legalSlugs.map((slug) => ({ slug: { current: slug } })));
   for (const slug of legalSlugs) {
-    for (const render of [route.generateMetadata, route.default]) {
-      await assert.rejects(render({ params: Promise.resolve({ slug }) }), {
-        message: `NEXT_REDIRECT;replace;/dholera-updates/legal-document/${slug};308;`,
-      });
-    }
+    const metadata = await route.generateMetadata({ params: Promise.resolve({ slug }) });
+    assert.equal(metadata.alternates.canonical, `https://www.dholeratimes.com/legal-document/${slug}`);
+    await assert.rejects(route.default({ params: Promise.resolve({ slug }) }), {
+      message: `NEXT_REDIRECT;replace;/legal-document/${slug};308;`,
+    });
   }
   assert.deepEqual(route.slugs, [], "redirects must not fetch or render a duplicate article");
 });

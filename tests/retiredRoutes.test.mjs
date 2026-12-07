@@ -35,13 +35,15 @@ const auditedPaths = [
   ["/infopack", "/dholera-sir"],
 ];
 
-test("renamed legal document routes preserve old listing and article links", () => {
-  for (const suffix of ["", "/dholera-plot-plan-pass-document-verification"]) {
-    const result = redirectFor(`/dholera-updates/legal-documentation${suffix}?utm_source=saved-link`);
-    assert.equal(result.rule.permanent, true);
-    assert.equal(result.destination, `/dholera-updates/legal-document${suffix}`);
-    assert.equal(result.query.utm_source, "saved-link");
-    assert.equal(redirectFor(result.destination), undefined, "new legal URLs do not redirect");
+test("legal routes move outside dholera-updates while preserving old listing and article links", () => {
+  for (const source of ["/dholera-updates/legal-documentation", "/dholera-updates/legal-document"]) {
+    for (const suffix of ["", "/mutation-online-verification"]) {
+      const result = redirectFor(`${source}${suffix}?utm_source=saved-link`);
+      assert.equal(result.rule.permanent, true);
+      assert.equal(result.destination, `/legal-document${suffix}`);
+      assert.equal(result.query.utm_source, "saved-link");
+      assert.equal(redirectFor(result.destination), undefined, "new legal URLs do not redirect");
+    }
   }
 });
 

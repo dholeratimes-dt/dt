@@ -6,6 +6,7 @@ import vm from "node:vm";
 
 const require = createRequire(import.meta.url);
 const { transformSync } = require("next/dist/build/swc");
+const { parse, evaluate } = require("groq-js");
 const source = readFileSync(new URL("../src/middleware.js", import.meta.url), "utf8");
 const { code } = transformSync(source, {
   filename: "middleware.js",
@@ -43,7 +44,7 @@ function setup() {
       };
       if (name === "@sanity/client") return {
         createClient: () => ({
-          fetch: async (query, params) => { calls.push({ query, params }); return respond(); },
+          fetch: async (query, params) => { calls.push({ query, params }); return respond(query, params); },
         }),
       };
       throw new Error(`Unexpected import: ${name}`);
@@ -71,6 +72,34 @@ function setup() {
 const rule = (destination = "/new", permanent = true) => [
   { source: "/old", destination, permanent },
 ];
+
+test("category-only legal posts redirect before rendering, including on a cold request", async () => {
+  const app = setup();
+  const post = {
+    _id: "mutation", _type: "post", site: "dholera-times",
+    slug: { current: "mutation-online-verification" },
+    categories: [{ _ref: "legal" }], author: { _ref: "dt" },
+    isLegalDocumentation: false,
+  };
+  const dataset = [
+    { _id: "legal", _type: "category", title: "Legal Documents" },
+    { _id: "dt", _type: "author", name: "Dholera Times" },
+    post,
+    { ...post, _id: "drafts.mutation", slug: { current: "draft-only" } },
+    { ...post, _id: "other-site", site: "bookmyassets", slug: { current: "other-site" } },
+  ];
+  app.respondWith(async (query, params) => {
+    const result = await evaluate(parse(query), { dataset, params });
+    return result.get();
+  });
+  const response = await app.request("/dholera-updates/blogs/mutation-online-verification?utm_source=old-blog");
+  assert.equal(response.status, 308);
+  assert.equal(response.url, "https://www.dholeratimes.com/legal-document/mutation-online-verification?utm_source=old-blog");
+  for (const slug of ["draft-only", "other-site", "ordinary-blog"]) {
+    assert.equal((await app.request(`/dholera-updates/blogs/${slug}`)).type, "next");
+  }
+  assert.equal(app.calls.length, 1, "legal aliases share the existing redirect lookup and cache");
+});
 
 test("www normalization and the homepage do not need a CMS lookup", async () => {
   const app = setup();

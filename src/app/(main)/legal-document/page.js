@@ -2,9 +2,9 @@ import {
   LEGAL_DOCUMENT_PATH,
   getLegalDocumentationPosts,
 } from "@/sanity/lib/legalDocumentation";
-import BlogHero from "../../components/blog/BlogHero";
-import BlogCard from "../blogs/BlogCard";
-import BlogGrid from "../blogs/MobileBlog";
+import BlogHero from "../components/blog/BlogHero";
+import BlogCard from "../dholera-updates/blogs/BlogCard";
+import BlogGrid from "../dholera-updates/blogs/MobileBlog";
 import hero from "@/assets/legalDoument/Legal Documentation_desktop.webp";
 import heroM from "@/assets/legalDoument/Legal Documentation_ Phone.webp";
 

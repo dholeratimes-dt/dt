@@ -6,8 +6,8 @@ import {
   getLegalDocumentationPost,
   getLegalDocumentationPosts,
 } from "@/sanity/lib/legalDocumentation";
-import BlogArticle from "../../../components/blog/BlogArticle";
-import { createBlogMetadata } from "../../blogs/blogMetadata";
+import BlogArticle from "../../components/blog/BlogArticle";
+import { createBlogMetadata } from "../../dholera-updates/blogs/blogMetadata";
 
 export const revalidate = 300;
 

@@ -24,7 +24,12 @@ const nextConfig = {
     return [
       {
         source: "/dholera-updates/legal-documentation/:path*",
-        destination: "/dholera-updates/legal-document/:path*",
+        destination: "/legal-document/:path*",
+        permanent: true,
+      },
+      {
+        source: "/dholera-updates/legal-document/:path*",
+        destination: "/legal-document/:path*",
         permanent: true,
       },
       {

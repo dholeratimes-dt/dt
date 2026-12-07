@@ -87,15 +87,17 @@ export default {
       name: "categories",
       title: "Categories",
       type: "array",
+      description: "Select Legal Documents to show this post on the Legal Document page.",
       of: [{ type: "reference", to: { type: "category" } }],
     },
     {
       name: "isLegalDocumentation",
       title: "Legal Document",
       type: "boolean",
-      description:
-        "Show this blog on the Legal Document page. Keep the Blog category selected. Enable for new legal guides, or disable to hide a guide from this page.",
-      initialValue: false,
+      // Keep the legacy field recognized for existing documents. Category
+      // membership now controls the Legal Document page.
+      hidden: true,
+      readOnly: true,
     },
     {
       name: "createdAt",

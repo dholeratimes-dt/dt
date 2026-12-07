@@ -69,27 +69,16 @@ export async function getblogs(slugOrLimit = null, limit = null) {
   return posts;
 }
 
-// Existing guides are included without changing published CMS documents.
-// An explicit CMS switch overrides this seed list for inclusion or removal.
-const LEGAL_DOCUMENTATION_SLUGS = [
-  "dholera-plot-plan-pass-document-verification",
-  "property-card-online-verification",
-  "dholera-na-noc-documents-verification",
-  "dholera-plot-sale-deed-verification",
-  "dholera-plot-document-verification-guide",
-];
-
 export async function getLegalDocumentationBlogs() {
   const posts = await client.fetch(`*[
-    _type == "post" && site == $site && "Blog" in categories[]->title
+    _type == "post" && site == $site && "Legal Documents" in categories[]->title
     && author->name == "Dholera Times" && defined(slug.current)
-    && coalesce(isLegalDocumentation, slug.current in $legalSlugs)
     && !(_id in path("drafts.**")) && !(_id in path("versions.**"))
   ] {
     _id, title, slug, mainImage,
     createdAt, publishedAt, _createdAt, _updatedAt,
     "noIndex": coalesce(seo.noIndex, noIndex, false)
-  }`, { site, legalSlugs: LEGAL_DOCUMENTATION_SLUGS }, {
+  }`, { site }, {
     cache: "no-store",
     useCdn: false,
     perspective: "published",
@@ -105,13 +94,7 @@ export async function getLegalDocumentationBlogs() {
     }
   }
 
-  const guideOrder = (post) => {
-    const index = LEGAL_DOCUMENTATION_SLUGS.indexOf(post.slug.current);
-    return index < 0 ? LEGAL_DOCUMENTATION_SLUGS.length : index;
-  };
-
   return [...bySlug.values()].sort((a, b) =>
-    guideOrder(a) - guideOrder(b) ||
     getBlogRecency(b) - getBlogRecency(a) ||
     a.slug.current.localeCompare(b.slug.current),
   );
@@ -184,7 +167,7 @@ export async function getPostBySlug(slug, category = null) {
     body[]{ ..., _type=="image"=>{..., asset->{ _id, _ref, url }}, markDefs[]{..., _type=="link"=>{"href":@.href}} },
     author->{ name, image }, categories[]->{ title, _id }, readingTime
   }`;
-  return await client.fetch(query, { slug, site }, ["Blog", "News"].includes(category) ? {
+  return await client.fetch(query, { slug, site }, ["Blog", "News", "Legal Documents"].includes(category) ? {
     cache: "no-store",
     useCdn: false,
     perspective: "published",

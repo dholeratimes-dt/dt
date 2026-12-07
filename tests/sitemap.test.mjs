@@ -24,7 +24,7 @@ async function generate({ blogs = [], updates = [], aboutDholera = [], redirects
     require(name) {
       if (name === "@/lib/blogDates") return { resolveBlogDates };
       if (name === "@/sanity/lib/legalDocumentation") return {
-        LEGAL_DOCUMENT_PATH: "/dholera-updates/legal-document",
+        LEGAL_DOCUMENT_PATH: "/legal-document",
         getLegalDocumentationPosts: async () => legalPosts,
       };
       if (name !== "@/sanity/lib/client") throw new Error(`Unexpected import: ${name}`);
@@ -109,7 +109,7 @@ test("legal articles appear once at their canonical URL and unrelated blogs stay
       { ...post("hidden-guide"), slug: { current: "hidden-guide" }, noIndex: true },
     ],
   });
-  assert.ok(pages.some(({ url }) => url === `${base}/dholera-updates/legal-document/legal-guide`));
+  assert.ok(pages.some(({ url }) => url === `${base}/legal-document/legal-guide`));
   assert.ok(!pages.some(({ url }) => url === `${base}/dholera-updates/blogs/legal-guide`));
   assert.equal(pages.filter(({ url }) => url.endsWith("/legal-guide")).length, 1);
   assert.deepEqual(pages.find(({ url }) => url.endsWith("/ordinary-blog")), {
@@ -124,13 +124,13 @@ test("legal articles appear once at their canonical URL and unrelated blogs stay
 test("guides removed from the legal collection keep their original blog URL", async () => {
   const { pages } = await generate({ blogs: [post("removed-legal-guide")] });
   assert.ok(pages.some(({ url }) => url === `${base}/dholera-updates/blogs/removed-legal-guide`));
-  assert.ok(!pages.some(({ url }) => url === `${base}/dholera-updates/legal-document/removed-legal-guide`));
+  assert.ok(!pages.some(({ url }) => url === `${base}/legal-document/removed-legal-guide`));
 });
 
 test("sitemap queries stay scoped to this site, preserve noindex exclusions and cache for 60 seconds", async () => {
   const { pages, calls } = await generate();
   assert.equal(pages.length, 9, "existing static pages and the legal document page remain");
-  assert.ok(pages.some(({ url }) => url === `${base}/dholera-updates/legal-document`));
+  assert.ok(pages.some(({ url }) => url === `${base}/legal-document`));
   assert.equal(calls.length, 4);
   for (const { query, options } of calls) {
     assert.ok(query.includes('site == "dholera-times"'));

@@ -36,7 +36,7 @@ const MAIN_LINKS = [
   },
   {
     title: "Legal Document",
-    path: "/dholera-updates/legal-document",
+    path: "/legal-document",
   },
 ];
 
@@ -225,7 +225,7 @@ export default function Navbar({ whatsappNumber = "" }) {
   const pathname = usePathname() || "/";
   const isBlogRoute =
     pathname.startsWith("/dholera-updates/blogs") ||
-    pathname.startsWith("/dholera-updates/legal-document");
+    pathname.startsWith("/legal-document");
 
   const uid = useId().replace(/:/g, "");
 

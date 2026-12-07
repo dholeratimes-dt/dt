@@ -1,18 +1,18 @@
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
-import { getBlogBySlug, getLegalDocumentationBlogs } from "./api";
+import { getPostBySlug, getLegalDocumentationBlogs } from "./api";
 
-export const LEGAL_DOCUMENT_PATH = "/dholera-updates/legal-document";
+export const LEGAL_DOCUMENT_PATH = "/legal-document";
 
 export const getLegalDocumentationPosts = unstable_cache(
   getLegalDocumentationBlogs,
-  ["dholera-legal-document-v1"],
+  ["dholera-legal-document-category-v2"],
   { revalidate: 300, tags: ["dholera-blogs"] },
 );
 
 const getCachedArticle = unstable_cache(
-  (slug) => getBlogBySlug(slug),
-  ["dholera-legal-document-detail-v1"],
+  (slug) => getPostBySlug(slug, "Legal Documents"),
+  ["dholera-legal-document-detail-v2"],
   { revalidate: 300, tags: ["dholera-blog-detail"] },
 );
 

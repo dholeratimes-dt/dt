@@ -4,10 +4,12 @@ import { createRequire } from "node:module";
 import test from "node:test";
 import vm from "node:vm";
 import { createBlogMetadata } from "../src/app/(main)/dholera-updates/blogs/blogMetadata.js";
+import { getBlogRecency } from "../src/lib/blogDates.js";
 
 const require = createRequire(import.meta.url);
 const { transformSync } = require("next/dist/build/swc");
-const sectionPath = "/dholera-updates/legal-document";
+const { parse, evaluate } = require("groq-js");
+const sectionPath = "/legal-document";
 const post = { title: "Legal guide", slug: { current: "legal-guide" } };
 
 function load(file, mocks) {
@@ -24,6 +26,51 @@ function load(file, mocks) {
   return module.exports;
 }
 
+test("Legal Documents category alone includes published articles in the list and detail query", async () => {
+  const legalPost = {
+    _id: "legal-guide", _type: "post", site: "dholera-times",
+    title: "Legal guide", slug: { current: "legal-guide" },
+    author: { _ref: "dt-author" }, categories: [{ _ref: "legal-category" }],
+    isLegalDocumentation: false,
+    body: [{ _type: "block", children: [{ _type: "span", text: "Full legal guide" }], markDefs: [] }],
+  };
+  const dataset = [
+    { _id: "legal-category", _type: "category", title: "Legal Documents" },
+    { _id: "blog-category", _type: "category", title: "Blog" },
+    { _id: "dt-author", _type: "author", name: "Dholera Times" },
+    legalPost,
+    { ...legalPost, _id: "drafts.legal-guide" },
+    { ...legalPost, _id: "versions.release.legal-guide" },
+    { ...legalPost, _id: "other-site", site: "bookmyassets" },
+    { ...legalPost, _id: "missing-slug", slug: null },
+    { ...legalPost, _id: "ordinary-blog", slug: { current: "ordinary-blog" },
+      categories: [{ _ref: "blog-category" }], isLegalDocumentation: true },
+    { ...legalPost, _id: "legacy-guide", categories: [{ _ref: "blog-category" }],
+      slug: { current: "dholera-plot-plan-pass-document-verification" } },
+  ];
+  const calls = [];
+  const api = load("../src/sanity/lib/api.js", {
+    "../../lib/blogDates": { getBlogRecency },
+    "./client": { client: { async fetch(query, params, options) {
+      calls.push({ options });
+      const result = await evaluate(parse(query), { dataset, params });
+      return result.get();
+    } } },
+  });
+  const posts = await api.getLegalDocumentationBlogs();
+  assert.equal(posts.length, 1);
+  assert.equal(posts[0].slug.current, "legal-guide");
+  const detail = await api.getPostBySlug("legal-guide", "Legal Documents");
+  assert.equal(detail.title, legalPost.title);
+  assert.deepEqual(detail.body, legalPost.body);
+  assert.equal(await api.getPostBySlug("ordinary-blog", "Legal Documents"), null);
+  for (const { options } of calls) {
+    assert.equal(options.cache, "no-store");
+    assert.equal(options.useCdn, false);
+    assert.equal(options.perspective, "published");
+  }
+});
+
 test("legal URLs only resolve articles in the legal collection", async () => {
   const fetched = [];
   const data = load("../src/sanity/lib/legalDocumentation.js", {
@@ -31,24 +78,25 @@ test("legal URLs only resolve articles in the legal collection", async () => {
     "next/cache": { unstable_cache: (fn) => fn },
     "./api": {
       getLegalDocumentationBlogs: async () => [post],
-      getBlogBySlug: async (slug) => { fetched.push(slug); return post; },
+      getPostBySlug: async (slug, category) => { fetched.push({ slug, category }); return post; },
     },
   });
   assert.equal(await data.getLegalDocumentationPost("ordinary-blog"), null);
   assert.deepEqual(fetched, [], "unrelated articles never reach the detail fetch");
   assert.equal(await data.getLegalDocumentationPost("legal-guide"), post);
-  assert.deepEqual(fetched, ["legal-guide"]);
+  assert.deepEqual(fetched, [{ slug: "legal-guide", category: "Legal Documents" }]);
+  assert.equal(data.LEGAL_DOCUMENT_PATH, sectionPath);
 });
 
 function loadRoute(selectedPost) {
-  return load("../src/app/(main)/dholera-updates/legal-document/[slug]/page.js", {
+  return load("../src/app/(main)/legal-document/[slug]/page.js", {
     "next/cache": { unstable_cache: (fn) => fn },
     "next/navigation": { notFound() { throw new Error("NEXT_HTTP_ERROR_FALLBACK;404"); } },
     "@/sanity/lib/legalDocumentation": {
       LEGAL_DOCUMENT_PATH: sectionPath,
       getLegalDocumentationPost: async () => selectedPost,
     },
-    "../../blogs/blogMetadata": { createBlogMetadata },
+    "../../dholera-updates/blogs/blogMetadata": { createBlogMetadata },
   });
 }
 
