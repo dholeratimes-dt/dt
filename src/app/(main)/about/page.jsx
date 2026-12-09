@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   Building2,
   CheckCircle2,
+  ChevronDown,
   Eye,
   FileText,
   MapPin,
@@ -11,6 +12,8 @@ import {
   Target,
   TrendingUp,
   Users,
+  Factory,
+  FileCheck,
 } from "lucide-react";
 
 import hero from "@/assets/AboutUsHero.webp";
@@ -79,40 +82,55 @@ const whatWeDoItems = [
   {
     title: "Dholera News & Updates",
     description:
-      "Important announcements, project milestones and the latest developments from across Dholera.",
+      "Latest news, government announcements and development progress across Dholera Special Investment Region (Dholera SIR).",
     icon: Newspaper,
   },
   {
     title: "Infrastructure Development",
     description:
-      "Updates on Dholera Airport, road and rail connectivity, utilities and major infrastructure projects.",
+      "Updates on Dholera International Airport, Ahmedabad-Dholera Expressway, railway connectivity and major infrastructure projects.",
     icon: Building2,
   },
   {
     title: "Industries & Companies",
     description:
-      "Coverage of semiconductors, manufacturing, renewable energy and companies investing or expanding in Dholera.",
-    icon: Building2,
+      "News about semiconductor projects, manufacturing industries and companies investing in Dholera.",
+    icon: Factory,
   },
   {
-    title: "Investment Insights",
+    title: "Real Estate & Investment Guide",
     description:
-      "Practical information on Dholera's property market, land prices, locations, development trends and investment considerations.",
+      "Information on property trends, land prices, investment opportunities, locations and potential risks.",
     icon: TrendingUp,
   },
   {
-    title: "Dholera Real Estate",
+    title: "Legal Documents & NRI Guidance",
     description:
-      "Information on residential plots, bulk land and selected property opportunities in the Dholera region.",
-    icon: Building2,
+      "Easy to understand guides on property documents, land verification and investment considerations for Indian and NRI buyers.",
+    icon: FileCheck,
   },
 ];
-
-const promiseItems = [
-  "Deliver verified updates you can trust.",
-  "Provide transparent guidance with no hidden agendas.",
-  "Keep you informed with real-time growth insights.",
-  "Stand as your long-term partner in every investment decision.",
+const whyFollowItems = [
+  {
+    title: "Local Knowledge",
+    description:
+      "In depth understanding of Dholera SIR, its infrastructure, industries and real estate developments.",
+  },
+  {
+    title: "On Ground Team",
+    description:
+      "First hand insights and development updates from our team present in Dholera.",
+  },
+  {
+    title: "Credible Information Sources",
+    description:
+      "News and updates based on official government announcements, company releases and other reliable sources.",
+  },
+  {
+    title: "Real Development Updates",
+    description:
+      "Clear information about proposed, ongoing and completed projects.",
+  },
 ];
 
 const investItems = [
@@ -158,30 +176,24 @@ const faqItems = [
   {
     question: "What is Dholera Times?",
     answer:
-      "Dholera Times is a Dholera-focused platform covering Dholera Smart City news, development updates, investment insights and residential property opportunities.",
+      "Dholera Times is an online information platform providing Dholera Smart City news, development updates, real estate insights and investment guides.",
   },
   {
-    question: "Does Dholera Times provide residential plots in Dholera?",
+    question: "Is Dholera Times a reliable source for Dholera news?",
     answer:
-      "Yes. Dholera Times helps buyers explore selected residential plots in the Dholera region, with support for project comparison, site visits, documentation and the buying process.",
+      "Yes, Dholera Times aims to provide accurate and up to date information through official government announcements, credible news sources, local knowledge and on ground insights.",
   },
   {
-    question: "What type of Dholera news does Dholera Times cover?",
+    question: "What types of updates does Dholera Times cover?",
     answer:
-      "Dholera Times covers Dholera SIR updates, infrastructure, industries, government announcements, semiconductor developments, property trends and investment-related news.",
+      "Dholera Times covers Dholera SIR development, Dholera International Airport, Ahmedabad-Dholera Expressway, semiconductor projects, industrial investments and real estate developments.",
   },
   {
-    question: "Can Dholera Times arrange a site visit for property buyers?",
+    question: "Does Dholera Times provide investment guidance?",
     answer:
-      "Yes. Our team can assist with site visits in Dholera so buyers can understand the project location, surrounding development and connectivity before making a decision.",
-  },
-  {
-    question: "Why should I follow Dholera Times?",
-    answer:
-      "Dholera Times combines source-backed information, on-ground coverage, Dholera-focused reporting and practical property insights in one place.",
+      "Yes, Dholera Times provides informational guides on property investment, land prices, location selection, legal documents and investment risks to help readers make informed decisions.",
   },
 ];
-
 // FAQ Schema
 const faqSchema = {
   "@context": "https://schema.org",
@@ -247,24 +259,25 @@ export default function AboutPage() {
                 <h1 className="text-[38px] font-bold leading-[1.05] tracking-[-0.045em] text-black min-[414px]:text-[42px] sm:text-[48px] md:text-[56px] lg:text-[58px] xl:text-[64px]">
                   About <span className="text-[#FFA000]">Dholera Times</span>
                 </h1>
-                <p className="mt-6 max-w-3xl text-[16px] leading-8 text-black/65 sm:text-[17px] lg:text-[18px] lg:leading-8">
-                  <Link
-                    href="/contact/inquiry"
-                    className="text-blue-600 hover:underline"
-                  >
-                    Dholera Times
-                  </Link>
-                  {" "}is a dedicated platform for{" "} 
-
-                  <Link
-                    href="/dholera-updates/latest-updates"
-                    className="text-blue-600 hover:underline"
-                  >
-                    Dholera Smart City news,
-                  </Link>
-                  {" "}development updates, investment insights and investment
-                  opportunities.
-                </p>
+                  <p className="mt-6 max-w-3xl text-[16px] leading-8 text-black/65 sm:text-[17px] lg:text-[18px] lg:leading-8">
+                    <Link
+                      href="/contact/inquiry"
+                      className="text-blue-600 hover:underline"
+                    >
+                      Dholera Times
+                    </Link>
+                    {" "}brings you the{" "}
+                    <Link
+                      href="/dholera-updates/latest-updates"
+                      className="text-blue-600 hover:underline"
+                    >
+                      latest Dholera news
+                    </Link>
+                    , infrastructure updates, industrial developments, real estate
+                    insights and investment guides in one place. Our aim is to help
+                    readers, investors and property buyers understand Dholera's
+                    development and make informed decisions.
+                  </p>
               </div>
 
               {/* Right Infographic */}
@@ -284,9 +297,7 @@ export default function AboutPage() {
           <div className="mx-auto w-full max-w-7xl">
             <SectionHeading
               title="What"
-              accent="We Do"
-              description="Dholera is developing across multiple sectors, and important information often comes from different sources. 
-              Dholera Times brings these developments together in one place."
+              accent="We Cover"
             />
 
             <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
@@ -369,86 +380,59 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* Our Promise */}
+        {/* Why Follow Dholera Times */}
         <section
-          aria-labelledby="our-promise-heading"
+          aria-labelledby="why-follow-heading"
           className="w-full bg-black/[0.025] px-4 py-8 min-[414px]:px-5 sm:px-6 sm:py-10 md:px-8 md:py-10 lg:px-10 lg:py-10"
         >
           <div className="mx-auto w-full max-w-7xl">
             <div className="grid grid-cols-1 gap-7 md:grid-cols-[minmax(220px,0.72fr)_minmax(0,1.28fr)] md:items-start md:gap-10 lg:grid-cols-[minmax(280px,0.75fr)_minmax(0,1.25fr)] lg:gap-12 xl:grid-cols-[minmax(310px,0.78fr)_minmax(0,1.22fr)] xl:gap-14">
               {/* Left Content */}
-              <div className="w-full py-0 lg:grid lg:h-full lg:min-h-[340px] lg:grid-rows-[30%_70%]">
-                <div className="text-left lg:row-start-2 lg:self-start">
+              <div className="w-full md:flex md:h-full md:items-center">
+                <div className="text-left">
                   <h2
-                    id="our-promise-heading"
-                    className="max-w-[340px] text-left text-[28px] font-bold leading-[1.1] tracking-[-0.035em] text-black min-[414px]:text-[29px] sm:text-[32px] md:text-[34px] lg:text-[38px]"
+                    id="why-follow-heading"
+                    className="max-w-[440px] text-left text-[28px] font-bold leading-[1.15] tracking-[-0.035em] text-black min-[414px]:text-[29px] sm:text-[32px] md:text-[34px] lg:text-[38px]"
                   >
-                    Our <span className="text-[#FFA000]">Promise</span>
+                    Why Follow <span className="text-[#FFA000]">Dholera Times</span>{" "}
+                    for Dholera News?
                   </h2>
-                  <p className="mt-3 max-w-[420px] text-left text-[15px] font-normal leading-7 text-black/60 sm:mt-4 sm:text-[16px]">
-                    At Dholera Times, we promise to:
-                  </p>
                 </div>
               </div>
 
-              {/* Promise List */}
-              <ul className="min-w-0 border-t border-black/10">
-                {promiseItems.map((item) => (
-                  <li
-                    key={item}
-                    className="group grid grid-cols-[40px_minmax(0,1fr)] items-center gap-4 border-b border-black/10 py-4 min-[414px]:grid-cols-[42px_minmax(0,1fr)] sm:gap-5 sm:py-5 lg:grid-cols-[44px_minmax(0,1fr)] lg:gap-5 lg:py-[22px]"
+              {/* Why Follow Accordion */}
+              <div className="min-w-0 border-t border-black/10">
+                {whyFollowItems.map(({ title, description }) => (
+                  <details
+                    key={title}
+                    name="why-follow-dholera-times"
+                    className="group border-b border-black/10"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFA000]/5 text-[#FFA000] transition-[background-color,transform] duration-300 ease-out group-hover:scale-105 group-hover:bg-[#FFA000]/10 sm:h-10 sm:w-10 motion-reduce:transform-none motion-reduce:transition-none">
-                      <CheckCircle2
-                        aria-hidden="true"
-                        strokeWidth={1.9}
-                        className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px]"
-                      />
-                    </span>
-                    <p className="min-w-0 text-[15px] font-semibold leading-6 tracking-[-0.012em] text-black/75 transition-colors duration-200 group-hover:text-black sm:text-[16px] sm:leading-7 lg:text-[17px]">
-                      {item}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* Why Invest Through Dholera Times */}
-        <section className="bg-white px-4 py-8 min-[414px]:px-5 sm:px-6 sm:py-12 md:px-8 md:py-12 lg:px-10 lg:py-10">
-          <div className="mx-auto w-full max-w-7xl">
-            <SectionHeading
-              title="Why Invest in Dholera Through"
-              accent="Dholera Times?"
-            />
-
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {investItems.map(({ title, description, icon: Icon }, index) => (
-                <article
-                  key={title}
-                  className="group relative overflow-hidden rounded-[22px] border border-black/10 bg-white p-5 shadow-[0_12px_38px_-32px_rgba(0,0,0,0.3)] transition-[border-color,transform,box-shadow] duration-300 ease-out md:hover:-translate-y-1 md:hover:border-[#FFA000]/30 md:hover:shadow-[0_20px_46px_-34px_rgba(0,0,0,0.4)] sm:p-6 motion-reduce:transform-none motion-reduce:transition-none"
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex min-w-0 flex-1 items-center gap-3.5 sm:gap-4">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#FFA000]/10 bg-[#FFA000]/10">
-                        <Icon
+                    <summary className="cursor-pointer list-none rounded-lg py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA000] focus-visible:ring-offset-4 sm:py-5 lg:py-[22px] [&::-webkit-details-marker]:hidden">
+                      <h3 className="grid grid-cols-[36px_minmax(0,1fr)_20px] items-center gap-4 sm:grid-cols-[40px_minmax(0,1fr)_20px] sm:gap-5 lg:grid-cols-[44px_minmax(0,1fr)_20px]">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFA000]/5 text-[#FFA000] transition-colors duration-200 group-hover:bg-[#FFA000]/10 group-open:bg-[#FFA000]/10 sm:h-10 sm:w-10 motion-reduce:transition-none">
+                          <CheckCircle2
+                            aria-hidden="true"
+                            strokeWidth={1.9}
+                            className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px]"
+                          />
+                        </span>
+                        <span className="min-w-0 text-[15px] font-semibold leading-6 tracking-[-0.012em] text-black/75 transition-colors duration-200 group-hover:text-black group-open:text-black sm:text-[16px] sm:leading-7 lg:text-[17px] motion-reduce:transition-none">
+                          {title}
+                        </span>
+                        <ChevronDown
                           aria-hidden="true"
-                          className="h-5 w-5 stroke-[#FFA000]"
-                          strokeWidth={2}
+                          strokeWidth={1.9}
+                          className="h-5 w-5 text-[#FFA000] transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
                         />
-                      </span>
-                      <h3 className="min-w-0 text-[17px] font-bold leading-[1.4] tracking-[-0.015em] text-black sm:text-[18px]">
-                        {title}
                       </h3>
-                    </div>
-                  </div>
-                  <div aria-hidden="true" className="my-5 h-px w-full bg-black/10" />
-                  <p className="text-[14px] font-normal leading-6 text-black/60 sm:text-[15px] sm:leading-7">
-                    {description}
-                  </p>
-                </article>
-              ))}
+                    </summary>
+                    <p className="pb-5 pl-[52px] pr-2 text-[15px] leading-7 text-black/65 sm:pb-6 sm:pl-[60px] sm:pr-10 sm:text-[16px] lg:pl-16">
+                      {description}
+                    </p>
+                  </details>
+                ))}
+              </div>
             </div>
           </div>
         </section>
