@@ -72,7 +72,7 @@ export default function BlogCard({
       "
     >
       <Link
-        href={href}
+        href={post.href || href}
         prefetch={prefetch}
         className="
           flex h-full min-w-0 flex-col rounded-[inherit]

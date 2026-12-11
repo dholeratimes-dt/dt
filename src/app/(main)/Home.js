@@ -248,7 +248,7 @@ export default function Home() {
                       </p>
 
                       <div className="space-y-3">
-                        <Link href="/projects">
+                        <Link href="/dholera-updates/blogs/dholera-real-estate-market-outlook">
                           <button className="w-full p-3 bg-[#151f28] text-white rounded-lg hover:bg-blue-600 transition-all duration-300 font-medium">
                             Explore Projects
                           </button>
@@ -478,7 +478,7 @@ export default function Home() {
 
                     <div className="mt-8">
                       <Link
-                        href="/DholeraSIR"
+                        href="/dholera-updates/blogs/what-is-dholera-sir-real-estate-investment-benefits"
                         className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-[#b98e31] hover:bg-[#dcb86a] shadow-md transition duration-150 ease-in-out"
                       >
                         Explore Dholera SIR

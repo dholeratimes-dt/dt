@@ -187,7 +187,7 @@ export default function EventForm() {
             </h3>
             <p className="text-gray-600 mb-6">You'll get a call back shortly</p>
             <div className="space-y-3">
-              <Link href="/pages/projects" className="block">
+              <Link href="/dholera-updates/blogs/dholera-real-estate-market-outlook" className="block">
                 <button className="w-full p-3 bg-[#151f28] text-white rounded-lg hover:bg-blue-600 transition-all">
                   Explore Projects
                 </button>

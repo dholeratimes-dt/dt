@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
 import vm from "node:vm";
+import { canonicalCasePaths, createRedirectResolver } from "../src/lib/redirectRoutes.mjs";
+import { redirectQuery } from "../src/lib/redirectQuery.mjs";
 
 const require = createRequire(import.meta.url);
 const { transformSync } = require("next/dist/build/swc");
@@ -33,9 +35,12 @@ function setup(env = {}) {
     module,
     exports: module.exports,
     Date: Clock,
+    URL,
     process: { env },
     console: { warn() {} },
     require(name) {
+      if (name === "./lib/redirectRoutes.mjs") return { canonicalCasePaths, createRedirectResolver };
+      if (name === "./lib/redirectQuery.mjs") return { redirectQuery };
       if (name === "next/server") return {
         NextResponse: {
           next: () => ({ type: "next" }),
@@ -144,6 +149,30 @@ test("a CMS redirect to its own path does not create a redirect loop", async () 
   const app = setup();
   app.respondWith(async () => [{ source: "/about", destination: "/about", permanent: true }]);
   assert.equal((await app.request()).type, "next");
+});
+
+test("mixed-case versions normalize once and canonical paths never redirect to themselves", async () => {
+  const app = setup();
+  for (const path of canonicalCasePaths) {
+    const response = await app.request(`${path.toUpperCase()}?utm_source=old`);
+    assert.equal(response.status, 308);
+    assert.equal(response.url, `https://www.dholeratimes.com${path}?utm_source=old`);
+    assert.equal((await app.request(path)).type, "next");
+  }
+});
+
+test("CMS chains redirect once and two-way cycles serve the page without redirecting", async () => {
+  const app = setup();
+  app.respondWith(async () => [
+    { source: "/first", destination: "/second", permanent: true },
+    { source: "/second", destination: "/first", permanent: true },
+    { source: "/old", destination: "/middle", permanent: true },
+    { source: "/middle", destination: "/new", permanent: true },
+  ]);
+  for (const path of ["/first", "/second"]) assert.equal((await app.request(path)).type, "next");
+  const response = await app.request("/old?utm_source=blog");
+  assert.equal(response.url, "https://www.dholeratimes.com/new?utm_source=blog");
+  assert.equal((await app.request("/new")).type, "next");
 });
 
 test("cold requests share one lookup and retain redirect status and query strings", async () => {

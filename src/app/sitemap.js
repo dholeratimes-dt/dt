@@ -2,7 +2,7 @@
 
 import { client } from "@/sanity/lib/client";
 import { resolveBlogDates } from "@/lib/blogDates";
-import { articleRouteRedirects } from "@/lib/articleRoutes.mjs";
+import { createRedirectResolver } from "@/lib/redirectRoutes.mjs";
 import {
   LEGAL_DOCUMENT_PATH,
   getLegalDocumentationPosts,
@@ -96,7 +96,9 @@ export default async function sitemap() {
     // Old posts can remain published after their URLs move to another section.
     // Use the site's CMS rules to exclude those redirect sources from discovery.
     client.fetch(
-      `*[_type == "redirect" && site == "dholera-times" && defined(source)]{ source }`,
+      `*[_type == "redirect" && site == "dholera-times" && defined(source)
+        && !(_id in path("drafts.**")) && !(_id in path("versions.**"))
+      ]{ source, destination, permanent }`,
       {},
       SANITY_OPTIONS
     ),
@@ -192,7 +194,14 @@ export default async function sitemap() {
   }));
 
 
-  const redirectSources = new Set([...redirects, ...articleRouteRedirects].map(({ source }) => source));
+  const { getRedirect } = createRedirectResolver([
+    ...redirects,
+    ...legalPosts.map((post) => ({
+      source: `/dholera-updates/blogs/${post.slug.current}`,
+      destination: `${LEGAL_DOCUMENT_PATH}/${post.slug.current}`,
+      statusCode: 308,
+    })),
+  ]);
 
   return [
     ...staticPages,
@@ -200,5 +209,5 @@ export default async function sitemap() {
     ...blogUrls,
     ...legalUrls,
     ...aboutDholeraUrls,
-  ].filter(({ url }) => !redirectSources.has(new URL(url).pathname));
+  ].filter(({ url }) => !getRedirect(new URL(url).pathname));
 }

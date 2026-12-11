@@ -1,6 +1,8 @@
 // src/middleware.js
 import { NextResponse } from "next/server";
 import { createClient } from "@sanity/client";
+import { canonicalCasePaths, createRedirectResolver } from "./lib/redirectRoutes.mjs";
+import { redirectQuery } from "./lib/redirectQuery.mjs";
 
 const client = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
@@ -22,25 +24,12 @@ function refreshRedirects() {
   // Concurrent page requests share one CMS request, including on cold starts.
   if (!redirectRefresh) {
     redirectRefresh = client.fetch(
-      `[
-        ...*[_type == "redirect" && site == $site]{ source, destination, permanent },
-        ...*[
-          _type == "post" && site == $contentSite
-          && "Legal Documents" in categories[]->title
-          && author->name == "Dholera Times" && defined(slug.current)
-          && slug.current != "" && slug.current != "#"
-          && !(_id in path("drafts.**")) && !(_id in path("versions.**"))
-        ]{
-          "source": "/dholera-updates/blogs/" + slug.current,
-          "destination": "/legal-document/" + slug.current,
-          "statusCode": 308
-        }
-      ]`,
+      redirectQuery,
       { site: SITE_NAME, contentSite: "dholera-times" },
       { perspective: "published" }
     ).then((redirects) => {
       if (!Array.isArray(redirects)) throw new Error("Invalid redirect data");
-      redirectCache = redirects;
+      redirectCache = createRedirectResolver(redirects);
       cacheTime = Date.now();
       retryAfter = 0;
       return redirectCache;
@@ -91,15 +80,24 @@ export async function middleware(request, event) {
     return NextResponse.next();
   }
 
-  const redirects = await fetchRedirects(event);
-  const pathname = request.nextUrl.pathname;
-  const match = redirects.find((r) => r.source === pathname);
+  const pathname = url.pathname;
+  const canonicalPath = canonicalCasePaths.find((path) => path === pathname.replace(/\/+$/, "").toLowerCase());
+  if (canonicalPath && pathname !== canonicalPath) {
+    url.pathname = canonicalPath;
+    return NextResponse.redirect(url, { status: 308 });
+  }
 
-  if (match && match.destination !== pathname) {
+  const resolver = await fetchRedirects(event);
+  const match = resolver.getRedirect(`${pathname}${url.search}`);
+
+  if (match) {
     const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = match.destination;
+    const destination = new URL(match.destination, url);
+    redirectUrl.pathname = destination.pathname;
+    redirectUrl.search = destination.search;
+    redirectUrl.hash = destination.hash;
     return NextResponse.redirect(redirectUrl, {
-      status: match.statusCode || (match.permanent ? 301 : 302),
+      status: match.statusCode,
     });
   }
 

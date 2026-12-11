@@ -738,7 +738,7 @@ export default function MobileNews({
               "
             >
               <Link
-                href={`/dholera-updates/latest-updates/${post.slug.current}`}
+                href={post.href || `/dholera-updates/latest-updates/${post.slug.current}`}
               >
                 {/* ===========================================
                     IMAGE

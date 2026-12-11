@@ -133,7 +133,7 @@ function RelatedBlogCard({ item, type }) {
       "
     >
       <Link
-        href={href}
+        href={item.href || href}
         className="
           flex
           h-full

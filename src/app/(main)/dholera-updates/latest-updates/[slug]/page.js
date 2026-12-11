@@ -66,7 +66,7 @@ const URLFormatter = (text) => {
 // Trending Blog Item Component
 const TrendingBlogItem = ({ post }) => {
   return (
-    <Link href={`/dholera-updates/latest-updates/${post.slug.current}`}>
+    <Link href={post.href || `/dholera-updates/latest-updates/${post.slug.current}`}>
       <div className="flex gap-4 items-center bg-white hover:bg-gray-50 p-4 rounded-lg border border-gray-100 transition-all hover:shadow-md">
         {post.mainImage && (
           <div className="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
@@ -841,7 +841,7 @@ export default async function BlogDetail({ params }) {
                           {relatedBlogs.map((blog, index) => (
                             <Link
                               key={blog._id}
-                              href={`/dholera-updates/blogs/${blog.slug.current}`}
+                              href={blog.href || `/dholera-updates/blogs/${blog.slug.current}`}
                               className="group snap-start flex-shrink-0 first:ml-0"
                               style={{ width: "calc(100vw - 3rem)" }}
                             >
@@ -963,7 +963,7 @@ export default async function BlogDetail({ params }) {
                       {relatedBlogs.map((blog) => (
                         <Link
                           key={blog._id}
-                          href={`/dholera-updates/blogs/${blog.slug.current}`}
+                          href={blog.href || `/dholera-updates/blogs/${blog.slug.current}`}
                           className="group"
                         >
                           <div className="bg-white rounded-2xl shadow-lg overflow-hidden h-full w-full hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100 flex flex-col relative">

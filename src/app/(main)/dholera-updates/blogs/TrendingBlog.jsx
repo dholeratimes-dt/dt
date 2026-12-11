@@ -77,7 +77,7 @@ export default function TrendingBlogItem({
       "
     >
       <Link
-        href={href}
+        href={post.href || href}
         prefetch={prefetch}
         className="
           group

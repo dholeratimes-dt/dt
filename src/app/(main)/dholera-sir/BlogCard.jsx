@@ -89,7 +89,7 @@ export default function BlogCard({ post }) {
       "
     >
       <Link
-        href={href}
+        href={post.href || href}
         className="
           flex
           h-full

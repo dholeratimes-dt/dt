@@ -5,6 +5,7 @@ import test from "node:test";
 import vm from "node:vm";
 import { resolveBlogDates } from "../src/lib/blogDates.js";
 import { articleRouteRedirects } from "../src/lib/articleRoutes.mjs";
+import { createRedirectResolver } from "../src/lib/redirectRoutes.mjs";
 
 const require = createRequire(import.meta.url);
 const { transformSync } = require("next/dist/build/swc");
@@ -23,7 +24,7 @@ async function generate({ blogs = [], updates = [], aboutDholera = [], redirects
   vm.runInNewContext(code, {
     module, exports: module.exports, URL,
     require(name) {
-      if (name === "@/lib/articleRoutes.mjs") return { articleRouteRedirects };
+      if (name === "@/lib/redirectRoutes.mjs") return { createRedirectResolver };
       if (name === "@/lib/blogDates") return { resolveBlogDates };
       if (name === "@/sanity/lib/legalDocumentation") return {
         LEGAL_DOCUMENT_PATH: "/legal-document",
@@ -83,7 +84,7 @@ test("the five audited URLs are excluded and every other sitemap entry keeps its
   const { pages: before } = await generate(content);
   const { pages: after } = await generate({
     ...content,
-    redirects: auditedPaths.map((source) => ({ source })),
+    redirects: auditedPaths.map((source) => ({ source, destination: "/final-article", permanent: true })),
   });
   assert.equal(after.length, before.length - 5);
   for (const path of auditedPaths) assert.ok(!after.some(({ url }) => url === base + path), path);
@@ -97,7 +98,7 @@ test("the five audited URLs are excluded and every other sitemap entry keeps its
 test("new CMS redirect sources are excluded automatically, including temporary redirects", async () => {
   const { pages } = await generate({
     blogs: [post("future-moved-post"), post("future-moved-post-followup")],
-    redirects: [{ source: "/dholera-updates/blogs/future-moved-post", permanent: false }],
+    redirects: [{ source: "/dholera-updates/blogs/future-moved-post", destination: "/final-article", permanent: false }],
   });
   assert.ok(!pages.some(({ url }) => url.endsWith("/future-moved-post")));
   assert.ok(pages.some(({ url }) => url.endsWith("/future-moved-post-followup")));
@@ -137,6 +138,22 @@ test("guides removed from the legal collection keep their original blog URL", as
   const { pages } = await generate({ blogs: [post("removed-legal-guide")] });
   assert.ok(pages.some(({ url }) => url === `${base}/dholera-updates/blogs/removed-legal-guide`));
   assert.ok(!pages.some(({ url }) => url === `${base}/legal-document/removed-legal-guide`));
+});
+
+test("disabled CMS cycles do not remove crawlable pages or reverse a legal canonical", async () => {
+  const { pages } = await generate({
+    blogs: [post("first"), post("second"), post("legal-guide")],
+    legalPosts: [{ ...post("legal-guide"), slug: { current: "legal-guide" } }],
+    redirects: [
+      { source: "/dholera-updates/blogs/first", destination: "/dholera-updates/blogs/second", permanent: true },
+      { source: "/dholera-updates/blogs/second", destination: "/dholera-updates/blogs/first", permanent: true },
+      { source: "/legal-document/legal-guide", destination: "/dholera-updates/blogs/legal-guide", permanent: true },
+    ],
+  });
+  for (const path of ["/dholera-updates/blogs/first", "/dholera-updates/blogs/second", "/legal-document/legal-guide"]) {
+    assert.ok(pages.some(({ url }) => url === base + path), path);
+  }
+  assert.ok(!pages.some(({ url }) => url === `${base}/dholera-updates/blogs/legal-guide`));
 });
 
 test("sitemap queries stay scoped to this site, preserve noindex exclusions and cache for 60 seconds", async () => {

@@ -18,14 +18,14 @@ const megaProjects = [
     description:
       "109 km expressway connecting Ahmedabad and Dholera.",
     icon: Route,
-    href: "dholera-updates/blogs/ahmedabad-dholera-expressway-investment-corridor",
+    href: "/dholera-updates/blogs/ahmedabad-dholera-expressway-investment-corridor",
   },
   {
     title: "Dholera International Airport",
     description:
       "Planned airport for Dholera’s passenger and cargo connectivity.",
     icon: Plane,
-    href: "dholera-updates/blogs/dholera-international-airport-impact-gujarat-global-reach",
+    href: "/dholera-updates/blogs/dholera-international-airport-impact-gujarat-global-reach",
 
     
   },
@@ -34,7 +34,7 @@ const megaProjects = [
     description:
       "Semi-high-speed rail link connecting Ahmedabad and Dholera.",
     icon: TrainFront,
-    href: "dholera-updates/latest-updates/ahmedabad-dholera-rail-news-project-approved",
+    href: "/dholera-updates/latest-updates/ahmedabad-dholera-rail-news-project-approved",
 
   },
   {
@@ -42,14 +42,14 @@ const megaProjects = [
     description:
       "Large-scale solar energy infrastructure supporting clean power.",
     icon: Sun,
-    href: "dholera-updates/blogs/dholera-solar-park-shaping-plot-demand-dholera-sir",
+    href: "/dholera-updates/blogs/dholera-solar-park-shaping-plot-demand-dholera-sir",
 
   },
   {
     title: "Dedicated Freight Corridor (DFC)",
     description:"Freight rail connectivity supporting industrial logistics.",
     icon: Waypoints,
-    href: "dholera-updates/blogs/western-dedicated-freight-corridor-dholera-smart-city",
+    href: "/dholera-updates/blogs/western-dedicated-freight-corridor-dholera-smart-city",
 
   },
   {
@@ -57,7 +57,7 @@ const megaProjects = [
     description:
       "Major semiconductor manufacturing project in Dholera SIR.",
     icon: Cpu,
-    href: "dholera-updates/blogs/tata-semiconductor-dholera-project-timeline-2024-2028",
+    href: "/dholera-updates/blogs/tata-semiconductor-dholera-project-timeline-2024-2028",
 
   },
   {
@@ -65,7 +65,7 @@ const megaProjects = [
     description:
       "Modern roads, utilities, ICT and digital city systems.",
     icon: Building2,
-    href: "dholera-updates/latest-updates/gujarat-hudco-mou-dholera-infrastructure-boost",
+    href: "/dholera-updates/latest-updates/gujarat-hudco-mou-dholera-infrastructure-boost",
 
   },
   {
@@ -73,7 +73,7 @@ const megaProjects = [
     description:
       "Planned port connectivity supporting Dholera’s trade and logistics.",
     icon: Ship,
-    href: "dholera-updates/blogs/dholera-sea-port-growth",
+    href: "/dholera-updates/blogs/dholera-sea-port-growth",
 
   },
   {
@@ -81,7 +81,7 @@ const megaProjects = [
     description:
       "Dholera's Central Command Hub",
     icon: Building2,
-    href: "dholera-sir/the-abcd-building-in-dholera",
+    href: "/dholera-sir/the-abcd-building-in-dholera",
 
   },
 ];
@@ -156,7 +156,7 @@ function LatestNewsItem({ post }) {
   return (
     <article className="min-w-0">
       <Link
-        href={href}
+        href={post.href || href}
         className="
           group
           block

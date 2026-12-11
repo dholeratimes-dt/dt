@@ -1,10 +1,10 @@
-// lib/sanity.redirects.js
-import { client } from '@/sanity/lib/client'  // apna sanity client path
+import { client } from '@/sanity/lib/client'
+import { redirectQuery } from './redirectQuery.mjs'
 
 export async function getRedirects() {
   return client.fetch(
-    `*[_type == "redirect"]{ source, destination, permanent }`,
-    {},
-    { next: { tags: ['redirect'] } }
+    redirectQuery,
+    { site: process.env.SITE_NAME || 'dholera-times', contentSite: 'dholera-times' },
+    { useCdn: false, perspective: 'published', next: { revalidate: 60, tags: ['redirect'] } }
   )
 }

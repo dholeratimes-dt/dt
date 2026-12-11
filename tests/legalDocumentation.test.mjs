@@ -50,6 +50,7 @@ test("Legal Documents category alone includes published articles in the list and
   ];
   const calls = [];
   const api = load("../src/sanity/lib/api.js", {
+    "../../lib/contentLinks": { resolvePostLinks: async (value) => value },
     "../../lib/blogDates": { getBlogRecency },
     "./client": { client: { async fetch(query, params, options) {
       calls.push({ options });

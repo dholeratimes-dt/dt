@@ -1,5 +1,6 @@
 import { client } from "./client";
 import { getBlogRecency } from "../../lib/blogDates";
+import { resolvePostLinks } from "../../lib/contentLinks";
 
 const site = "dholera-times"
 // Fetch all blog posts
@@ -66,7 +67,7 @@ export async function getblogs(slugOrLimit = null, limit = null) {
     useCdn: false,
     perspective: "published",
   });
-  return posts;
+  return resolvePostLinks(posts, "/dholera-updates/blogs");
 }
 
 export async function getLegalDocumentationBlogs() {
@@ -128,7 +129,7 @@ export async function getNews(slugOrLimit = null, limit = null) {
     useCdn: false,
     perspective: "published",
   });
-  return posts;
+  return resolvePostLinks(posts, "/dholera-updates/latest-updates");
 }
 
 /* Updates */
@@ -167,11 +168,12 @@ export async function getPostBySlug(slug, category = null) {
     body[]{ ..., _type=="image"=>{..., asset->{ _id, _ref, url }}, markDefs[]{..., _type=="link"=>{"href":@.href}} },
     author->{ name, image }, categories[]->{ title, _id }, readingTime
   }`;
-  return await client.fetch(query, { slug, site }, ["Blog", "News", "Legal Documents"].includes(category) ? {
+  const post = await client.fetch(query, { slug, site }, ["Blog", "News", "Legal Documents"].includes(category) ? {
     cache: "no-store",
     useCdn: false,
     perspective: "published",
   } : undefined);
+  return resolvePostLinks(post);
 } 
 
 
@@ -314,7 +316,7 @@ export async function getProjectInfo({ includeBody = true } = {}) {
     categories[]->{title, _id}
   }`;
   const posts = await client.fetch(query, {}, { cache: 'no-store' }); // Disables caching
-  return posts;
+  return resolvePostLinks(posts, "/dholera-sir");
 }
 
 export const getBlogBySlug = (slug) => getPostBySlug(slug, "Blog");

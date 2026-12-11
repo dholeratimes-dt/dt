@@ -77,7 +77,7 @@ const formatPostDate = (dateValue) => {
 
 const TrendingBlogItem = ({ post }) => {
   return (
-    <Link href={`/dholera-sir/${post.slug.current}`}>
+    <Link href={post.href || `/dholera-sir/${post.slug.current}`}>
       <div className="flex gap-4 items-center bg-white hover:bg-gray-50 p-4 rounded-lg border border-gray-100 transition-all hover:shadow-md">
         {post.mainImage && (
           <div className="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
@@ -127,7 +127,7 @@ export default async function BlogDetail({ params }) {
           <div className="text-center">
             <h1 className="text-2xl font-bold mb-2">Blog post not found</h1>
             <Link
-              href="/dholera-updates/latest-news"
+              href="/dholera-updates/latest-updates"
               className="mt-4 inline-block text-[#d3b66b] hover:text-[#b69b5e]"
             >
               ← Back to News

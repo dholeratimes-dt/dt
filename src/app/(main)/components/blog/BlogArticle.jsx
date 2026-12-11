@@ -561,7 +561,7 @@ function TrendingBlogItem({ post, basePath = BLOGS_PATH }) {
   if (!slug) return null;
 
   return (
-    <Link href={`${basePath}/${slug}`} prefetch={false}>
+    <Link href={post.href || resolveRetiredHref(`${basePath}/${slug}`)} prefetch={false}>
       <div
         className="
           flex items-center gap-4 rounded-lg
@@ -607,7 +607,7 @@ function RelatedBlogCard({ blog }) {
 
   return (
     <Link
-      href={`${NEWS_PATH}/${slug}`}
+      href={blog.href || resolveRetiredHref(`${NEWS_PATH}/${slug}`)}
       prefetch={false}
       className="
         group w-[calc(100vw-3rem)] flex-shrink-0

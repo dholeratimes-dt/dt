@@ -73,7 +73,7 @@ function NewsCard({
       "
     >
       <Link
-        href={href}
+        href={post.href || href}
         className="
           flex
           h-full
