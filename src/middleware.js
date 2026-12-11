@@ -10,7 +10,7 @@ const client = createClient({
 });
 
 // ✅ Current site ka naam
-const SITE_NAME = process.env.SITE_NAME || "dholeratimes";
+const SITE_NAME = process.env.SITE_NAME || "dholera-times";
 
 let redirectCache = null;
 let cacheTime = 0;
@@ -69,11 +69,16 @@ async function fetchRedirects(event) {
 
 export async function middleware(request, event) {
   const url = request.nextUrl.clone();
-  const hostname = request.headers.get("host") || "";
+  const hostname = (request.headers.get("host") || "").split(":")[0].toLowerCase();
+  const protocol = request.headers.get("x-forwarded-proto")?.split(",")[0].trim().toLowerCase()
+    || url.protocol.replace(":", "");
 
-  // www force
-  if (hostname === "dholeratimes.com") {
+  // Normalize the public origin for resources as well as HTML pages. Respect
+  // the original protocol when TLS terminates at the hosting proxy.
+  if (["dholeratimes.com", "www.dholeratimes.com"].includes(hostname)
+      && (hostname !== "www.dholeratimes.com" || protocol !== "https")) {
     url.host = "www.dholeratimes.com";
+    url.port = "";
     url.protocol = "https:";
     return NextResponse.redirect(url, { status: 301 });
   }
@@ -81,13 +86,16 @@ export async function middleware(request, event) {
   // Sanity Redirects — site specific
   // The canonical homepage has no legacy path to resolve. Avoid a CMS
   // round trip here; www normalization above still applies.
-  if (url.pathname === "/") return NextResponse.next();
+  if (url.pathname === "/" || url.pathname.startsWith("/_next/")
+      || ["/favicon.ico", "/robots.txt", "/sitemap.xml"].includes(url.pathname)) {
+    return NextResponse.next();
+  }
 
   const redirects = await fetchRedirects(event);
   const pathname = request.nextUrl.pathname;
   const match = redirects.find((r) => r.source === pathname);
 
-  if (match) {
+  if (match && match.destination !== pathname) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = match.destination;
     return NextResponse.redirect(redirectUrl, {
@@ -99,5 +107,5 @@ export async function middleware(request, event) {
 }
 
 export const config = {
-  matcher: ["/((?!_next|api|favicon.ico|studio).*)"],
+  matcher: ["/((?!api/|api$|studio/|studio$).*)"],
 };

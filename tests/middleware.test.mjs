@@ -20,7 +20,7 @@ function deferred() {
   return { promise, resolve, reject };
 }
 
-function setup() {
+function setup(env = {}) {
   let now = 1000;
   let respond = async () => [];
   const calls = [];
@@ -33,7 +33,7 @@ function setup() {
     module,
     exports: module.exports,
     Date: Clock,
-    process: { env: { SITE_NAME: "dholera-times" } },
+    process: { env },
     console: { warn() {} },
     require(name) {
       if (name === "next/server") return {
@@ -60,10 +60,10 @@ function setup() {
     background,
     advance(ms) { now += ms; },
     respondWith(fn) { respond = fn; },
-    request(path = "/about", host = "www.dholeratimes.com") {
+    request(path = "/about", host = "www.dholeratimes.com", protocol = "https", headers = {}) {
       return module.exports.middleware({
-        nextUrl: nextUrl(`https://${host}${path}`),
-        headers: new Map([["host", host]]),
+        nextUrl: nextUrl(`${protocol}://${host}${path}`),
+        headers: new Map([["host", host], ...Object.entries(headers)]),
       }, { waitUntil: promise => background.push(promise) });
     },
   };
@@ -108,6 +108,42 @@ test("www normalization and the homepage do not need a CMS lookup", async () => 
   assert.equal(canonical.url, "https://www.dholeratimes.com/old?utm_source=test");
   assert.equal((await app.request("/")).type, "next");
   assert.equal(app.calls.length, 0);
+});
+
+test("HTTP and non-www resources redirect to HTTPS www without changing image parameters", async () => {
+  const app = setup();
+  const paths = [
+    "/_next/image?url=/_next/static/media/example.webp&w=1920&q=85",
+    "/_next/static/media/font.woff2", "/_next/static/css/site.css?dpl=release",
+    "/favicon.ico", "/sitemap.xml", "/robots.txt", "/about?utm_source=audit",
+  ];
+  for (const path of paths) {
+    for (const host of ["dholeratimes.com", "www.dholeratimes.com"]) {
+      const response = await app.request(path, host, "http");
+      assert.equal(response.status, 301);
+      assert.equal(response.url, `https://www.dholeratimes.com${path}`);
+    }
+    if (path.startsWith("/about")) continue;
+    assert.equal((await app.request(path)).type, "next");
+  }
+  assert.equal(app.calls.length, 0, "assets and metadata never depend on the CMS");
+});
+
+test("proxy HTTPS and local development do not loop", async () => {
+  const app = setup();
+  assert.equal((await app.request("/", "www.dholeratimes.com", "http", { "x-forwarded-proto": "https" })).type, "next");
+  assert.equal((await app.request("/", "localhost:3000", "http")).type, "next");
+  const response = await app.request("/", "www.dholeratimes.com", "https", { "x-forwarded-proto": "http" });
+  assert.equal(response.url, "https://www.dholeratimes.com/");
+  assert.equal(response.status, 301);
+  const internalPort = await app.request("/about?utm_source=audit", "dholeratimes.com:3000", "http");
+  assert.equal(internalPort.url, "https://www.dholeratimes.com/about?utm_source=audit");
+});
+
+test("a CMS redirect to its own path does not create a redirect loop", async () => {
+  const app = setup();
+  app.respondWith(async () => [{ source: "/about", destination: "/about", permanent: true }]);
+  assert.equal((await app.request()).type, "next");
 });
 
 test("cold requests share one lookup and retain redirect status and query strings", async () => {

@@ -2,6 +2,7 @@ import ArticleContent from "../../../components/blog/ArticleContent";
 import { resolveRetiredHref } from "@/lib/retiredRoutes.mjs";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
+import { notFound } from "next/navigation";
 import { getSanityImageUrl } from "@/sanity/lib/image";
 import {
   getblogs,
@@ -94,14 +95,16 @@ const TrendingBlogItem = ({ post }) => {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
+  if (!slug) notFound();
   const post = await getNewsPost(slug);
+  if (!post) notFound();
 
   return {
     title: post?.metaTitle,
     description: post?.metaDescription,
     keywords: post?.keywords,
     publisher: "Dholera Times",
-    robots: "index, follow",
+    robots: post.noIndex ? "noindex, follow" : "index, follow",
     alternates: {
       canonical: `https://www.dholeratimes.com/dholera-updates/latest-updates/${slug}`,
     },
@@ -111,44 +114,24 @@ export async function generateMetadata({ params }) {
 export default async function BlogDetail({ params }) {
   const { slug } = await params;
 
-  if (!slug) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-pulse">Loading...</div>
-      </div>
-    );
-  }
+  if (!slug) notFound();
+
+  // Resolve a missing article before the rendering catch so Next can return
+  // an actual 404 instead of a successful, indexable error page.
+  const post = await getNewsPost(slug);
+  if (!post) notFound();
 
   try {
     const results = await Promise.allSettled([
-      getNewsPost(slug),
       getCachedTrendingNews(slug),
       getCachedRelatedBlogs(slug),
     ]);
-    if (results[0].status === "rejected") throw results[0].reason;
-    const post = results[0].value;
-    const trendingBlogs = results[1].status === "fulfilled" && Array.isArray(results[1].value)
+    const trendingBlogs = results[0].status === "fulfilled" && Array.isArray(results[0].value)
+      ? results[0].value
+      : [];
+    const relatedBlogs = results[1].status === "fulfilled" && Array.isArray(results[1].value)
       ? results[1].value
       : [];
-    const relatedBlogs = results[2].status === "fulfilled" && Array.isArray(results[2].value)
-      ? results[2].value
-      : [];
-
-    if (!post) {
-      return (
-        <div className="min-h-screen flex items-center justify-center">
-          <div className="text-center">
-            <h1 className="text-2xl font-bold mb-2">Blog post not found</h1>
-            <Link
-              href="/dholera-updates/latest-updates"
-              className="mt-4 inline-block text-[#C69C21] hover:text-[#FDB913]"
-            >
-              ← Back to News
-            </Link>
-          </div>
-        </div>
-      );
-    }
 
     const articleBody = removeBlogBodyDateBlocks(post.body);
     const { items: headingTree, headingIds } = createTableOfContents(articleBody);

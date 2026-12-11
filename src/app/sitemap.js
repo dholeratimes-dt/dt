@@ -2,6 +2,7 @@
 
 import { client } from "@/sanity/lib/client";
 import { resolveBlogDates } from "@/lib/blogDates";
+import { articleRouteRedirects } from "@/lib/articleRoutes.mjs";
 import {
   LEGAL_DOCUMENT_PATH,
   getLegalDocumentationPosts,
@@ -25,6 +26,9 @@ export default async function sitemap() {
           && "Blog" in categories[]->title
           && site == "dholera-times"
           && defined(slug.current)
+          && author->name == "Dholera Times"
+          && slug.current != "" && slug.current != "#"
+          && !(_id in path("drafts.**")) && !(_id in path("versions.**"))
           && coalesce(seo.noIndex, noIndex, false) == false
         ]
         | order(_updatedAt desc)
@@ -46,14 +50,14 @@ export default async function sitemap() {
         *[
           _type == "post"
           &&
-          (
-            "Updates" in categories[]->title ||
-            "News" in categories[]->title
-          )
+          "News" in categories[]->title
           &&
           site == "dholera-times"
           &&
           defined(slug.current)
+          && author->name == "Dholera Times"
+          && slug.current != "" && slug.current != "#"
+          && !(_id in path("drafts.**")) && !(_id in path("versions.**"))
           &&
           coalesce(seo.noIndex, noIndex, false) == false
         ]
@@ -74,6 +78,9 @@ export default async function sitemap() {
           && "project-Info" in categories[]->title
           && site == "dholera-times"
           && defined(slug.current)
+          && author->name == "Dholera Times"
+          && slug.current != "" && slug.current != "#"
+          && !(_id in path("drafts.**")) && !(_id in path("versions.**"))
           && coalesce(seo.noIndex, noIndex, false) == false
         ]
         | order(_updatedAt desc)
@@ -185,7 +192,7 @@ export default async function sitemap() {
   }));
 
 
-  const redirectSources = new Set(redirects.map(({ source }) => source));
+  const redirectSources = new Set([...redirects, ...articleRouteRedirects].map(({ source }) => source));
 
   return [
     ...staticPages,

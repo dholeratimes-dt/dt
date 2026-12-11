@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import test from "node:test";
 import vm from "node:vm";
 import { resolveBlogDates } from "../src/lib/blogDates.js";
+import { articleRouteRedirects } from "../src/lib/articleRoutes.mjs";
 
 const require = createRequire(import.meta.url);
 const { transformSync } = require("next/dist/build/swc");
@@ -22,6 +23,7 @@ async function generate({ blogs = [], updates = [], aboutDholera = [], redirects
   vm.runInNewContext(code, {
     module, exports: module.exports, URL,
     require(name) {
+      if (name === "@/lib/articleRoutes.mjs") return { articleRouteRedirects };
       if (name === "@/lib/blogDates") return { resolveBlogDates };
       if (name === "@/sanity/lib/legalDocumentation") return {
         LEGAL_DOCUMENT_PATH: "/legal-document",
@@ -101,6 +103,16 @@ test("new CMS redirect sources are excluded automatically, including temporary r
   assert.ok(pages.some(({ url }) => url.endsWith("/future-moved-post-followup")));
 });
 
+test("moved articles only appear at their confirmed destination, even if the CMS still lists an old category", async () => {
+  const posts = articleRouteRedirects.map(({ source }) => post(source.split("/").at(-1)));
+  const { pages } = await generate({ blogs: posts, updates: posts });
+  for (const { source, destination } of articleRouteRedirects) {
+    assert.ok(!pages.some(({ url }) => url === base + source), source);
+    assert.equal(pages.filter(({ url }) => url === base + destination).length, 1, destination);
+  }
+  assert.equal(new Set(pages.map(({ url }) => url)).size, pages.length);
+});
+
 test("legal articles appear once at their canonical URL and unrelated blogs stay unchanged", async () => {
   const { pages } = await generate({
     blogs: [post("legal-guide"), post("hidden-guide"), post("ordinary-blog")],
@@ -137,6 +149,10 @@ test("sitemap queries stay scoped to this site, preserve noindex exclusions and 
     assert.equal(options.next.revalidate, 60);
     if (query.includes('_type == "post"')) {
       assert.ok(query.includes("coalesce(seo.noIndex, noIndex, false) == false"));
+      assert.ok(query.includes('author->name == "Dholera Times"'));
+      assert.ok(query.includes('!(_id in path("drafts.**"))'));
+      assert.ok(query.includes('!(_id in path("versions.**"))'));
+      assert.ok(!query.includes('"Updates" in categories'));
     }
   }
 });

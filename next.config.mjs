@@ -1,4 +1,5 @@
 import { retiredRouteRedirects } from "./src/lib/retiredRoutes.mjs";
+import { articleRouteRedirects } from "./src/lib/articleRoutes.mjs";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -22,6 +23,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      ...articleRouteRedirects,
       {
         source: "/dholera-updates/legal-documentation/:path*",
         destination: "/legal-document/:path*",

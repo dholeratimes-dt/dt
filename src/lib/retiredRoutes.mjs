@@ -1,3 +1,5 @@
+import { getArticleRouteDestination } from "./articleRoutes.mjs";
+
 // These sections were retired in October 2026. Keep old bookmarks and CMS
 // links useful without restoring the removed property pages.
 export const retiredRouteRedirects = [
@@ -60,7 +62,7 @@ export function resolveRetiredHref(href) {
     if (!["http:", "https:"].includes(url.protocol) ||
         !["www.dholeratimes.com", "dholeratimes.com"].includes(url.hostname)) return href;
 
-    const destination = getRetiredRouteDestination(url.pathname);
+    const destination = getRetiredRouteDestination(url.pathname) || getArticleRouteDestination(url.pathname);
     return destination ? `${destination}${url.search}${url.hash}` : href;
   } catch {
     return href;
