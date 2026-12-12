@@ -1,3 +1,5 @@
+
+import PhoneInput from "@/app/(main)/components/PhoneInput";
 import { useState, useEffect, useRef } from "react";
 import { FaUser, FaPhoneAlt, FaClock, FaMapMarkerAlt } from "react-icons/fa";
 import Image from "next/image";
@@ -162,8 +164,8 @@ export default function Popup({
       return false;
     }
 
-    if (!/^\d{10,15}$/.test(formData.phone)) {
-      setErrorMessage("Please enter a valid phone number (10-15 digits)");
+    if (!/^\d{10}$/.test(formData.phone)) {
+      setErrorMessage("Please enter a valid phone number (10 digits)");
       return false;
     }
 
@@ -528,14 +530,11 @@ export default function Popup({
                     className="relative"
                   >
                     <FaPhoneAlt className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#FDB913]" />
-                    <input
+                    <PhoneInput
                       name="phone"
-                      type="tel"
                       placeholder="Enter your phone number"
                       value={formData.phone}
                       onChange={handleChange}
-                      minLength="10"
-                      maxLength="15"
                       required
                       className="w-full p-3 pl-12 bg-gray-900 text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FDB913] border border-gray-600 hover:border-[#FDB913] transition-colors"
                     />

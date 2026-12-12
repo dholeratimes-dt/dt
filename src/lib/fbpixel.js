@@ -12,10 +12,10 @@ const options = {
   };
   
   export const trackPageView = () => {
-    if (typeof window !== 'undefined') {
-      import('react-facebook-pixel').then((ReactPixel) => {
-        ReactPixel.default.pageView();
-      });
+    // GTM owns pixel initialization. Use its SDK directly rather than fetching
+    // a second wrapper during hydration just to call the same global function.
+    if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
+      window.fbq('track', 'PageView');
     }
   };
   

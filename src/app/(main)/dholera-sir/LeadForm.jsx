@@ -1,4 +1,5 @@
 "use client";
+import PhoneInput from "@/app/(main)/components/PhoneInput";
 
 import { useEffect, useState } from "react";
 import { FaUser, FaPhoneAlt } from "react-icons/fa";
@@ -116,9 +117,9 @@ export default function LeadForm({
       "",
     );
 
-    if (!/^\d{10,15}$/.test(normalizedPhone)) {
+    if (!/^\d{10}$/.test(normalizedPhone)) {
       setErrorMessage(
-        "Please enter a valid phone number (10-15 digits)",
+        "Please enter a valid phone number (10 digits)",
       );
 
       return false;
@@ -580,14 +581,12 @@ export default function LeadForm({
                 "
               />
 
-              <input
+              <PhoneInput
                 name="phone"
-                type="tel"
                 placeholder="Phone Number *"
                 value={formData.phone}
                 onChange={handleChange}
                 autoComplete="tel"
-                inputMode="tel"
                 required
                 className="
                   min-h-[52px]

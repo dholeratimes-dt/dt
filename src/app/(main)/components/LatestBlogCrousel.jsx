@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useCallback,
   useEffect,
   useRef,
   useState,
@@ -48,65 +49,13 @@ export default function RelatedBlogCarousel({
   ] = useState(1);
 
   /* =========================================================
-     MEASURE EXISTING CARD
-  ========================================================= */
-
-  const getMeasurements =
-    () => {
-      const slider =
-        sliderRef.current;
-
-      if (!slider) {
-        return null;
-      }
-
-      if (measurementsRef.current) {
-        return measurementsRef.current;
-      }
-
-      const card =
-        slider.querySelector(
-          "[data-related-blog-card]",
-        );
-
-      if (!card) {
-        return null;
-      }
-
-      const cardWidth =
-        card.getBoundingClientRect()
-          .width;
-
-      const styles =
-        window.getComputedStyle(
-          slider,
-        );
-
-      const gap =
-        Number.parseFloat(
-          styles.columnGap ||
-            styles.gap ||
-            "0",
-        ) || 0;
-
-      measurementsRef.current = {
-        slider,
-
-        step:
-          cardWidth + gap,
-        maxScroll: Math.max(slider.scrollWidth - slider.clientWidth, 0),
-      };
-      return measurementsRef.current;
-    };
-
-  /* =========================================================
      UPDATE ARROWS + INDICATORS
   ========================================================= */
 
-  const updateSlider =
+  const updateSlider = useCallback(
     () => {
       const measurements =
-        getMeasurements();
+        measurementsRef.current;
 
       if (!measurements) {
         return;
@@ -162,7 +111,8 @@ export default function RelatedBlogCarousel({
         currentScroll <
           maxScroll - 4,
       );
-    };
+    }, [],
+  );
 
   /* =========================================================
      SCROLL / RESIZE
@@ -184,29 +134,55 @@ export default function RelatedBlogCarousel({
         updateSlider();
       });
     };
-    const measure = () => {
-      measurementsRef.current = null;
+    const card = slider.querySelector("[data-related-blog-card]");
+    if (!card) return;
+
+    let cardWidth = 0;
+    const measure = (entries = []) => {
+      const cardEntry = entries.find((entry) => entry.target === card);
+      if (cardEntry) {
+        const box = cardEntry.borderBoxSize;
+        cardWidth = (box?.[0] || box)?.inlineSize || card.offsetWidth;
+      }
+      if (!cardWidth) cardWidth = card.offsetWidth;
+
+      // ResizeObserver runs after layout. Read all geometry together here,
+      // before scheduling React updates; scroll/click handlers use this cache.
+      const gap = Number.parseFloat(window.getComputedStyle(slider).columnGap) || 0;
+      measurementsRef.current = {
+        slider,
+        step: cardWidth + gap,
+        maxScroll: Math.max(slider.scrollWidth - slider.clientWidth, 0),
+      };
       scheduleUpdate();
     };
 
-    // Scroll only reads the current offset. Re-measure card geometry when its
-    // size changes, rather than forcing a layout for every scroll event.
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
-    observer?.observe(slider);
-    const card = slider.querySelector("[data-related-blog-card]");
-    if (card) observer?.observe(card);
-    measure();
+    const onResize = () => {
+      cardWidth = 0;
+      measure();
+    };
+    if (observer) {
+      observer.observe(slider);
+      observer.observe(card);
+    } else {
+      // Only older browsers need an explicit initial measurement.
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        measure();
+      });
+      window.addEventListener("resize", onResize, { passive: true });
+    }
     slider.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", measure, { passive: true });
 
     return () => {
       window.cancelAnimationFrame(frame);
       observer?.disconnect();
       measurementsRef.current = null;
       slider.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", measure);
+      window.removeEventListener("resize", onResize);
     };
-  }, []);
+  }, [updateSlider]);
 
   /* =========================================================
      ONE CARD PER CLICK
@@ -227,7 +203,7 @@ export default function RelatedBlogCarousel({
     direction,
   ) => {
     const measurements =
-      getMeasurements();
+      measurementsRef.current;
 
     if (!measurements) {
       return;

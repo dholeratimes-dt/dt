@@ -1,4 +1,6 @@
 "use client";
+import PhoneInput from "@/app/(main)/components/PhoneInput";
+
 import { useState, useEffect, useRef } from "react";
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -91,8 +93,8 @@ export default function PopupScroll({ title }) {
       return false;
     }
 
-    if (!/^\d{10,15}$/.test(formData.mobileNumber.replace(/\D/g, ""))) {
-      setErrorMessage("Please enter a valid mobile number (10-15 digits)");
+    if (!/^\d{10}$/.test(formData.mobileNumber.replace(/\D/g, ""))) {
+      setErrorMessage("Please enter a valid mobile number (10 digits)");
       return false;
     }
 
@@ -291,9 +293,8 @@ export default function PopupScroll({ title }) {
                       className="relative"
                     >
                       <FaPhoneAlt className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#d3b36b]" />
-                      <input
+                      <PhoneInput
                         name="phone"
-                        type="tel"
                         placeholder="Phone Number *"
                         value={formData.phone}
                         onChange={handleChange}

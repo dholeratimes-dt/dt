@@ -261,7 +261,8 @@ export default function Navbar({ whatsappNumber = "" }) {
 
   const menuButtonRef = useRef(null);
 
-  const lastTrackedPath = useRef(null);
+  // GTM sends the initial PageView. Only client-side route changes need one here.
+  const lastTrackedPath = useRef(pathname);
 
   const isHome = pathname === "/";
 

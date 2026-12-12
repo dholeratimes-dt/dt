@@ -1,4 +1,6 @@
 "use client";
+import PhoneInput from "@/app/(main)/components/PhoneInput";
+
 import React, { useState } from "react";
 import Link from "next/link";
 import { UserIcon, PhoneIcon, MailIcon } from "lucide-react";
@@ -37,7 +39,7 @@ export default function EventForm() {
     const formattedPhone = formData.phoneNumber.replace(/\D/g, '');
     
     // Additional validation for phone number
-    if (formattedPhone.length < 10) {
+    if (formattedPhone.length !== 10) {
       setError("Please enter a valid phone number");
       setIsLoading(false);
       return;
@@ -130,15 +132,13 @@ export default function EventForm() {
                 </label>
                 <div className="relative">
                   <PhoneIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
-                  <input
-                    type="tel"
+                  <PhoneInput
                     name="phoneNumber"
                     value={formData.phoneNumber}
                     onChange={handleChange}
                     required
                     className="pl-10 block w-full border-gray-300 rounded-md p-3 border focus:ring-[#151f28] focus:border-[#151f28]"
                     placeholder="Enter your phone number"
-                    maxLength="15" // Set a reasonable max length
                   />
                 </div>
               </div>

@@ -1,3 +1,5 @@
+
+import PhoneInput from "@/app/(main)/components/PhoneInput";
 import { useState, useEffect, useRef } from "react";
 import { User, Phone, MessageCircle } from "lucide-react";
 
@@ -69,8 +71,8 @@ export default function ContactForm({
       return false;
     }
 
-    if (!/^\d{10,15}$/.test(formData.phone.replace(/\D/g, ''))) {
-      setErrorMessage("Please enter a valid phone number (10-15 digits)");
+    if (!/^\d{10}$/.test(formData.phone.replace(/\D/g, ''))) {
+      setErrorMessage("Please enter a valid phone number (10 digits)");
       return false;
     }
 
@@ -220,9 +222,8 @@ export default function ContactForm({
             {/* Mobile Number Input */}
             <div className="relative">
               <Phone className="absolute left-4 top-4 text-gray-500 w-5 h-5" />
-              <input
+              <PhoneInput
                 name="phone"
-                type="tel"
                 placeholder="Mobile Number *"
                 value={formData.phone}
                 onChange={handleChange}

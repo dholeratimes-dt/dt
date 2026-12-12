@@ -1,4 +1,6 @@
 "use client"
+import PhoneInput from "@/app/(main)/components/PhoneInput";
+
 import React, { useState, useEffect } from 'react';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
@@ -85,8 +87,8 @@ export default function CostSheet() {
     }
 
     // Simple phone validation
-    if (!/^\d{10,15}$/.test(formData.phone)) {
-      setErrorMessage("Please enter a valid phone number (10-15 digits)");
+    if (!/^\d{10}$/.test(formData.phone)) {
+      setErrorMessage("Please enter a valid phone number (10 digits)");
       return false;
     }
 
@@ -402,14 +404,11 @@ const submitToCRM = async () => {
             <tr className="border-b">
               <td className="p-2 font-semibold">Phone Number *</td>
               <td className="p-2">
-                <input
-                  type="tel"
+                <PhoneInput
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
                   className="border p-2 w-full rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                  minLength="10"
-                  maxLength="15"
                   required
                 />
               </td>

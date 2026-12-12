@@ -1,4 +1,5 @@
 "use client";
+import PhoneInput from "@/app/(main)/components/PhoneInput";
 
 import React, {
   useEffect,
@@ -438,12 +439,12 @@ export default function PopupForm({ initiallyOpen = false }) {
       );
 
     if (
-      !/^\d{10,15}$/.test(
+      !/^\d{10}$/.test(
         normalizedPhone,
       )
     ) {
       setErrorMessage(
-        "Please enter a valid mobile number (10-15 digits)",
+        "Please enter a valid mobile number (10 digits)",
       );
 
       return false;
@@ -920,8 +921,7 @@ export default function PopupForm({ initiallyOpen = false }) {
                         "
                       />
 
-                      <input
-                        type="tel"
+                      <PhoneInput
                         id="mobileNumber"
                         name="mobileNumber"
                         value={
@@ -931,7 +931,6 @@ export default function PopupForm({ initiallyOpen = false }) {
                           handleChange
                         }
                         required
-                        inputMode="tel"
                         autoComplete="tel"
                         placeholder="Enter your phone number"
                         className="

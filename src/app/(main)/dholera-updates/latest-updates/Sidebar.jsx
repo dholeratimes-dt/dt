@@ -1,8 +1,10 @@
 "use client";
+import PhoneInput from "@/app/(main)/components/PhoneInput";
 
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import useRecaptcha from "@/hooks/useRecaptcha";
 
 import LeadForm from "../../dholera-sir/LeadForm";
@@ -230,12 +232,12 @@ export default function SidebarWithForm({
       );
 
     if (
-      !/^\d{10,15}$/.test(
+      !/^\d{10}$/.test(
         normalizedPhone,
       )
     ) {
       setErrorMessage(
-        "Please enter a valid phone number (10-15 digits)",
+        "Please enter a valid phone number (10 digits)",
       );
 
       return false;
@@ -453,8 +455,7 @@ export default function SidebarWithForm({
               "
             />
 
-            <input
-              type="tel"
+            <PhoneInput
               name="phone"
               placeholder="Enter your phone number"
               value={
@@ -464,7 +465,6 @@ export default function SidebarWithForm({
                 handleChange
               }
               autoComplete="tel"
-              inputMode="tel"
               required
               className="
                 min-h-[50px]
@@ -860,6 +860,7 @@ export default function SidebarWithForm({
       </div>
       {/* CONSULTATION FORM POPUP */}
 
+      {typeof document !== "undefined" && createPortal(<>
       <AnimatePresence>
         {isContactFormOpen && (
           <motion.div
@@ -1319,6 +1320,7 @@ export default function SidebarWithForm({
           </motion.div>
         )}
       </AnimatePresence>
+      </>, document.body)}
     </div>
   );
 }

@@ -1,4 +1,6 @@
 "use client"
+import PhoneInput from "@/app/(main)/components/PhoneInput";
+
 import React, { useState, useEffect } from 'react';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
@@ -206,8 +208,7 @@ export default function CostSheet() {
             <tr className="border-b">
               <td className="p-2 font-semibold">Phone Number</td>
               <td className="p-2">
-                <input
-                  type="number"
+                <PhoneInput
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}

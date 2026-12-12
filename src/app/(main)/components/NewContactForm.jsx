@@ -1,4 +1,5 @@
 "use client";
+import PhoneInput from "@/app/(main)/components/PhoneInput";
 
 import {
   useEffect,
@@ -248,10 +249,10 @@ export default function ContactForm({
       );
 
     if (
-      !/^\d{10,15}$/.test(phone)
+      !/^\d{10}$/.test(phone)
     ) {
       setErrorMessage(
-        "Please enter a valid phone number (10-15 digits)",
+        "Please enter a valid phone number (10 digits)",
       );
 
       return false;
@@ -785,10 +786,9 @@ export default function ContactForm({
                   "
                 />
 
-                <input
+                <PhoneInput
                   id="common-contact-phone"
                   name="phone"
-                  type="tel"
                   placeholder="Phone Number *"
                   value={
                     formData.phone
@@ -797,7 +797,6 @@ export default function ContactForm({
                     handleChange
                   }
                   autoComplete="tel"
-                  inputMode="tel"
                   required
                   className={`
                     ${inputClass}

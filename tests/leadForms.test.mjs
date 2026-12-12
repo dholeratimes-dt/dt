@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
 import vm from "node:vm";
@@ -172,7 +172,10 @@ function uiHarness() {
         return init?.method === "POST" ? respond(url, init) : configure();
       },
       require: (name) => {
-        if (name.startsWith("@/")) return load(`${name.slice(2)}.js`);
+        if (name.startsWith("@/")) {
+          const path = name.slice(2);
+          return load(existsSync(new URL(`${path}.js`, base)) ? `${path}.js` : `${path}.jsx`);
+        }
         if (name === "./popupTriggers") return load("app/(main)/components/home2/popupTriggers.js");
         if (name === "./PopUpForm") return load("app/(main)/components/home2/PopUpForm.jsx");
         if (name === "next/dynamic") return (loader) => {
@@ -197,6 +200,9 @@ function uiHarness() {
     respondWith: (fn) => { respond = fn; },
     configureWith: (fn) => { configure = fn; },
     setPath: (value) => { pathname = value; },
+    async render(element) {
+      await React.act(async () => { root.render(element); await tick(); });
+    },
     async mount(...paths) {
       await React.act(async () => {
         root.render(React.createElement(React.Fragment, null, ...paths.map((entry) => {
@@ -236,6 +242,90 @@ const sidebar = "app/(main)/dholera-updates/latest-updates/Sidebar.jsx";
 const contact = "app/(main)/components/NewContactForm.jsx";
 const posts = (ui) => ui.calls.filter(({ init }) => init?.method === "POST");
 
+test("phone inputs keep only ten digits for typing, autofill, and formatted pastes", async () => {
+  const ui = uiHarness();
+  try {
+    const PhoneInput = ui.load("app/(main)/components/PhoneInput.jsx").default;
+    const inputRef = React.createRef();
+    function PhoneFixture() {
+      const [value, setValue] = React.useState("");
+      return React.createElement("form", {},
+        React.createElement(PhoneInput, {
+          ref: inputRef, name: "phone", value, required: true,
+          onChange: (event) => setValue(event.target.value),
+          // Shared constraints must override legacy call-site settings.
+          maxLength: 15, type: "number", inputMode: "tel",
+        }),
+        React.createElement("output", {}, value),
+      );
+    }
+    await ui.render(React.createElement(PhoneFixture));
+    const input = document.querySelector("input");
+    const form = input.form;
+    assert.equal(inputRef.current, input);
+    assert.equal(input.type, "tel");
+    assert.equal(input.inputMode, "numeric");
+    assert.equal(input.maxLength, 10);
+    assert.equal(input.minLength, 10);
+    assert.equal(input.pattern, "[0-9]{10}");
+    for (const [typed, expected] of [
+      ["123456789012345", "1234567890"],
+      ["abc98-765 43210", "9876543210"],
+      ["0001234567", "0001234567"],
+      ["98765", "98765"],
+    ]) {
+      await ui.fill(form, { phone: typed });
+      assert.equal(input.value, expected);
+      assert.equal(document.querySelector("output").textContent, expected);
+      assert.equal(input.checkValidity(), expected.length === 10);
+    }
+    const paste = async (text) => {
+      const event = new window.Event("paste", { bubbles: true, cancelable: true });
+      Object.defineProperty(event, "clipboardData", { value: { getData: () => text } });
+      await React.act(async () => { input.dispatchEvent(event); await tick(); });
+    };
+    await ui.fill(form, { phone: "" });
+    await paste("98765 43210");
+    assert.equal(input.value, "9876543210");
+    assert.equal(document.querySelector("output").textContent, "9876543210");
+    input.setSelectionRange(2, 5);
+    await paste("111111");
+    assert.equal(input.value, "9811143210", "Paste replaces the selection without losing the suffix");
+    assert.equal(document.querySelector("output").textContent, "9811143210");
+    input.setSelectionRange(10, 10);
+    await paste("99999");
+    assert.equal(input.value, "9811143210");
+    await ui.fill(form, { phone: "" });
+    await paste("12345678901234567890");
+    assert.equal(input.value, "1234567890");
+    assert.equal(input.checkValidity(), true);
+  } finally { await ui.close(); }
+});
+
+test("news success popup escapes its sidebar and closes without changing submission behavior", async () => {
+  const ui = uiHarness();
+  try {
+    await ui.mount(sidebar);
+    const form = document.querySelector("#dholera-news-advisor-btn").form;
+    await ui.fill(form, { fullName: "News Reader", phone: "9999999999" });
+    await ui.submit(form);
+    await ui.complete(0);
+    assert.equal(posts(ui).length, 1);
+    assert.equal(JSON.parse(posts(ui)[0].init.body).fields.phone, "9999999999");
+    const dialog = document.querySelector('[aria-labelledby="success-popup-title"]');
+    assert.ok(dialog);
+    assert.equal(dialog.getAttribute("aria-modal"), "true");
+    assert.equal(document.getElementById("root").contains(dialog), false);
+    assert.equal(dialog.parentElement.parentElement, document.body);
+    assert.equal(document.body.style.overflow, "hidden");
+    await React.act(async () => dialog.querySelector("button").click());
+    assert.equal(document.querySelector('[aria-labelledby="success-popup-title"]'), null);
+    assert.equal(document.body.style.overflow, "");
+    assert.equal(posts(ui).length, 1);
+    assert.equal(form.querySelector('[name="fullName"]').value, "");
+  } finally { await ui.close(); }
+});
+
 test("all three forms can submit on one page without sharing widgets or sending duplicate leads", async () => {
   const ui = uiHarness();
   try {
@@ -245,7 +335,7 @@ test("all three forms can submit on one page without sharing widgets or sending 
     const contactForm = document.querySelector("#contact-us-send-enquiry").form;
     await ui.fill(popupForm, { fullName: "Popup Person", mobileNumber: "9999999999" });
     await ui.fill(sidebarForm, { fullName: "Sidebar Person", phone: "8888888888" });
-    await ui.fill(contactForm, { fullName: "Contact Person", phone: "+91 77777 77777", email: "person@example.com" });
+    await ui.fill(contactForm, { fullName: "Contact Person", phone: "7777777777", email: "person@example.com" });
     for (const form of [popupForm, sidebarForm, contactForm]) await ui.submit(form);
     await ui.submit(popupForm);
     assert.equal(ui.calls.filter(({ init }) => init?.method !== "POST").length, 1);
@@ -258,7 +348,7 @@ test("all three forms can submit on one page without sharing widgets or sending 
     await ui.complete(2);
     assert.equal(posts(ui).length, 3);
     const enquiry = JSON.parse(posts(ui)[2].init.body);
-    assert.equal(enquiry.fields.phone, "917777777777");
+    assert.equal(enquiry.fields.phone, "7777777777");
     assert.equal(enquiry.fields.email, "person@example.com");
     assert.equal(enquiry.fields.source, "Dholera Times Google Ads");
     assert.deepEqual(ui.resets, [1, 0, 2]);

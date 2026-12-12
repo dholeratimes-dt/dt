@@ -1,4 +1,5 @@
 "use client";
+import PhoneInput from "@/app/(main)/components/PhoneInput";
 
 import { useId, useRef, useState } from "react";
 import {
@@ -76,9 +77,9 @@ export default function HeroForm({
         "Please fill in all required fields.";
     }
 
-    if (!/^\d{10,15}$/.test(cleanedPhone)) {
+    if (!/^\d{10}$/.test(cleanedPhone)) {
       errors.phone =
-        "Please enter a valid phone number (10–15 digits).";
+        "Please enter a valid phone number (10 digits).";
     }
 
     setFieldErrors(errors);
@@ -404,13 +405,11 @@ export default function HeroForm({
                 "
               />
 
-              <input
+              <PhoneInput
                 ref={phoneRef}
                 id={`${formId}-phone`}
                 name="phone"
                 aria-label="Phone number"
-                type="tel"
-                inputMode="tel"
                 autoComplete="tel"
                 enterKeyHint="send"
                 placeholder="Enter your phone number"

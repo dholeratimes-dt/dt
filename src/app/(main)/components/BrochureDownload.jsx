@@ -1,4 +1,6 @@
 "use client";
+import PhoneInput from "@/app/(main)/components/PhoneInput";
+
 import { useState,useCallback, useRef } from "react";
 import { FaUser, FaPhoneAlt } from "react-icons/fa";
 import Image from "next/image";
@@ -94,8 +96,8 @@ export default function BrochureDownload({
       return false;
     }
 
-    if (!/^\d{10,15}$/.test(formData.phone)) {
-      setErrorMessage("Please enter a valid phone number (10-15 digits)");
+    if (!/^\d{10}$/.test(formData.phone)) {
+      setErrorMessage("Please enter a valid phone number (10 digits)");
       return false;
     }
 
@@ -430,14 +432,11 @@ export default function BrochureDownload({
                   className="relative"
                 >
                   <FaPhoneAlt className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#d3b36b]" />
-                  <input
+                  <PhoneInput
                     name="phone"
-                    type="tel"
                     placeholder="Phone Number"
                     value={formData.phone}
                     onChange={handleChange}
-                    minLength="10"
-                    maxLength="15"
                     required
                     className="w-full p-4 pl-12 bg-white text-gray-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#b69b5e] border border-gray-700 hover:border-[#d3b36b] transition-colors"
                   />

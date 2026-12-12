@@ -1,4 +1,6 @@
 "use client"
+import PhoneInput from "@/app/(main)/components/PhoneInput";
+
 import { useState } from "react";
 import { FaUser, FaEnvelope, FaPhoneAlt } from "react-icons/fa";
 import { X } from "lucide-react"; // Import the X icon from lucide-react
@@ -181,9 +183,8 @@ export default function PopupForm3({ title, headline, buttonName, onClose, onSuc
             {/* Phone Number Input */}
             <div className="relative">
               <FaPhoneAlt className="absolute left-4 top-4 text-gray-500" />
-              <input
+              <PhoneInput
                 name="phone"
-                type="tel"
                 placeholder="Phone Number *"
                 value={formData.phone}
                 onChange={handleChange}

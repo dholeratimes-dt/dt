@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 import {
   FaEnvelope,
@@ -9,32 +6,10 @@ import {
 } from "react-icons/fa";
 
 /* ============================================================
-   ROUTES
-============================================================ */
-
-const SANITY_CONTENT_ROUTES = [
-  "/dholera-sir",
-  "/dholera-updates/blogs",
-  "/dholera-updates/latest-updates",
-];
-
-/* ============================================================
    FOOTER
 ============================================================ */
 
 export default function Footer() {
-  const pathname = usePathname();
-  const disablePrefetch = pathname === "/" || pathname?.startsWith("/dholera-updates/blogs");
-
-  const showProjectLinks =
-    SANITY_CONTENT_ROUTES.some(
-      (route) =>
-        pathname === route ||
-        pathname?.startsWith(
-          `${route}/`,
-        ),
-    );
-
   /* ==========================================================
      SHARED STYLES
   ========================================================== */
@@ -174,7 +149,7 @@ export default function Footer() {
      SOCIAL LINKS
   ========================================================== */
 
-  const SocialLinks = () => (
+  const socialLinks = (
     <div
       className="
         flex
@@ -419,7 +394,7 @@ export default function Footer() {
             </div>
 
             <div className="mt-4">
-              <SocialLinks />
+              {socialLinks}
             </div>
           </section>
 
@@ -587,7 +562,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-0.5">
               <li>
                 <Link
-                  prefetch={disablePrefetch ? false : null}
+                  prefetch={false}
                   href="/dholera-sir"
                   className={linkClass}
                 >
@@ -597,7 +572,7 @@ export default function Footer() {
 
               <li>
                 <Link
-                  prefetch={disablePrefetch ? false : null}
+                  prefetch={false}
                   href="/dholera-updates/latest-updates"
                   className={linkClass}
                 >
@@ -607,7 +582,7 @@ export default function Footer() {
 
               <li>
                 <Link
-                  prefetch={disablePrefetch ? false : null}
+                  prefetch={false}
                   href="/dholera-updates/blogs"
                   className={linkClass}
                 >
@@ -617,7 +592,7 @@ export default function Footer() {
 
               <li>
                 <Link
-                  prefetch={disablePrefetch ? false : null}
+                  prefetch={false}
                   href="/about"
                   className={linkClass}
                 >
@@ -627,7 +602,7 @@ export default function Footer() {
 
               <li>
                 <Link
-                  prefetch={disablePrefetch ? false : null}
+                  prefetch={false}
                   href="/contact/inquiry"
                   className={linkClass}
                 >
@@ -661,7 +636,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-0.5">
               <li>
                 <Link
-                  prefetch={disablePrefetch ? false : null}
+                  prefetch={false}
                   href="/policies/privacy"
                   className={linkClass}
                 >
@@ -671,7 +646,7 @@ export default function Footer() {
 
               <li>
                 <Link
-                  prefetch={disablePrefetch ? false : null}
+                  prefetch={false}
                   href="/policies/termsandconditions"
                   className={linkClass}
                 >
@@ -681,7 +656,7 @@ export default function Footer() {
 
               <li>
                 <Link
-                  prefetch={disablePrefetch ? false : null}
+                  prefetch={false}
                   href="/copyright"
                   className={linkClass}
                 >

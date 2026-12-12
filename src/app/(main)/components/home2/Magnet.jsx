@@ -1,4 +1,6 @@
 "use client"
+import PhoneInput from "@/app/(main)/components/PhoneInput";
+
 import React, { useState, useEffect, useRef, useCallback, useId } from 'react'
 
 export default function Magnet() {
@@ -161,9 +163,9 @@ export default function Magnet() {
         return false;
       }
   
-      // Phone validation - accept various formats (10-15 digits)
-      if (!/^\d{10,15}$/.test(formData.phone.replace(/\D/g, ''))) {
-        setErrorMessage("Please enter a valid phone number (10-15 digits)");
+      // Phone validation - accept various formats (10 digits)
+      if (!/^\d{10}$/.test(formData.phone.replace(/\D/g, ''))) {
+        setErrorMessage("Please enter a valid phone number (10 digits)");
         return false;
       }
   
@@ -372,16 +374,13 @@ export default function Magnet() {
                 <label htmlFor={`${formId}-phone`} className='block text-xs md:text-base font-medium uppercase tracking-wide mb-2 text-[#d3b36b]'>
                   Phone Number*
                 </label>
-                <input 
-                  type="tel" 
+                <PhoneInput
                   id={`${formId}-phone`}
-                  inputMode="tel"
                   autoComplete="tel"
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="10 digit number"
-                  maxLength="10"
                   className='w-full px-4 py-3 bg-transparent border-b-2 border-[#d3b36b]/30 text-sm md:text-lg outline-none transition-colors text-[#d3b36b] focus:border-[#d3b36b] placeholder:text-[#d3b36b]/40'
                   required
                 />

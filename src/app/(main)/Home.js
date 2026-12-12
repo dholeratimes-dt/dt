@@ -1,4 +1,6 @@
 "use client";
+import PhoneInput from "@/app/(main)/components/PhoneInput";
+
 import Image from "next/image";
 import hero from "@/assets/hero5.webp";
 import dsir from "@/assets/dsir.png";
@@ -178,9 +180,8 @@ export default function Home() {
 
                   <div className="relative flex items-center w-full">
                     <FaPhoneAlt className="absolute left-4 text-gray-500" />
-                    <input
+                    <PhoneInput
                       name="phone"
-                      type="tel"
                       value={formData.phone}
                       onChange={handleChange}
                       required

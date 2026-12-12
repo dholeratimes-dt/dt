@@ -1,4 +1,6 @@
 "use client";
+import PhoneInput from "@/app/(main)/components/PhoneInput";
+
 import { useState, useEffect, useRef } from "react";
 import React from "react";
 
@@ -114,9 +116,9 @@ export default function LeadFormBlock({
       return false;
     }
 
-    // Phone validation - accept various formats (10-15 digits)
-    if (!/^\d{10,15}$/.test(formData.phone.replace(/\D/g, ""))) {
-      setErrorMessage("Please enter a valid phone number (10-15 digits)");
+    // Phone validation - accept various formats (10 digits)
+    if (!/^\d{10}$/.test(formData.phone.replace(/\D/g, ""))) {
+      setErrorMessage("Please enter a valid phone number (10 digits)");
       return false;
     }
 
@@ -275,14 +277,12 @@ export default function LeadFormBlock({
 
             <label className="grid gap-1.5 text-sm font-bold text-[#222222]">
               Phone Number
-              <input
-                type="tel"
+              <PhoneInput
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
                 placeholder="Enter your phone number"
                 autoComplete="tel"
-                inputMode="tel"
                 className="min-h-12 w-full rounded-xl border border-[#dddddd] bg-white px-4 text-base text-[#111111] outline-none transition focus:border-[#d3b36b] focus:ring-4 focus:ring-[#d3b36b]/20"
               />
             </label>

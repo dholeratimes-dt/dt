@@ -1,4 +1,5 @@
 "use client";
+import PhoneInput from "@/app/(main)/components/PhoneInput";
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -110,8 +111,8 @@ export default function RageClickPopup() {
 
     const name = formData.name.trim();
     const phone = formData.phone.replace(/\D/g, "");
-    if (!name || !/^[+\d\s().-]+$/.test(formData.phone) || !/^\d{10,15}$/.test(phone)) {
-      setErrorMessage("Please enter your name and a valid phone number (10–15 digits).");
+    if (!name || !/^[+\d\s().-]+$/.test(formData.phone) || !/^\d{10}$/.test(phone)) {
+      setErrorMessage("Please enter your name and a valid phone number (10 digits).");
       return;
     }
 
@@ -200,7 +201,7 @@ export default function RageClickPopup() {
           </div>
           <div>
             <label htmlFor="rage-popup-phone" className="mb-2 block text-sm font-medium">Phone number *</label>
-            <input id="rage-popup-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={25} value={formData.phone} onChange={handleChange} disabled={isLoading} placeholder="Your phone number" aria-describedby={errorMessage ? "rage-popup-error" : undefined} className="min-h-12 w-full rounded-lg border border-gray-300 px-3 py-3 text-base focus:border-[#be9233] focus:outline-none focus:ring-2 focus:ring-[#be9233]/30" />
+            <PhoneInput id="rage-popup-phone" name="phone" autoComplete="tel" required value={formData.phone} onChange={handleChange} disabled={isLoading} placeholder="Your phone number" aria-describedby={errorMessage ? "rage-popup-error" : undefined} className="min-h-12 w-full rounded-lg border border-gray-300 px-3 py-3 text-base focus:border-[#be9233] focus:outline-none focus:ring-2 focus:ring-[#be9233]/30" />
           </div>
           {errorMessage && <p id="rage-popup-error" role="alert" className="text-sm leading-relaxed text-red-700">{errorMessage}</p>}
           <button type="submit" disabled={isLoading} className="min-h-12 w-full rounded-lg bg-[#be9233] px-4 py-3 text-base font-semibold text-[#151f28] hover:bg-[#dbaf51] disabled:cursor-wait disabled:opacity-60">

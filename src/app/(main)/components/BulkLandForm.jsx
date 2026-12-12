@@ -45,9 +45,9 @@
 //       return false;
 //     }
 
-//     // Phone validation - accept various formats (10-15 digits)
-//     if (!/^\d{10,15}$/.test(formData.phone.replace(/\D/g, ""))) {
-//       setErrorMessage("Please enter a valid phone number (10-15 digits)");
+//     // Phone validation - accept various formats (10 digits)
+//     if (!/^\d{10}$/.test(formData.phone.replace(/\D/g, ""))) {
+//       setErrorMessage("Please enter a valid phone number (10 digits)");
 //       return false;
 //     }
 
@@ -256,6 +256,7 @@
 //   );
 // }
 "use client";
+import PhoneInput from "@/app/(main)/components/PhoneInput";
 
 import { useEffect, useState } from "react";
 
@@ -358,9 +359,9 @@ export default function BulkLand({ title, buttonName, pageName }) {
 
     const normalizedPhone = formData.phone.replace(/\D/g, "");
 
-    if (!/^\d{10,15}$/.test(normalizedPhone)) {
+    if (!/^\d{10}$/.test(normalizedPhone)) {
       setErrorMessage(
-        "Please enter a valid phone number between 10 and 15 digits.",
+        "Please enter a valid 10-digit phone number.",
       );
 
       return false;
@@ -797,14 +798,12 @@ export default function BulkLand({ title, buttonName, pageName }) {
                       </span>
                     </label>
 
-                    <input
-                      type="tel"
+                    <PhoneInput
                       id="phone"
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
                       autoComplete="tel"
-                      inputMode="tel"
                       required
                       disabled={isLoading}
                       placeholder="Enter your phone number"

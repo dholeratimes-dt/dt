@@ -1,4 +1,6 @@
 "use client";
+import PhoneInput from "@/app/(main)/components/PhoneInput";
+
 import { useState, useCallback, useRef } from "react";
 import { FaUser, FaEnvelope, FaPhoneAlt } from "react-icons/fa";
 
@@ -60,8 +62,8 @@ export default function ContactForm({ title, headline, buttonName, onClose }) {
       return false;
     }
 
-    if (!/^\d{10,15}$/.test(formData.phone.replace(/\D/g, ""))) {
-      setErrorMessage("Please enter a valid phone number (10-15 digits)");
+    if (!/^\d{10}$/.test(formData.phone.replace(/\D/g, ""))) {
+      setErrorMessage("Please enter a valid phone number (10 digits)");
       return false;
     }
 
@@ -256,9 +258,8 @@ export default function ContactForm({ title, headline, buttonName, onClose }) {
             {/* Phone Number Input */}
             <div className="relative">
               <FaPhoneAlt className="absolute left-4 top-4 text-gray-500" />
-              <input
+              <PhoneInput
                 name="phone"
-                type="tel"
                 placeholder="Phone Number *"
                 value={formData.phone}
                 onChange={handleChange}

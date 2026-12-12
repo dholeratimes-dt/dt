@@ -1,4 +1,6 @@
 "use client";
+import PhoneInput from "@/app/(main)/components/PhoneInput";
+
 import { useState, useCallback, useRef } from "react";
 import React from "react";
 import { motion } from "framer-motion";
@@ -60,9 +62,9 @@ export default function CommonForm({ title }) {
       return false;
     }
 
-    // Phone validation - accept various formats (10-15 digits)
-    if (!/^\d{10,15}$/.test(formData.phone.replace(/\D/g, ""))) {
-      setErrorMessage("Please enter a valid phone number (10-15 digits)");
+    // Phone validation - accept various formats (10 digits)
+    if (!/^\d{10}$/.test(formData.phone.replace(/\D/g, ""))) {
+      setErrorMessage("Please enter a valid phone number (10 digits)");
       return false;
     }
 
@@ -277,8 +279,7 @@ export default function CommonForm({ title }) {
                     >
                       Phone Number *
                     </label>
-                    <input
-                      type="tel"
+                    <PhoneInput
                       id="phone"
                       name="phone"
                       value={formData.phone}
