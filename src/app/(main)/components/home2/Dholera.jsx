@@ -169,7 +169,7 @@ export default function Dholera() {
               Dholera Smart City is a planned greenfield smart city
               in Gujarat, developed within the Dholera (धोलेर) Special
               Investment Region{" "}
-              <Link
+              <Link prefetch={false}
                 href="/dholera-sir"
                 className="text-blue-600 hover:underline"
               >

@@ -8,6 +8,11 @@ const nextConfig = {
   output: "standalone",
   poweredByHeader: false,
   compress: true,
+  // Deliver the Tailwind styles with the first HTML response, avoiding a
+  // render-blocking stylesheet round trip on slow mobile connections.
+  experimental: {
+    inlineCss: true,
+  },
   // Keep titles, descriptions and canonical links in the initial <head> for
   // HTML validators and crawlers that do not execute streamed metadata scripts.
   htmlLimitedBots: /.*/,
@@ -24,6 +29,15 @@ const nextConfig = {
   async redirects() {
     validateRedirectRules(siteRedirectRules);
     return siteRedirectRules;
+  },
+  async headers() {
+    return [{
+      source: "/robots.txt",
+      headers: [{
+        key: "Cache-Control",
+        value: "public, max-age=3600, stale-while-revalidate=86400",
+      }],
+    }];
   },
 };
 

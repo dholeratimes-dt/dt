@@ -208,7 +208,7 @@ export default function WhyDT() {
               sm:text-[16px]
             "
           >
-            <Link
+            <Link prefetch={false}
               href="/about"
               className="text-blue-600 hover:underline"
             >

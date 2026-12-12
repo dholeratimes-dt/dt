@@ -1,10 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { ArrowRight } from "lucide-react";
 
 import { getHomeUpdates } from "@/lib/homeUpdates";
-import { getSanityImageUrl } from "@/sanity/lib/image";
+import SanityImage from "./blog/SanityImage";
 
 import RelatedBlogCarousel from "./LatestBlogCrousel";
 
@@ -68,22 +67,6 @@ function RelatedBlogCard({ item, type }) {
   const formattedDate =
     getFormattedDate(publishedDate);
 
-  /*
-   * 800px is sufficient here because:
-   *
-   * Mobile card max width ≈ 390px
-   * 2x DPR ≈ 780px
-   *
-   * Previously 900px was requested from Sanity.
-   */
-  const imageUrl = item.mainImage
-    ? getSanityImageUrl(
-        item.mainImage,
-        800,
-        450,
-      )
-    : null;
-
   return (
     <article
       data-related-blog-card
@@ -134,6 +117,7 @@ function RelatedBlogCard({ item, type }) {
     >
       <Link
         href={item.href || href}
+        prefetch={false}
         className="
           flex
           h-full
@@ -165,9 +149,12 @@ function RelatedBlogCard({ item, type }) {
             bg-black/[0.025]
           "
         >
-          {imageUrl ? (
-            <Image
-              src={imageUrl}
+          {item.mainImage?.asset ? (
+            <SanityImage
+              image={item.mainImage}
+              width={800}
+              height={450}
+              quality={60}
               alt={
                 item.mainImage?.alt ||
                 item.title ||
@@ -400,6 +387,7 @@ function ViewAllUpdatesLink() {
   return (
     <Link
       href="/dholera-updates/latest-updates"
+      prefetch={false}
       className="
         group/view
 

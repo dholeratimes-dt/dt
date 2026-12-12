@@ -212,7 +212,7 @@ export default function ExploreDholera() {
             "
           >
             Invest in Registry Ready Plots in Dholera{" "}
-            <span className="text-brand">from ₹10 Lakh</span>
+            <span className="text-brand">from <span className="font-sans">₹</span>10 Lakh</span>
           </h2>
 
           {/* =====================================================
@@ -724,7 +724,7 @@ export default function ExploreDholera() {
                       pt-5
                     "
                   >
-                    <Link
+                    <Link prefetch={false}
                       href={href}
                       className="
                         inline-flex

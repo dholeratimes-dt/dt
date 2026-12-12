@@ -223,7 +223,7 @@ function resolveElementTheme(element) {
 
 export default function Navbar({ whatsappNumber = "" }) {
   const pathname = usePathname() || "/";
-  const isBlogRoute =
+  const disablePrefetch = pathname === "/" ||
     pathname.startsWith("/dholera-updates/blogs") ||
     pathname.startsWith("/legal-document");
 
@@ -962,7 +962,7 @@ export default function Navbar({ whatsappNumber = "" }) {
 
                 return (
                   <Link
-                    prefetch={isBlogRoute ? false : null}
+                    prefetch={disablePrefetch ? false : null}
                     key={item.path}
                     href={item.path}
                     onClick={() => setDropdown(null)}
@@ -1137,7 +1137,7 @@ export default function Navbar({ whatsappNumber = "" }) {
           {/* LOGO */}
 
           <Link
-            prefetch={isBlogRoute ? false : null}
+            prefetch={disablePrefetch ? false : null}
             href="/"
             aria-label="Dholera Times home"
             className={`
@@ -1209,7 +1209,7 @@ export default function Navbar({ whatsappNumber = "" }) {
 
               return (
                 <Link
-                  prefetch={isBlogRoute ? false : null}
+                  prefetch={disablePrefetch ? false : null}
                   key={item.path}
                   href={item.path}
                   aria-current={current(item.path)}
@@ -1254,7 +1254,7 @@ export default function Navbar({ whatsappNumber = "" }) {
             {/* CONTACT */}
 
             <Link
-              prefetch={isBlogRoute ? false : null}
+              prefetch={disablePrefetch ? false : null}
               href={CONTACT.path}
               aria-current={current(CONTACT.path)}
               onClick={() => setDropdown(null)}
@@ -1666,7 +1666,7 @@ export default function Navbar({ whatsappNumber = "" }) {
 
                   return (
                     <Link
-                      prefetch={isBlogRoute ? false : null}
+                      prefetch={disablePrefetch ? false : null}
                       key={item.path}
                       href={item.path}
                       aria-current={current(item.path)}
@@ -1826,7 +1826,7 @@ export default function Navbar({ whatsappNumber = "" }) {
 
                     return (
                       <Link
-                        prefetch={isBlogRoute ? false : null}
+                        prefetch={disablePrefetch ? false : null}
                         key={item.path}
                         href={item.path}
                         aria-current={current(item.path)}
@@ -1965,7 +1965,7 @@ export default function Navbar({ whatsappNumber = "" }) {
               `}
             >
               <Link
-                prefetch={isBlogRoute ? false : null}
+                prefetch={disablePrefetch ? false : null}
                 href={enquiryHref}
                 target={hasWhatsApp ? "_blank" : undefined}
                 rel={hasWhatsApp ? "noopener noreferrer" : undefined}

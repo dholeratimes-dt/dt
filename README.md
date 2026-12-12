@@ -20,6 +20,61 @@ You can start editing the page by modifying `app/page.js`. The page auto-updates
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Performance and SEO checks
+
+Measure a production build, since `next dev` includes debugging code and compiles
+routes on demand. Keep the development server on port 3000 and use a separate
+terminal for the production audit:
+
+```powershell
+$env:DT_BUILD_DIR = ".next-perf"
+npm run build
+npm start -- --port 3100
+```
+
+Run Chrome Lighthouse against `http://localhost:3100/` in a fresh incognito
+session, using the mobile preset and both Performance and SEO categories. Check
+`http://localhost:3100/robots.txt` directly as well. The static file needs no
+route compilation or CMS access and is cached for one hour.
+
+Production builds inline CSS to remove the initial stylesheet request waterfall.
+This uses Next.js 15's experimental `inlineCss` option: styles are included with
+each HTML response rather than cached separately. Recheck first visits and
+repeat visits when changing this setting or upgrading Next.js.
+
+Tracking remains enabled on page load. The GTM container includes Google Ads,
+GA4, Meta and Clarity; their network requests and main-thread work contribute to
+the measured score. Review duplicate destinations and unused tags in GTM when
+maintaining the container. No tracking is disabled for Lighthouse.
+
+Run the regression suite with `node --test tests/*.test.mjs`.
+
+The GTM performance draft at
+`artifacts/gtm/GTM-NLL6M3PL.performance-draft.json` preserves all existing tags,
+event parameters, click/form triggers, consent settings, Meta attribution code,
+and Clarity recording. Its `DT - Combined Google tag verified` constant defaults
+to `false`, so importing it does not suppress any existing tracking.
+
+Before enabling that constant, a Google tag administrator must review the three
+tags' account settings and combine them while retaining GA4 `G-7TB2TDXYX0` and
+Ads `AW-17011995425` / `AW-18098009906` on `GT-T5PQ3QDN`. This account operation
+cannot be performed by editing a GTM export. Google's procedure and configuration
+tradeoffs are documented at https://support.google.com/tagmanager/answer/12329709.
+Only after checking all destinations and previewing pageviews, callback clicks,
+successful `lead_form` submissions, WhatsApp/call events and article events should
+the constant be set to `true` in a review workspace. That suppresses the two
+secondary Initialization configs, retaining the combined tag and every event tag.
+Re-run mobile Lighthouse with real tracking after the preview is deployed; the
+draft's disabled default does not claim a performance score increase.
+
+Regenerate the draft from a fresh export using
+`node scripts/prepare-gtm-performance.mjs <export.json>`.
+
+Production Tailwind builds follow local imports from every App Router entry,
+including dynamic form and modal imports. Unused older components no longer add
+utilities to the shared stylesheet. Development keeps the normal source globs
+so new components receive styles immediately without restarting the server.
+
 ## Local cleanup
 
 Stop any local Next.js server before running `npm run clean`. This removes only

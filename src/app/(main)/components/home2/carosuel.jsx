@@ -1,4 +1,4 @@
-import { getImageProps } from "next/image";
+import ResponsiveHeroImage from "../ResponsiveHeroImage";
 import hero3 from "@/assets/hero/DT-Home-Banner-Web.webp";
 import heroM2 from "@/assets/hero/DT-Home-Banner-Phone2.webp";
 import HeroDesktopFormGate from "./HeroDesktopFormGate";
@@ -8,57 +8,13 @@ import EventRibbon from "./EventRibbon";
 /* RESPONSIVE HERO IMAGE*/
 
 function HeroImage() {
-  const {
-    props: {
-      srcSet: mobileSrcSet,
-      width: mobileWidth,
-      height: mobileHeight,
-    },
-  } = getImageProps({
-    src: heroM2,
-    alt: "Dholera Times",
-    sizes: "100vw",
-    quality: 68,
-  });
-
-  const {
-    props: {
-      srcSet: desktopSrcSet,
-      src: desktopSrc,
-      width: desktopWidth,
-      height: desktopHeight,
-    },
-  } = getImageProps({
-    src: hero3,
-    alt: "Dholera Times",
-    sizes: "100vw",
-    quality: 68,
-  });
-
-  // The server-rendered picture is immediately discoverable. Prioritize the
-  // selected source directly so viewport changes cannot leave an unused preload.
   return (
-    <picture className="block w-full">
-      <source
-        media="(max-width: 767px)"
-        srcSet={mobileSrcSet}
-        sizes="100vw"
-        width={mobileWidth}
-        height={mobileHeight}
-      />
-      <img
-        src={desktopSrc}
-        srcSet={desktopSrcSet}
-        sizes="100vw"
-        width={desktopWidth}
-        height={desktopHeight}
-        alt="Dholera Times"
-        loading="eager"
-        decoding="async"
-        fetchPriority="high"
-        className="block h-auto w-full"
-      />
-    </picture>
+    <ResponsiveHeroImage
+      mobile={heroM2}
+      desktop={hero3}
+      alt="Dholera Times"
+      quality={60}
+    />
   );
 }
 

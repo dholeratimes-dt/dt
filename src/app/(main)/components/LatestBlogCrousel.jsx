@@ -25,6 +25,7 @@ export default function RelatedBlogCarousel({
 }) {
   const sliderRef =
     useRef(null);
+  const measurementsRef = useRef(null);
 
   const [
     canScrollLeft,
@@ -59,6 +60,10 @@ export default function RelatedBlogCarousel({
         return null;
       }
 
+      if (measurementsRef.current) {
+        return measurementsRef.current;
+      }
+
       const card =
         slider.querySelector(
           "[data-related-blog-card]",
@@ -84,12 +89,14 @@ export default function RelatedBlogCarousel({
             "0",
         ) || 0;
 
-      return {
+      measurementsRef.current = {
         slider,
 
         step:
           cardWidth + gap,
+        maxScroll: Math.max(slider.scrollWidth - slider.clientWidth, 0),
       };
+      return measurementsRef.current;
     };
 
   /* =========================================================
@@ -108,14 +115,8 @@ export default function RelatedBlogCarousel({
       const {
         slider,
         step,
+        maxScroll,
       } = measurements;
-
-      const maxScroll =
-        Math.max(
-          slider.scrollWidth -
-            slider.clientWidth,
-          0,
-        );
 
       const currentScroll =
         Math.max(
@@ -175,38 +176,35 @@ export default function RelatedBlogCarousel({
       return;
     }
 
-    const frame =
-      window.requestAnimationFrame(
-        updateSlider,
-      );
+    let frame = 0;
+    const scheduleUpdate = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        updateSlider();
+      });
+    };
+    const measure = () => {
+      measurementsRef.current = null;
+      scheduleUpdate();
+    };
 
-    slider.addEventListener(
-      "scroll",
-      updateSlider,
-      {
-        passive: true,
-      },
-    );
-
-    window.addEventListener(
-      "resize",
-      updateSlider,
-    );
+    // Scroll only reads the current offset. Re-measure card geometry when its
+    // size changes, rather than forcing a layout for every scroll event.
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    observer?.observe(slider);
+    const card = slider.querySelector("[data-related-blog-card]");
+    if (card) observer?.observe(card);
+    measure();
+    slider.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", measure, { passive: true });
 
     return () => {
-      window.cancelAnimationFrame(
-        frame,
-      );
-
-      slider.removeEventListener(
-        "scroll",
-        updateSlider,
-      );
-
-      window.removeEventListener(
-        "resize",
-        updateSlider,
-      );
+      window.cancelAnimationFrame(frame);
+      observer?.disconnect();
+      measurementsRef.current = null;
+      slider.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", measure);
     };
   }, []);
 

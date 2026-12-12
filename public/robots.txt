@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /studio/
+Disallow: /costsheet/
+
+Sitemap: https://www.dholeratimes.com/sitemap.xml
