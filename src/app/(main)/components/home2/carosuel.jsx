@@ -2,7 +2,6 @@ import ResponsiveHeroImage from "../ResponsiveHeroImage";
 import hero3 from "@/assets/hero/DT-Home-Banner-Web.webp";
 import heroM2 from "@/assets/hero/DT-Home-Banner-Phone2.webp";
 import HeroDesktopFormGate from "./HeroDesktopFormGate";
-import EventRibbon from "./EventRibbon";
 
 
 /* RESPONSIVE HERO IMAGE*/
@@ -29,7 +28,6 @@ export default function HOME2() {
       <h1 id="home-heading" className="sr-only">
         Dholera Smart City News, Updates and Investment Insights
       </h1>
-      <EventRibbon />
       {/* HERO BANNER*/}
       <div className="relative m-0 w-full overflow-hidden p-0">
         <HeroImage />
