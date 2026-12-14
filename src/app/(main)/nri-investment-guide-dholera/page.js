@@ -43,11 +43,11 @@ import CommonFAQ from "../components/Common/Faq";
 export const metadata = {
   title: {
     absolute:
-      "NRI Investment in Dholera | Property Guide for NRIs",
+      "About Dholera Times | Dholera Smart City News & Insights",
   },
 
   description:
-    "Explore NRI investment in Dholera, property rules, residential plots, documents, payment options, due diligence and advisory support from Dholera Times.",
+    "Dholera Times, a trusted platform for Dholera Smart City news, development updates, infrastructure, industries and investment insights",
 
   keywords: [
     "NRI investment in Dholera",

@@ -29,11 +29,11 @@ import ResponsiveHeroImage from "../../components/ResponsiveHeroImage";
 
 export const metadata = {
   title: {
-    absolute: "Contact Dholera Times | Dholera News & Property Enquiries",
+    absolute: "Contact Dholera Times for Investment Enquiries",
   },
 
   description:
-    "Contact Dholera Times for Dholera Smart City information, news enquiries, residential plots, pricing, site visits and property assistance.",
+    "Contact Dholera Times for plot details, site visits and investment guidance in Dholera Smart City. Call, WhatsApp or send an enquiry.",
 
   keywords: [
     "Contact Dholera Times",

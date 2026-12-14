@@ -28,7 +28,7 @@ import BlogSlider from "./BlogSlider";
 export const metadata = {
   title: {
     absolute:
-      "Dholera SIR: Smart City, Projects & Updates | Dholera Times",
+      "About Dholera Smart City Project | Dholera Times",
   },
 
   description:

@@ -17,9 +17,9 @@ import LeadForm from "../../dholera-sir/LeadForm";
 export const revalidate = 300;
 
 export const metadata = {
-  title: "Explore Dholera SIR Growth and Updates",
+  title: "Dholera Blogs: Plot Investment Guides | Dholera Times",
   description:
-    "Read expert Dholera Smart City blogs, investment guides, price analysis and infrastructure updates from Dholera Times.",
+    "Read the latest blogs on Dholera Smart City, plots, investment opportunities, and real estate trends. Explore expert insights and project updates.",
   alternates: {
     canonical: "https://www.dholeratimes.com/dholera-updates/blogs",
   },

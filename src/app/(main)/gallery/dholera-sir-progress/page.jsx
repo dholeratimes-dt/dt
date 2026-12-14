@@ -7,9 +7,9 @@ import GalleryDesktop from "./GalleryDesktop";
 /* SEO METADATA*/
 
 export const metadata = {
-  title: "Dholera Smart City Gallery | Dholera Times",
+  title: "Dholera Smart City Gallery | Project Photos & Videos",
   description:
-    "Explore the Dholera Smart City gallery by Dholera Times featuring project visuals, site progress, and development updates in Dholera SIR",
+    "See photos and videos of Dholera Smart City, from the airport and expressway to the solar park, Activation Area and Tata semiconductor plant.",
   keywords:
     "Dholera Smart City, Dholera SIR, Dholera Gujarat, Smart City Dholera, Dholera Project, Dholera Investment",
   alternates: {

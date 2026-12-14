@@ -28,7 +28,7 @@ export const metadata = {
     absolute: "About Dholera Times | Dholera Smart City News & Insights",
   },
   description:
-    "Learn about Dholera Times, a Dholera-focused platform covering Dholera Smart City news, development updates, infrastructure, industries and investment insights.",
+    "Dholera Times, a trusted platform for Dholera Smart City news, development updates, infrastructure, industries and investment insights.",
   keywords: [
     "Dholera Times",
     "Dholera Smart City news",

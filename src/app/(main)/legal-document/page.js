@@ -19,9 +19,9 @@ const CARD_IMAGE_SIZES = `
 export const revalidate = 300;
 
 export const metadata = {
-  title: "Legal Document | Dholera Plot Verification Guides",
+  title: "Dholera Land Legal Documents Guide | Dholera Times",
   description:
-    "Explore Dholera legal document guides covering Plan Pass, Property Card, NA Permission, NOC, Sale Deed and essential documents to check before buying a plot.",
+    "Dholera legal document guides: Plan Pass, Property Card, NA Permission, NOC, Sale Deed and Mutation. Check these before buying a plot.",
   alternates: {
     canonical: `https://www.dholeratimes.com${LEGAL_DOCUMENT_PATH}`,
   },

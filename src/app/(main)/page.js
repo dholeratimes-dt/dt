@@ -118,8 +118,8 @@ const faqSchema = {
 
 export async function generateMetadata() {
   return {
-    title: "Dholera Smart City News, Updates & Investment | Dholera Times",
-    description: "Get the latest Dholera Smart City news, project updates, infrastructure developments, semiconductor investments, real estate insights and plot investment guides with Dholera Times",
+    title: "About Dholera Smart City Project | Dholera Times",
+    description: "Explore Dholera SIR, its master plan, Activation Area, infrastructure, connectivity, industries, major projects and latest development status.",
     keywords: [
       "Dholera Smart City",
       "Dholera Smart City news",
