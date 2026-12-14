@@ -16,12 +16,28 @@ function nextRedirect(path) {
 }
 const rule = (source, destination, permanent = true) => ({ source, destination, permanent });
 
-test("the two live self-redirects are absent from Next's case-insensitive redirect table", () => {
+test("case-only aliases are absent from Next's case-insensitive redirect table", () => {
   for (const path of canonicalCasePaths) {
     assert.equal(nextRedirect(path), undefined);
     assert.equal(nextRedirect(path.toUpperCase()), undefined);
     assert.equal(resolveInternalHref(`${path.toUpperCase()}/?utm_source=legacy#details`), `${path}?utm_source=legacy#details`);
   }
+});
+
+test("property guide links and redirect chains use the lowercase slug without an extra hop", () => {
+  const canonical = "/dholera-updates/blogs/dholera-sir-property-guide-buy-plot-in-dholera";
+  const legacy = canonical.replace("dholera-sir-property", "dholera-SIR-property");
+  const resolver = createRedirectResolver([
+    rule("/old-property-guide", "/property-guide-alias"),
+    rule("/property-guide-alias", `https://www.dholeratimes.com${legacy}`),
+    rule(legacy, canonical),
+  ]);
+  assert.equal(resolver.resolveHref(`${legacy}?utm_source=blog#prices`), `${canonical}?utm_source=blog#prices`);
+  assert.deepEqual(resolver.getRedirect("/old-property-guide?utm_source=blog#prices"), {
+    destination: `${canonical}?utm_source=blog#prices`, statusCode: 301,
+  });
+  assert.equal(resolver.getRedirect(canonical), undefined);
+  assert.equal(resolver.resolveHref(canonical), canonical);
 });
 
 test("every application alias reaches its final path in one hop using the real Next.js matcher", () => {

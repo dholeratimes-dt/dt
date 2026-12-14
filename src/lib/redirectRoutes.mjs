@@ -9,6 +9,7 @@ const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
 export const canonicalCasePaths = [
   "/dholera-updates/blogs/dholera-plot-price",
   "/dholera-updates/blogs/important-tips-for-buying-plots-in-dholera-smart-city",
+  "/dholera-updates/blogs/dholera-sir-property-guide-buy-plot-in-dholera",
 ];
 
 function internalUrl(value) {
@@ -113,6 +114,8 @@ export function createRedirectResolver(cmsRules = []) {
     const statusOf = (rule) => REDIRECT_STATUSES.has(rule.statusCode)
       ? rule.statusCode : rule.permanent ? 301 : 302;
     const temporary = result.steps.find((rule) => ![301, 308].includes(statusOf(rule)));
+    const canonical = canonicalCasePaths.find((path) => path === pathKey(result.url.pathname));
+    if (canonical) result.url.pathname = canonical;
     return { destination: hrefOf(result.url), statusCode: statusOf(temporary || result.steps[0]) };
   }
 
