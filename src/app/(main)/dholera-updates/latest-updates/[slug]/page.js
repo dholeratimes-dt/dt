@@ -93,23 +93,17 @@ const TrendingBlogItem = ({ post }) => {
   );
 };
 
-export async function generateMetadata({ params }) {
-  const { slug } = await params;
-  if (!slug) notFound();
-  const post = await getNewsPost(slug);
-  if (!post) notFound();
-
-  return {
-    title: post?.metaTitle,
-    description: post?.metaDescription,
-    keywords: post?.keywords,
-    publisher: "Dholera Times",
-    robots: post.noIndex ? "noindex, follow" : "index, follow",
-    alternates: {
-      canonical: `https://www.dholeratimes.com/dholera-updates/latest-updates/${slug}`,
-    },
-  };
-}
+export const metadata = {
+  title: "Dholera Latest News & Project Updates",
+  description:
+    "Latest Dholera news and SIR updates on semiconductor plants, airport, rail, expressway, data centres and government decisions.",
+  publisher: "Dholera Times",
+  robots: "index, follow",
+  alternates: {
+    canonical:
+      "https://www.dholeratimes.com/dholera-updates/latest-updates",
+  },
+};
 
 export default async function BlogDetail({ params }) {
   const { slug } = await params;

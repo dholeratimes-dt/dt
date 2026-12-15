@@ -19,10 +19,10 @@ const corporationSchema = {
   logo: logoUrl,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '620, JMD Megapolis, Sohna Rd, Sector 48',
+    streetAddress: 'CGJ-194, DLF Capital Greens, Shivaji Marg, Karampura Industrial Area, Karam Pura, Delhi 110015, India',
     addressLocality: 'Gurgaon',
     addressRegion: 'Haryana',
-    postalCode: '122001',
+    postalCode: '110015',
     addressCountry: 'IN',
   },
   sameAs: [
@@ -56,10 +56,10 @@ const realEstateAgentSchema = {
   telephone: '+91 99589 93549',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '620, JMD Megapolis, Sohna Rd, Sector 48',
+    streetAddress: 'CGJ-194, DLF Capital Greens, Shivaji Marg, Karampura Industrial Area,Karam Pura, Delhi 110015, India',
     addressLocality: 'Gurgaon',
     addressRegion: 'Haryana',
-    postalCode: '122001',
+    postalCode: '110015',
     addressCountry: 'IN',
   },
   areaServed: {
@@ -118,8 +118,8 @@ const faqSchema = {
 
 export async function generateMetadata() {
   return {
-    title: "About Dholera Smart City Project | Dholera Times",
-    description: "Explore Dholera SIR, its master plan, Activation Area, infrastructure, connectivity, industries, major projects and latest development status.",
+    title: "Dholera Smart City News & Updates | Dholera Times",
+    description: "Get the latest Dholera Smart City news, SIR updates, semiconductor and infrastructure projects, guides to investing in residential plots.",
     keywords: [
       "Dholera Smart City",
       "Dholera Smart City news",
