@@ -88,7 +88,9 @@ export function createRedirectResolver(cmsRules = []) {
   const editorial = cmsRules.filter((rule) => rule?.statusCode !== 308);
   const seen = new Set();
   let rules = [
-    ...siteRedirectRules.map((rule) => ({ ...rule, fixed: true })),
+    // Preserve Next config's method-preserving 308/307 semantics now that
+    // middleware emits application redirects alongside editorial 301/302s.
+    ...siteRedirectRules.map((rule) => ({ ...rule, statusCode: rule.permanent ? 308 : 307, fixed: true })),
     ...implicit.map((rule) => ({ ...rule, fixed: true })),
     ...editorial,
   ].map(prepareRule).filter((rule) => {

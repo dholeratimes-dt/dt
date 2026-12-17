@@ -57,53 +57,56 @@ async function fetchRedirects(event) {
 }
 
 export async function middleware(request, event) {
-  const url = request.nextUrl.clone();
+  // A native URL preserves our chosen slash policy when serializing Location.
+  const url = new URL(request.url || request.nextUrl.href);
   const hostname = (request.headers.get("host") || "").split(":")[0].toLowerCase();
   const protocol = request.headers.get("x-forwarded-proto")?.split(",")[0].trim().toLowerCase()
     || url.protocol.replace(":", "");
 
-  // Normalize the public origin for resources as well as HTML pages. Respect
-  // the original protocol when TLS terminates at the hosting proxy.
-  if (["dholeratimes.com", "www.dholeratimes.com"].includes(hostname)
-      && (hostname !== "www.dholeratimes.com" || protocol !== "https")) {
+  const publicHost = ["dholeratimes.com", "www.dholeratimes.com"].includes(hostname);
+  const normalizeOrigin = publicHost
+    && (hostname !== "www.dholeratimes.com" || protocol !== "https");
+  // The request URL can contain the private upstream host behind a proxy.
+  if (publicHost) {
     url.host = "www.dholeratimes.com";
     url.port = "";
     url.protocol = "https:";
-    return NextResponse.redirect(url, { status: 301 });
-  }
-
-  // Sanity Redirects — site specific
-  // The canonical homepage has no legacy path to resolve. Avoid a CMS
-  // round trip here; www normalization above still applies.
-  if (url.pathname === "/" || url.pathname.startsWith("/_next/")
-      || ["/favicon.ico", "/robots.txt", "/sitemap.xml"].includes(url.pathname)) {
-    return NextResponse.next();
   }
 
   const pathname = url.pathname;
-  const canonicalPath = canonicalCasePaths.find((path) => path === pathname.replace(/\/+$/, "").toLowerCase());
-  if (canonicalPath && pathname !== canonicalPath) {
-    url.pathname = canonicalPath;
-    return NextResponse.redirect(url, { status: 308 });
+  url.pathname = pathname.replace(/\/+$/, "") || "/";
+
+  // Assets, metadata and the homepage do not require an editorial lookup.
+  if (url.pathname === "/" || url.pathname.startsWith("/_next/")
+      || /^\/(?:api|studio)(?:\/|$)/.test(url.pathname)
+      || ["/favicon.ico", "/robots.txt", "/sitemap.xml"].includes(url.pathname)) {
+    if (normalizeOrigin || pathname !== url.pathname) {
+      return NextResponse.redirect(url, { status: normalizeOrigin ? 301 : 308 });
+    }
+    return NextResponse.next();
   }
 
+  // Resolve configuration, CMS and generated legal aliases before returning
+  // any Location, so normalization cannot introduce an intermediate URL.
   const resolver = await fetchRedirects(event);
-  const match = resolver.getRedirect(`${pathname}${url.search}`);
+  const match = resolver.getRedirect(`${url.pathname}${url.search}`);
 
   if (match) {
-    const redirectUrl = request.nextUrl.clone();
     const destination = new URL(match.destination, url);
-    redirectUrl.pathname = destination.pathname;
-    redirectUrl.search = destination.search;
-    redirectUrl.hash = destination.hash;
-    return NextResponse.redirect(redirectUrl, {
-      status: match.statusCode,
-    });
+    return NextResponse.redirect(destination, { status: match.statusCode });
+  }
+
+  const canonicalPath = canonicalCasePaths.find((path) => path === url.pathname.toLowerCase());
+  if (canonicalPath) url.pathname = canonicalPath;
+  if (normalizeOrigin || pathname !== url.pathname) {
+    return NextResponse.redirect(url, { status: normalizeOrigin ? 301 : 308 });
   }
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/((?!api/|api$|studio/|studio$).*)"],
+  // Origin normalization must also protect API and Studio requests when Nginx
+  // forwards HTTP/apex requests to the application. They skip the CMS above.
+  matcher: ["/:path*"],
 };

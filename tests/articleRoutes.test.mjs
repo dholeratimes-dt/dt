@@ -3,13 +3,13 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
 import vm from "node:vm";
-import config from "../next.config.mjs";
+import { siteRedirectRules } from "../src/lib/redirectRules.mjs";
 import { articleRouteRedirects, getArticleRouteDestination } from "../src/lib/articleRoutes.mjs";
 import { resolveRetiredHref } from "../src/lib/retiredRoutes.mjs";
 
 test("the 21 misplaced article URLs redirect permanently to the confirmed section without cycles", async () => {
   assert.equal(articleRouteRedirects.length, 21);
-  const redirects = await config.redirects();
+  const redirects = siteRedirectRules;
   for (const rule of articleRouteRedirects) {
     assert.deepEqual(redirects.find(({ source }) => source === rule.source), rule);
     assert.equal(getArticleRouteDestination(rule.destination), undefined, rule.destination);

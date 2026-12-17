@@ -8,6 +8,9 @@ const nextConfig = {
   output: "standalone",
   poweredByHeader: false,
   compress: true,
+  // Middleware resolves the final path, host and protocol together. Next's
+  // automatic slash redirect would otherwise run before that resolution.
+  skipTrailingSlashRedirect: true,
   // Deliver the Tailwind styles with the first HTML response, avoiding a
   // render-blocking stylesheet round trip on slow mobile connections.
   experimental: {
@@ -28,7 +31,9 @@ const nextConfig = {
   },
   async redirects() {
     validateRedirectRules(siteRedirectRules);
-    return siteRedirectRules;
+    // Config redirects run before middleware, splitting config -> CMS chains.
+    // The shared resolver now applies these same rules in middleware instead.
+    return [];
   },
   async headers() {
     return [{

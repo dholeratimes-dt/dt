@@ -479,7 +479,7 @@ export default function PrivacyPolicyPage() {
                 (“Dholera Times,” “we,” “our,” or “us”) may collect,
                 use, store and share information when you visit{" "}
                 <a
-                  href="http://www.dholeratimes.com"
+                  href="https://www.dholeratimes.com/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import test from "node:test";
-import nextConfig from "../next.config.mjs";
+import { siteRedirectRules } from "../src/lib/redirectRules.mjs";
 import {
   getRetiredRouteDestination,
   resolveRetiredHref,
@@ -10,7 +10,7 @@ import {
 const require = createRequire(import.meta.url);
 const { getPathMatch } = require("next/dist/shared/lib/router/utils/path-match");
 const { prepareDestination } = require("next/dist/shared/lib/router/utils/prepare-destination");
-const redirects = await nextConfig.redirects();
+const redirects = siteRedirectRules;
 
 function redirectFor(path) {
   const url = new URL(path, "https://www.dholeratimes.com");

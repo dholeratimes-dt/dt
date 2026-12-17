@@ -43,7 +43,7 @@ const SchemaMarkup = ({ post, relatedBlog = [] }) => {
     return images;
   };
 
-  const baseUrl = "https://dholeratimes.com"; // Replace with your actual domain
+  const baseUrl = "https://www.dholeratimes.com";
   const postUrl = `${baseUrl}/dholera-updates/latest-updates/${post.slug.current}`;
   const {
     originalPublicationDate: publishedDate,

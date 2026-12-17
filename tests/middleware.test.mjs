@@ -106,13 +106,15 @@ test("category-only legal posts redirect before rendering, including on a cold r
   assert.equal(app.calls.length, 1, "legal aliases share the existing redirect lookup and cache");
 });
 
-test("www normalization and the homepage do not need a CMS lookup", async () => {
+test("host normalization resolves CMS aliases before redirecting and the homepage skips the CMS", async () => {
   const app = setup();
-  const canonical = await app.request("/old?utm_source=test", "dholeratimes.com");
-  assert.equal(canonical.status, 301);
-  assert.equal(canonical.url, "https://www.dholeratimes.com/old?utm_source=test");
   assert.equal((await app.request("/")).type, "next");
   assert.equal(app.calls.length, 0);
+  app.respondWith(async () => rule());
+  const canonical = await app.request("/old?utm_source=test", "dholeratimes.com");
+  assert.equal(canonical.status, 301);
+  assert.equal(canonical.url, "https://www.dholeratimes.com/new?utm_source=test");
+  assert.equal(app.calls.length, 1);
 });
 
 test("HTTP and non-www resources redirect to HTTPS www without changing image parameters", async () => {
@@ -120,7 +122,7 @@ test("HTTP and non-www resources redirect to HTTPS www without changing image pa
   const paths = [
     "/_next/image?url=/_next/static/media/example.webp&w=1920&q=85",
     "/_next/static/media/font.woff2", "/_next/static/css/site.css?dpl=release",
-    "/favicon.ico", "/sitemap.xml", "/robots.txt", "/about?utm_source=audit",
+    "/favicon.ico", "/sitemap.xml", "/robots.txt", "/api/saveLead", "/studio/desk",
   ];
   for (const path of paths) {
     for (const host of ["dholeratimes.com", "www.dholeratimes.com"]) {
@@ -128,10 +130,59 @@ test("HTTP and non-www resources redirect to HTTPS www without changing image pa
       assert.equal(response.status, 301);
       assert.equal(response.url, `https://www.dholeratimes.com${path}`);
     }
-    if (path.startsWith("/about")) continue;
     assert.equal((await app.request(path)).type, "next");
   }
   assert.equal(app.calls.length, 0, "assets and metadata never depend on the CMS");
+});
+
+test("host, protocol, slash, static rules, CMS chains and legal moves resolve in one response", async () => {
+  const app = setup();
+  app.respondWith(async () => [
+    ...rule("/middle"),
+    { source: "/middle", destination: "/final/?lang=hi", permanent: true },
+    { source: "/contact/inquiry", destination: "/final-inquiry", permanent: false },
+    { source: "/dholera-updates/blogs/legal-guide", destination: "/legal-document/legal-guide", statusCode: 308 },
+    { source: canonicalCasePaths[0], destination: "/final-plot", permanent: true },
+  ]);
+  for (const host of ["www.dholeratimes.com", "dholeratimes.com"]) {
+    for (const protocol of ["http", "https"]) {
+      for (const [source, destination, status] of [
+        ["/old/?utm_source=test&lang=en", "/final?utm_source=test&lang=hi", 301],
+        ["/projects/maple/?gclid=test", "/final-inquiry?gclid=test", 302],
+        ["/dholera-updates/blogs/legal-guide/", "/legal-document/legal-guide", 308],
+        [`${canonicalCasePaths[0].toUpperCase()}/`, "/final-plot", 301],
+      ]) {
+        const response = await app.request(source, host, protocol);
+        assert.equal(response.url, `https://www.dholeratimes.com${destination}`);
+        assert.equal(response.status, status);
+        assert.equal((await app.request(destination)).type, "next");
+      }
+    }
+  }
+});
+
+test("slash normalization preserves case-sensitive slugs, repeated query values and local origins", async () => {
+  const app = setup();
+  for (const [source, expected] of [
+    ["/about/?tag=a&tag=b", "/about?tag=a&tag=b"],
+    ["/dholera-sir/Mixed-Case-Slug/", "/dholera-sir/Mixed-Case-Slug"],
+    ["/robots.txt/", "/robots.txt"],
+  ]) {
+    const response = await app.request(source, "localhost:3100", "http");
+    assert.equal(response.status, 308);
+    assert.equal(response.url, `http://localhost:3100${expected}`);
+    assert.equal((await app.request(expected, "localhost:3100", "http")).type, "next");
+  }
+});
+
+test("proxy upstream addresses never appear in public redirect destinations", async () => {
+  const app = setup();
+  app.respondWith(async () => rule());
+  const response = await app.request("/old/", "127.0.0.1:3100", "http", {
+    host: "www.dholeratimes.com", "x-forwarded-proto": "https",
+  });
+  assert.equal(response.url, "https://www.dholeratimes.com/new");
+  assert.equal(response.status, 301);
 });
 
 test("proxy HTTPS and local development do not loop", async () => {

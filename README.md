@@ -49,6 +49,53 @@ maintaining the container. No tracking is disabled for Lighthouse.
 
 Run the regression suite with `node --test tests/*.test.mjs`.
 
+## Redirect audit and server configuration
+
+Application redirects, published Sanity redirects, legal aliases, trailing
+slashes and the public HTTPS/www origin are resolved together in
+`src/middleware.js`. Historical application rules retain HTTP 308; editorial
+rules retain 301/302. Redirect query strings are preserved. Next's automatic
+slash redirect and pre-middleware redirect table are disabled so they cannot
+create intermediate responses.
+
+Audit the deployed site, including discovered page URLs, CMS redirect sources,
+and HTTP/HTTPS, apex/www and slash variants:
+
+```powershell
+node --env-file=.env.local scripts/audit-redirects.mjs https://www.dholeratimes.com --output=artifacts/redirect-audit/live
+```
+
+The JSON and CSV record every full URL, each HTTP status/Location, the final
+status and hop count. Two or more HTTP redirect responses count as multi-hop.
+External sites, API/Studio, unlinked arbitrary paths and unlimited query
+permutations are outside the audit. Wildcard rules are checked using their
+base paths and discovered concrete URLs. The command exits unsuccessfully for
+incomplete discovery or request errors; add `--assert-single-hop` to fail when
+any chain takes multiple redirects. A final 404 is reported separately from
+redirect-chain length.
+
+The live Nginx configuration currently redirects HTTP and apex requests before
+they reach Next.js. Deploying the application alone cannot remove that first
+hop. After deploying the application, apply
+`deploy/nginx/dholeratimes-proxy.inc` to all existing public HTTP and HTTPS
+virtual hosts, replacing the root proxy location and removing host/HTTPS
+`return`/rewrite rules. Retain the existing TLS certificates, ACME locations
+and unrelated settings, validate with `sudo nginx -t`, then reload Nginx.
+This lets Next.js send one response containing the final HTTPS/www/path URL.
+The include is a server configuration change to apply, not an automatically
+deployed file.
+
+For a production build on a local port, verify the same live URL inventory:
+
+```powershell
+node --env-file=.env.local scripts/audit-redirects.mjs http://127.0.0.1:3100 --simulate-public-hosts --seeds=artifacts/redirect-audit/live.json --output=artifacts/redirect-audit/fixed --assert-single-hop
+```
+
+This simulation sends original Host and X-Forwarded-Proto headers to the local
+application. It verifies application behavior behind the proposed proxy;
+it does not verify that a production Nginx change has been deployed. Repeat
+the live audit after deploying both changes.
+
 The GTM performance draft at
 `artifacts/gtm/GTM-NLL6M3PL.performance-draft.json` preserves all existing tags,
 event parameters, click/form triggers, consent settings, Meta attribution code,

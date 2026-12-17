@@ -55,7 +55,7 @@ const SchemaMarkup = ({
     return images;
   };
 
-  const baseUrl = sectionTitle ? "https://www.dholeratimes.com" : "https://dholeratimes.com";
+  const baseUrl = "https://www.dholeratimes.com";
   const collectionUrl = `${baseUrl}${sectionPath}`;
   const postUrl = `${collectionUrl}/${post.slug.current}`;
   const {

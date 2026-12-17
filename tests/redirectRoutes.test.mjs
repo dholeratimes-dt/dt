@@ -2,12 +2,17 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import test from "node:test";
 import config from "../next.config.mjs";
+import { siteRedirectRules } from "../src/lib/redirectRules.mjs";
 import { canonicalCasePaths, createRedirectResolver, resolveInternalHref, validateRedirectRules } from "../src/lib/redirectRoutes.mjs";
 
 const require = createRequire(import.meta.url);
 const { getPathMatch } = require("next/dist/shared/lib/router/utils/path-match");
 const { prepareDestination } = require("next/dist/shared/lib/router/utils/prepare-destination");
-const rules = await config.redirects();
+const rules = siteRedirectRules;
+test("path and slash redirects are deferred to the shared middleware resolver", async () => {
+  assert.deepEqual(await config.redirects(), []);
+  assert.equal(config.skipTrailingSlashRedirect, true);
+});
 function nextRedirect(path) {
   for (const rule of rules) {
     const params = getPathMatch(rule.source, { removeUnnamedParams: true })(path);

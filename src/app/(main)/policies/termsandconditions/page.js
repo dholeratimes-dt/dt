@@ -423,7 +423,7 @@ export default function TermsAndConditionsPage() {
                 These Terms &amp; Conditions govern your access to
                 and use of{" "}
                 <a
-                  href="http://www.dholeratimes.com/"
+                  href="https://www.dholeratimes.com/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="
