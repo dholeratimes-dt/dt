@@ -48,16 +48,30 @@ jobs:
           ls .next/standalone/.next/
 
       - name: Archive build output
-        run: tar -czf app.tar.gz .next/standalone .next/server package.json
+        run: |
+          echo "Standalone directory size:"
+          du -sh .next/standalone
+
+          echo "Server directory size:"
+          du -sh .next/server
+
+          tar -czf app.tar.gz .next/standalone .next/server package.json
+
+          echo "Final archive size:"
+          ls -lh app.tar.gz
 
       - name: Upload to server
         uses: appleboy/scp-action@v0.1.7
+        timeout-minutes: 12
         with:
           host: ${{ secrets.HOST }}
           username: ${{ secrets.USERNAME }}
           key: ${{ secrets.SSH_KEY }}
           source: "app.tar.gz"
           target: "/var/www/dt"
+          timeout: 30s
+          command_timeout: 10m
+          debug: true
 
       - name: Deploy on server via SSH
         uses: appleboy/ssh-action@v1.2.0
