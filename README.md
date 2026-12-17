@@ -49,6 +49,10 @@ maintaining the container. No tracking is disabled for Lighthouse.
 
 Run the regression suite with `node --test tests/*.test.mjs`.
 
+The dynamically generated `/llms.txt` is built from the canonical, indexable
+URLs in `sitemap.xml` and refreshes every 60 seconds, including newly published
+blogs, news, legal guides, events and Dholera SIR pages.
+
 ## Redirect audit and server configuration
 
 Application redirects, published Sanity redirects, legal aliases, trailing

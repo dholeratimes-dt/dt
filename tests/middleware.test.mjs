@@ -122,7 +122,7 @@ test("HTTP and non-www resources redirect to HTTPS www without changing image pa
   const paths = [
     "/_next/image?url=/_next/static/media/example.webp&w=1920&q=85",
     "/_next/static/media/font.woff2", "/_next/static/css/site.css?dpl=release",
-    "/favicon.ico", "/sitemap.xml", "/robots.txt", "/api/saveLead", "/studio/desk",
+    "/favicon.ico", "/sitemap.xml", "/robots.txt", "/llms.txt", "/api/saveLead", "/studio/desk",
   ];
   for (const path of paths) {
     for (const host of ["dholeratimes.com", "www.dholeratimes.com"]) {

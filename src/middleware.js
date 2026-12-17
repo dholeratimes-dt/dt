@@ -79,7 +79,7 @@ export async function middleware(request, event) {
   // Assets, metadata and the homepage do not require an editorial lookup.
   if (url.pathname === "/" || url.pathname.startsWith("/_next/")
       || /^\/(?:api|studio)(?:\/|$)/.test(url.pathname)
-      || ["/favicon.ico", "/robots.txt", "/sitemap.xml"].includes(url.pathname)) {
+      || ["/favicon.ico", "/robots.txt", "/sitemap.xml", "/llms.txt"].includes(url.pathname)) {
     if (normalizeOrigin || pathname !== url.pathname) {
       return NextResponse.redirect(url, { status: normalizeOrigin ? 301 : 308 });
     }
