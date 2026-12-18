@@ -42,7 +42,6 @@ test("llms.txt lists every current canonical sitemap URL and refreshes dynamical
     { url: "https://www.dholeratimes.com/dholera-updates/blogs/new-published-blog" },
     { url: "https://www.dholeratimes.com/dholera-updates/latest-updates/new-published-news" },
     { url: "https://www.dholeratimes.com/dholera-sir/new-infrastructure-page" },
-    { url: "https://www.dholeratimes.com/register/new-public-event" },
     { url: "https://www.dholeratimes.com/legal-document/new-legal-guide" },
   ];
   const { route, getSitemapCalls } = loadRoute(pages);
@@ -56,6 +55,5 @@ test("llms.txt lists every current canonical sitemap URL and refreshes dynamical
   assert.match(body, /## Blogs/);
   assert.match(body, /## News and Updates/);
   assert.match(body, /## Dholera SIR and Infrastructure/);
-  assert.match(body, /## Events/);
   assert.match(body, /## Legal Documents/);
 });

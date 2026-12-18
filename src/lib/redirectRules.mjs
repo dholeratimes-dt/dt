@@ -6,6 +6,16 @@ import { retiredRouteRedirects } from "./retiredRouteRules.mjs";
 export const siteRedirectRules = [
   ...articleRouteRedirects,
   {
+    source: "/register/:path*",
+    destination: "/contact/inquiry",
+    permanent: true,
+  },
+  {
+    source: "/event/:path*",
+    destination: "/contact/inquiry",
+    permanent: true,
+  },
+  {
     source: "/dholera-updates/legal-documentation/:path*",
     destination: "/legal-document/:path*",
     permanent: true,

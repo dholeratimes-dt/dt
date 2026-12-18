@@ -17,7 +17,7 @@ const SANITY_OPTIONS = {
 };
 
 export default async function sitemap() {
-  const [blogs, updates, aboutDholera, redirects, legalPosts, events] = await Promise.all([
+  const [blogs, updates, aboutDholera, redirects, legalPosts] = await Promise.all([
 
     client.fetch(
       `
@@ -103,24 +103,6 @@ export default async function sitemap() {
       SANITY_OPTIONS
     ),
     getLegalDocumentationPosts(),
-    client.fetch(
-      `
-        *[
-          _type == "event"
-          && author->name == "Dholera Times"
-          && defined(slug.current)
-          && slug.current != "" && slug.current != "#"
-          && !(_id in path("drafts.**")) && !(_id in path("versions.**"))
-        ]
-        | order(_updatedAt desc)
-        {
-          "slug": slug.current,
-          _updatedAt
-        }
-      `,
-      {},
-      SANITY_OPTIONS
-    ),
   ]);
 
   const staticPages = [
@@ -229,14 +211,6 @@ export default async function sitemap() {
     priority: 0.7,
   }));
 
-  const eventUrls = events.map((event) => ({
-    url: `${BASE_URL}/register/${event.slug}`,
-    lastModified: event._updatedAt,
-    changeFrequency: "monthly",
-    priority: 0.5,
-  }));
-
-
   const { getRedirect } = createRedirectResolver([
     ...redirects,
     ...legalPosts.map((post) => ({
@@ -252,6 +226,5 @@ export default async function sitemap() {
     ...blogUrls,
     ...legalUrls,
     ...aboutDholeraUrls,
-    ...eventUrls,
   ].filter(({ url }) => !getRedirect(new URL(url).pathname));
 }

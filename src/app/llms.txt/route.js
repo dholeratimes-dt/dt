@@ -34,10 +34,6 @@ const SECTIONS = [
     matches: (path) => path.startsWith("/dholera-sir"),
   },
   {
-    title: "Events",
-    matches: (path) => path.startsWith("/register/"),
-  },
-  {
     title: "Legal Documents",
     matches: (path) => path.startsWith("/legal-document")
       || path.startsWith("/policies/")
@@ -70,16 +66,12 @@ export function formatLlmsText(pages) {
     groups.get(section.title).push(`- [${titleFromPath(url.pathname)}](${url.href})`);
   }
 
-  const lines = [
-    "# Dholera Times",
-    "",
-    "> Dholera Times covers Dholera Smart City news, infrastructure progress,",
-    "> investment guides, legal documents, and updates from Dholera SIR.",
-    "",
-    "This file lists the site's canonical, indexable pages. It is generated from",
-    "the XML sitemap and refreshed every 60 seconds.",
-    "",
-  ];
+const lines = [
+  "# Dholera Times",
+  "",
+  "> Dholera Times is a trusted news and information platform covering Dholera Smart City, Dholera SIR, infrastructure projects, government announcements, and development updates in Gujarat, India.",
+  "",
+];
 
   for (const { title } of SECTIONS) {
     const entries = groups.get(title);

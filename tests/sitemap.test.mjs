@@ -18,7 +18,7 @@ const { code } = transformSync(
   },
 );
 
-async function generate({ blogs = [], updates = [], aboutDholera = [], redirects = [], legalPosts = [], events = [] } = {}) {
+async function generate({ blogs = [], updates = [], aboutDholera = [], redirects = [], legalPosts = [] } = {}) {
   const calls = [];
   const module = { exports: {} };
   vm.runInNewContext(code, {
@@ -34,7 +34,6 @@ async function generate({ blogs = [], updates = [], aboutDholera = [], redirects
       return { client: { fetch: async (query, params, options) => {
         calls.push({ query, params, options });
         if (query.includes('_type == "redirect"')) return redirects;
-        if (query.includes('_type == "event"')) return events;
         if (query.includes('"Blog" in categories')) return blogs;
         if (query.includes('"News" in categories')) return updates;
         if (query.includes('"project-Info" in categories')) return aboutDholera;
@@ -141,16 +140,6 @@ test("guides removed from the legal collection keep their original blog URL", as
   assert.ok(!pages.some(({ url }) => url === `${base}/legal-document/removed-legal-guide`));
 });
 
-test("published events are included at their public registration URLs", async () => {
-  const { pages, calls } = await generate({
-    events: [{ slug: "dholera-investment-webinar", _updatedAt: "2026-11-11T09:00:00.000Z" }],
-  });
-  assert.ok(pages.some(({ url }) => url === `${base}/register/dholera-investment-webinar`));
-  const eventQuery = calls.find(({ query }) => query.includes('_type == "event"')).query;
-  assert.ok(eventQuery.includes('author->name == "Dholera Times"'));
-  assert.ok(eventQuery.includes('!(_id in path("drafts.**"))'));
-  assert.ok(eventQuery.includes('!(_id in path("versions.**"))'));
-});
 
 test("disabled CMS cycles do not remove crawlable pages or reverse a legal canonical", async () => {
   const { pages } = await generate({
@@ -175,13 +164,9 @@ test("sitemap queries stay scoped to this site, preserve noindex exclusions and 
   for (const path of ["/copyright", "/policies/privacy", "/policies/termsandconditions"]) {
     assert.ok(pages.some(({ url }) => url === `${base}${path}`), path);
   }
-  assert.equal(calls.length, 5);
+  assert.equal(calls.length, 4);
   for (const { query, options } of calls) {
     assert.equal(options.next.revalidate, 60);
-    if (query.includes('_type == "event"')) {
-      assert.ok(query.includes('author->name == "Dholera Times"'));
-      continue;
-    }
     assert.ok(query.includes('site == "dholera-times"'));
     if (query.includes('_type == "post"')) {
       assert.ok(query.includes("coalesce(seo.noIndex, noIndex, false) == false"));
