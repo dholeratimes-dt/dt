@@ -2,7 +2,8 @@ import { PortableText } from "@portabletext/react";
 import { resolveRetiredHref } from "@/lib/retiredRoutes.mjs";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
-import { getAboutBySlug, getProjectInfo } from "@/sanity/lib/api";
+import { getAboutBySlug } from "@/sanity/lib/api";
+import { getProjectCards } from "@/sanity/lib/projectInfo";
 import Link from "next/link";
 import SanityImage from "../../components/blog/SanityImage";
 
@@ -28,12 +29,6 @@ const getCachedSirPost = unstable_cache(
   { revalidate: 300, tags: ["dholera-sir-detail"] },
 );
 const getSirPost = cache((slug) => getCachedSirPost(slug));
-
-const getCachedProjectInfo = unstable_cache(
-  () => getProjectInfo({ includeBody: false }),
-  ["dholera-sir-project-info-v1"],
-  { revalidate: 300, tags: ["dholera-sir-project-info"] },
-);
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -118,7 +113,7 @@ export default async function BlogDetail({ params }) {
   try {
     const [post, trendingBlogs] = await Promise.all([
       getSirPost(slug),
-      getCachedProjectInfo(),
+      getProjectCards(),
     ]);
 
     if (!post) {

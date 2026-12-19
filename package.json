@@ -6,6 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "clean": "node scripts/clean.mjs",
+    "clean:cache": "node scripts/clean.mjs --cache",
+    "clean:reports": "node scripts/clean.mjs --reports",
     "start": "next start",
     "lint": "next lint"
   },

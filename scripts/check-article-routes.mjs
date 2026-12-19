@@ -60,7 +60,9 @@ console.log(`PASS sitemap: ${urls.length} canonical URLs, all moved articles pre
 const home = await request("/");
 assert.equal(home.status, 200);
 const html = await home.text();
-const resources = [...new Set([...html.matchAll(/(?:src|href)="(\/_next\/(?:static\/|image\?)[^"]+)"/g)]
+// Inline styles have a data-href containing several CSS filenames. It is
+// metadata, not a URL requested by the browser; inspect resource tags only.
+const resources = [...new Set([...html.matchAll(/<(?:script|img|link)\b[^>]*\s(?:src|href)="(\/_next\/(?:static\/|image\?)[^"]+)"/gi)]
   .map(match => match[1].replaceAll("&amp;", "&")))];
 assert.ok(resources.length > 0, "Homepage must reference its Next.js assets");
 for (const resource of [...resources, "/favicon.ico", "/robots.txt"]) {

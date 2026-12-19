@@ -16,9 +16,7 @@
 # next.js
 /.next/
 /.next-perf/
-/tmp/blog-performance/
-/tmp/di/
-/tmp/seo-audit/
+/tmp/
 /out/
 
 # production

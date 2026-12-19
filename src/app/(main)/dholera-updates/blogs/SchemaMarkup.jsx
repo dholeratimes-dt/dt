@@ -8,7 +8,7 @@ const SchemaMarkup = ({
   relatedBlog = [],
   sectionPath = "/dholera-updates/blogs",
   sectionTitle,
-  relatedPath = "/dholera-updates/blogs",
+  relatedPath = "/dholera-updates/latest-updates",
 }) => {
   if (!post) return null;
 
@@ -256,7 +256,7 @@ const SchemaMarkup = ({
         "item": {
           "@type": "BlogPosting",
           "headline": post.title,
-          "url": `${baseUrl}${relatedPath}/${post.slug.current}`,
+          "url": new URL(post.href || `${relatedPath}/${post.slug.current}`, baseUrl).href,
           "description": post.description,
           "image": post.mainImage ? urlFor(post.mainImage).width(400).height(250).url() : undefined,
           "datePublished": post.createdAt

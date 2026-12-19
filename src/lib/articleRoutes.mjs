@@ -4,6 +4,9 @@ const movedToNews = [
   "66-hectare-for-tata-semiconductor-sez-in-dholera",
   "gujarat-first-data-centre-policy-2026",
   "indigenous-100-seater-aircraft-project-dholera-sir",
+  "adani-microsoft-ai-infrastructure-project-dholera",
+  "htl-japan-facility-tata-fab-dholera",
+  "nox-air-products-semiconductor-gas-hub-dholera-launch",
 ];
 
 const movedToBlogs = [
@@ -25,6 +28,9 @@ const movedToBlogs = [
   "dholera-smart-city-mega-infrastructure-projects",
   "dholera-times-trusted-developer-in-dholera",
   "is-it-safe-to-buy-plots-near-dholera-airport",
+  "cheap-dholera-plots-vs-developed-plots",
+  "dholera-investment-worth-investor-event",
+  "dholera-investor-event-is-coming-to-gurgaon",
 ];
 
 const blogs = "/dholera-updates/blogs";

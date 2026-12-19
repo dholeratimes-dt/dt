@@ -1,5 +1,6 @@
 
 import { Suspense } from "react";
+import { unstable_cache } from "next/cache";
 
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
@@ -10,10 +11,8 @@ import {
   Landmark,
 } from "lucide-react";
 
-import {
-  getNews,
-  getProjectInfo,
-} from "@/sanity/lib/api";
+import { getNews } from "@/sanity/lib/api";
+import { getProjectCards } from "@/sanity/lib/projectInfo";
 
 import { urlFor } from "@/sanity/lib/image";
 import hero from "@/assets/DholeraSirhero2.webp";
@@ -22,6 +21,14 @@ import heroMobile from "@/assets/DholerSirHeroPhone.webp";
 import CommonFAQ from "../components/Common/Faq";
 import MegaProjectsSection from "./MegaProject";
 import BlogSlider from "./BlogSlider";
+
+export const revalidate = 300;
+
+const getLatestNews = unstable_cache(
+  () => getNews(3),
+  ["dholera-sir-latest-news-v1"],
+  { revalidate: 300, tags: ["dholera-news"] },
+);
 
 /* SEO*/
 
@@ -476,7 +483,7 @@ async function ProjectBlogSection() {
 
   try {
     const postsData =
-      await getProjectInfo();
+      await getProjectCards();
 
     const posts = Array.isArray(postsData)
       ? [...postsData]
@@ -564,7 +571,7 @@ async function LatestNewsSection() {
   let latestPosts = [];
 
   try {
-    const news = await getNews();
+    const news = await getLatestNews();
 
     latestPosts = Array.isArray(news)
       ? [...news]

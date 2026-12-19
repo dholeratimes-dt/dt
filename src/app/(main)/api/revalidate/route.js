@@ -23,6 +23,7 @@ export async function POST(request) {
   revalidatePath("/dholera-updates/blogs/[slug]", "page");
   revalidatePath("/dholera-updates/latest-updates");
   revalidatePath("/dholera-updates/latest-updates/[slug]", "page");
+  revalidatePath("/dholera-sir");
   revalidatePath("/dholera-sir/[slug]", "page");
 
   revalidateTag("redirect");

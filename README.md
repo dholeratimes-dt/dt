@@ -71,6 +71,9 @@ node --env-file=.env.local scripts/audit-redirects.mjs https://www.dholeratimes.
 
 The JSON and CSV record every full URL, each HTTP status/Location, the final
 status and hop count. Two or more HTTP redirect responses count as multi-hop.
+Published CMS content is checked even when it is excluded from the sitemap.
+When replaying an earlier crawl, build-specific `/_next/` resources are
+rediscovered from current HTML instead of replaying obsolete chunk URLs.
 External sites, API/Studio, unlinked arbitrary paths and unlimited query
 permutations are outside the audit. Wildcard rules are checked using their
 base paths and discovered concrete URLs. The command exits unsuccessfully for
@@ -100,6 +103,19 @@ application. It verifies application behavior behind the proposed proxy;
 it does not verify that a production Nginx change has been deployed. Repeat
 the live audit after deploying both changes.
 
+Compare completed audits and export the exact URLs whose chains or failing
+destinations were corrected:
+
+```powershell
+node scripts/compare-redirect-audits.mjs artifacts/redirect-audit/live-current.json artifacts/redirect-audit/local-current.json artifacts/redirect-audit/current-comparison
+```
+
+The `-resolved.csv` includes only URLs ending at HTTP 200 within one redirect;
+`-unresolved.csv` keeps missing pages, request errors and unchecked URLs out of
+the resolved list. Local simulations are explicitly labelled as pending
+deployment. See [the latest audit findings](artifacts/redirect-audit/README.md)
+for the live server limitation and the six newly corrected article routes.
+
 The GTM performance draft at
 `artifacts/gtm/GTM-NLL6M3PL.performance-draft.json` preserves all existing tags,
 event parameters, click/form triggers, consent settings, Meta attribution code,
@@ -128,11 +144,31 @@ so new components receive styles immediately without restarting the server.
 
 ## Local cleanup
 
-Stop any local Next.js server before running `npm run clean`. This removes only
-generated output: `.next`, `.next-perf`, `tmp/blog-performance` (local audit
-reports and experiments), and `tmp/di` (temporary audit dependencies).
-Run `npm run build` to regenerate the production build before `npm start`.
-Normal builds keep the Next.js cache; cleanup is an explicit maintenance step.
+Preview the removable generated files and their disk usage with
+`npm run clean -- --dry-run`. Stop local Next.js servers before clearing builds
+or caches.
+
+- `npm run clean` removes `.next`, `.next-perf`, and the three generated audit
+  folders: `tmp/blog-performance`, `tmp/di`, and `tmp/seo-audit`.
+- `npm run clean:cache` removes only `.next/cache` and `.next-perf/cache`, keeping
+  compiled pages. The next requests rebuild data and image caches.
+- `npm run clean:reports` removes only those three audit folders, keeping builds
+  and their caches. It can run independently of the website.
+
+All commands accept `-- --dry-run`. Source, public assets, environment files,
+redirect audit artifacts and unrelated temporary files are preserved. Symlink
+and junction targets are rejected before cleanup begins. Run `npm run build`
+after a full cleanup before `npm start`. Normal builds retain useful caches;
+cleanup is an explicit maintenance step, not part of each request or build.
+
+Article recommendations share two cached lists of six cards for five minutes,
+instead of storing nearly identical sidebar lists for every visited slug.
+The existing `dholera-blogs` and `dholera-news` webhook tags refresh these lists.
+The public logo and favicon can be cached for one day; Next.js manages caching
+for HTML, hashed build assets and optimized images.
+The Dholera SIR landing page also revalidates every five minutes, fetching only
+the three news cards it displays and sharing body-free project cards with its
+article sidebars. The existing revalidation webhook refreshes these caches.
 
 ## Learn More
 

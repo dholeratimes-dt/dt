@@ -246,7 +246,7 @@ const SchemaMarkup = ({ post, relatedBlog = [] }) => {
         item: {
           "@type": "NewsArticle",
           headline: post.title,
-          url: `${baseUrl}/dholera-updates/latest-updates/${post.slug.current}`,
+          url: new URL(post.href || `/dholera-updates/blogs/${post.slug.current}`, baseUrl).href,
           description: post.description,
           image: post.mainImage
             ? urlFor(post.mainImage).width(400).height(250).url()

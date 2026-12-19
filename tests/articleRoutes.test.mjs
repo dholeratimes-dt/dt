@@ -7,8 +7,8 @@ import { siteRedirectRules } from "../src/lib/redirectRules.mjs";
 import { articleRouteRedirects, getArticleRouteDestination } from "../src/lib/articleRoutes.mjs";
 import { resolveRetiredHref } from "../src/lib/retiredRoutes.mjs";
 
-test("the 21 misplaced article URLs redirect permanently to the confirmed section without cycles", async () => {
-  assert.equal(articleRouteRedirects.length, 21);
+test("the 27 misplaced article URLs redirect permanently to the confirmed section without cycles", async () => {
+  assert.equal(articleRouteRedirects.length, 27);
   const redirects = siteRedirectRules;
   for (const rule of articleRouteRedirects) {
     assert.deepEqual(redirects.find(({ source }) => source === rule.source), rule);

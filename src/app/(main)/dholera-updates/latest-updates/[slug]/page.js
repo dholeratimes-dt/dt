@@ -4,11 +4,8 @@ import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { notFound } from "next/navigation";
 import { getSanityImageUrl } from "@/sanity/lib/image";
-import {
-  getblogs,
-  getNews,
-  getNewsBySlug,
-} from "@/sanity/lib/api";
+import { getNewsBySlug } from "@/sanity/lib/api";
+import { getBlogRecommendations, getNewsRecommendations } from "@/sanity/lib/recommendations";
 import Link from "next/link";
 import Image from "next/image";
 import { FaWhatsapp } from "react-icons/fa6";
@@ -43,17 +40,6 @@ const getCachedNewsBySlug = unstable_cache(
   { revalidate: 300, tags: ["dholera-news-detail"] },
 );
 const getNewsPost = cache((slug) => getCachedNewsBySlug(slug));
-
-const getCachedTrendingNews = unstable_cache(
-  (slug) => getNews(slug, 5),
-  ["dholera-news-trending-v1"],
-  { revalidate: 300, tags: ["dholera-news"] },
-);
-const getCachedRelatedBlogs = unstable_cache(
-  (slug) => getblogs(slug, 3),
-  ["dholera-news-related-blogs-v1"],
-  { revalidate: 300, tags: ["dholera-blogs"] },
-);
 
 const URLFormatter = (text) => {
   if (!text) return "";
@@ -93,17 +79,22 @@ const TrendingBlogItem = ({ post }) => {
   );
 };
 
-export const metadata = {
-  title: "Dholera Latest News & Project Updates",
-  description:
-    "Latest Dholera news and SIR updates on semiconductor plants, airport, rail, expressway, data centres and government decisions.",
-  publisher: "Dholera Times",
-  robots: "index, follow",
-  alternates: {
-    canonical:
-      "https://www.dholeratimes.com/dholera-updates/latest-updates",
-  },
-};
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  if (!slug) notFound();
+  const post = await getNewsPost(slug);
+  if (!post) notFound();
+
+  return {
+    title: post.metaTitle || post.title,
+    description: post.metaDescription || post.description,
+    publisher: "Dholera Times",
+    robots: post.noIndex ? "noindex, follow" : "index, follow",
+    alternates: {
+      canonical: `https://www.dholeratimes.com/dholera-updates/latest-updates/${slug}`,
+    },
+  };
+}
 
 export default async function BlogDetail({ params }) {
   const { slug } = await params;
@@ -117,8 +108,8 @@ export default async function BlogDetail({ params }) {
 
   try {
     const results = await Promise.allSettled([
-      getCachedTrendingNews(slug),
-      getCachedRelatedBlogs(slug),
+      getNewsRecommendations(slug),
+      getBlogRecommendations(slug, 3),
     ]);
     const trendingBlogs = results[0].status === "fulfilled" && Array.isArray(results[0].value)
       ? results[0].value

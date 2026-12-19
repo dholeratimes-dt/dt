@@ -1,6 +1,5 @@
-import { unstable_cache } from "next/cache";
 import { notFound } from "next/navigation";
-import { getNews } from "@/sanity/lib/api";
+import { getNewsRecommendations } from "@/sanity/lib/recommendations";
 import {
   LEGAL_DOCUMENT_PATH,
   getLegalDocumentationPost,
@@ -14,12 +13,6 @@ export const revalidate = 300;
 export function generateStaticParams() {
   return [];
 }
-
-const getRelatedNews = unstable_cache(
-  (slug) => getNews(slug, 3),
-  ["dholera-legal-document-related-news-v1"],
-  { revalidate: 300, tags: ["dholera-news"] },
-);
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -42,7 +35,7 @@ export default async function LegalDocumentDetail({ params }) {
 
   const [posts, relatedNews] = await Promise.all([
     getLegalDocumentationPosts(),
-    getRelatedNews(slug).catch(() => []),
+    getNewsRecommendations(slug, 3).catch(() => []),
   ]);
 
   return (

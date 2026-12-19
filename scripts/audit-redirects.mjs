@@ -173,15 +173,31 @@ async function staticRoutes(directory) {
 await staticRoutes(resolve("src/app"));
 
 let cmsRules = [];
+let publishedRoutes = [];
 try {
   const client = createClient({ projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID, dataset: process.env.NEXT_PUBLIC_SANITY_DATASET, apiVersion: "2024-01-01", useCdn: false });
   cmsRules = await client.fetch(redirectQuery, { site: process.env.SITE_NAME || "dholera-times", contentSite: "dholera-times" }, { perspective: "published" });
   for (const rule of cmsRules) { add(rule.source, "cms-redirect"); add(rule.destination, "cms-destination"); }
+  const posts = await client.fetch(`*[
+    _type == "post" && site == "dholera-times" && author->name == "Dholera Times"
+    && defined(slug.current) && slug.current != "" && slug.current != "#"
+    && !(_id in path("drafts.**")) && !(_id in path("versions.**"))
+  ]{ "slug": slug.current, "categories": categories[]->title }`, {}, { perspective: "published" });
+  publishedRoutes = posts.flatMap(({ slug, categories = [] }) => [
+    ...(categories.includes("Legal Documents") ? [`/legal-document/${slug}`]
+      : categories.includes("Blog") ? [`/dholera-updates/blogs/${slug}`] : []),
+    ...(categories.includes("News") ? [`/dholera-updates/latest-updates/${slug}`] : []),
+    ...(categories.includes("project-Info") ? [`/dholera-sir/${slug}`] : []),
+  ]);
+  for (const path of publishedRoutes) add(path, "published-content");
 } catch (error) { discoveryErrors.push({ source: "published CMS redirects", error: error.message }); }
 
 if (option("seeds", "")) {
   const previous = JSON.parse(await readFile(option("seeds", ""), "utf8"));
-  for (const result of previous.urls) add(result.url, "previous-audit");
+  for (const result of previous.urls) {
+    // Build-specific resources must be discovered from the current HTML.
+    if (!new URL(result.url).pathname.startsWith("/_next/")) add(result.url, "previous-audit");
+  }
 }
 
 while (results.size < sources.size && results.size < maxUrls) {
@@ -207,15 +223,16 @@ const urls = [...results.values()].sort((a, b) => a.url.localeCompare(b.url)).ma
 }));
 const report = {
   origin: origin.origin, simulatedPublicHosts: simulate, checkedAt: new Date().toISOString(),
-  scope: "Discoverable internal URLs from sitemap(s), rendered links/URLs, static page routes, application and published CMS redirect sources/destinations; plus HTTP/HTTPS, www/apex and slash variants of page URLs. External sites, API, Studio, arbitrary unlinked URLs and query permutations are excluded. Wildcards are sampled by their base and discovered concrete URLs.",
+  scope: "Discoverable internal URLs from sitemap(s), rendered links/URLs, static page routes, published content (including noindex), application and published CMS redirect sources/destinations; plus HTTP/HTTPS, www/apex and slash variants of page URLs. External sites, API, Studio, arbitrary unlinked URLs and query permutations are excluded. Wildcards are sampled by their base and discovered concrete URLs.",
   complete: results.size === sources.size && discoveryErrors.length === 0,
-  discoveryErrors, cmsRuleCount: cmsRules.length, discoveredCount, checked: urls.length,
+  discoveryErrors, cmsRuleCount: cmsRules.length, cmsRules, publishedRoutes, discoveredCount, checked: urls.length,
   counts: {
     multiHop: urls.filter((url) => url.hops > 1).length,
     multiHopDiscovered: urls.filter((url) => url.hops > 1 && url.sources.some((source) => source !== "normalization-variant" && source !== "previous-audit")).length,
     oneHop: urls.filter((url) => url.hops === 1).length,
-    noRedirect: urls.filter((url) => url.hops === 0).length,
+    noRedirect: urls.filter((url) => url.hops === 0 && !url.error).length,
     failedDestinations: urls.filter((url) => url.finalStatus >= 400).length,
+    failedRedirectDestinations: urls.filter((url) => url.hops > 0 && url.finalStatus >= 400).length,
     errors: urls.filter((url) => url.error).length,
     loops: urls.filter((url) => /loop|Exceeded/.test(url.error || "")).length,
   },
@@ -229,5 +246,5 @@ await writeFile(`${output}.csv`, [
   ...urls.map((result) => [result.url, result.hops, result.finalUrl, result.finalStatus, result.error,
     result.chain.map((step) => `${step.url} [${step.status}]`).join(" -> "), result.sources.join("; ")]),
 ].map((row) => row.map(csv).join(",")).join("\n") + "\n");
-console.log(JSON.stringify({ ...report, urls: undefined }, null, 2));
+console.log(JSON.stringify({ ...report, urls: undefined, cmsRules: undefined, publishedRoutes: undefined }, null, 2));
 if (!report.complete || report.counts.errors || (args.includes("--assert-single-hop") && report.counts.multiHop)) process.exitCode = 1;

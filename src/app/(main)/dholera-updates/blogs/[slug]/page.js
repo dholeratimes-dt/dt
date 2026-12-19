@@ -2,7 +2,8 @@ import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { getblogs, getNews, getBlogBySlug } from "@/sanity/lib/api";
+import { getBlogBySlug } from "@/sanity/lib/api";
+import { getBlogRecommendations, getNewsRecommendations } from "@/sanity/lib/recommendations";
 import {
   LEGAL_DOCUMENT_PATH,
   getLegalDocumentationPosts,
@@ -43,24 +44,6 @@ const getLegalDocumentPath = cache(async (slug) => {
     : null;
 });
 
-const getCachedTrendingBlogs = unstable_cache(
-  async (slug) => getblogs(slug, 5),
-  ["dholera-blog-trending-v3"],
-  {
-    revalidate: 300,
-    tags: ["dholera-blogs"],
-  },
-);
-
-const getCachedRelatedNews = unstable_cache(
-  async (slug) => getNews(slug, 3),
-  ["dholera-blog-related-news-v2"],
-  {
-    revalidate: 300,
-    tags: ["dholera-news"],
-  },
-);
-
 /* ARTICLE METADATA*/
 
 export async function generateMetadata({ params }) {
@@ -99,8 +82,8 @@ export default async function BlogDetail({ params }) {
 
     const results = await Promise.allSettled([
       getBlogPost(slug),
-      getCachedTrendingBlogs(slug),
-      getCachedRelatedNews(slug),
+      getBlogRecommendations(slug),
+      getNewsRecommendations(slug, 3),
     ]);
 
     if (results[0].status === "rejected") {
