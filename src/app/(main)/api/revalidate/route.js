@@ -1,13 +1,17 @@
 // app/api/revalidate/route.js
 import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
+import { invalidateContentCache } from "@/sanity/lib/publicClient";
 
 export async function POST(request) {
   const secret = request.nextUrl.searchParams.get("secret");
-  if (secret !== process.env.REVALIDATION_SECRET) {
+  const expectedSecret = process.env.REVALIDATION_SECRET;
+  if (!expectedSecret || secret !== expectedSecret) {
     return NextResponse.json({ message: "Invalid secret" }, { status: 401 });
   }
 
+  await invalidateContentCache();
+  revalidateTag("sanity-public");
   revalidatePath("/sitemap.xml");
   revalidatePath("/");
   revalidateTag("home-updates");

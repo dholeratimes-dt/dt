@@ -1,3 +1,4 @@
+import { withContentFallback } from "@/lib/contentFallback";
 import {
   LEGAL_DOCUMENT_PATH,
   getLegalDocumentationPosts,
@@ -28,7 +29,7 @@ export const metadata = {
   robots: { index: true, follow: true },
 };
 
-export default async function LegalDocumentPage() {
+async function LegalDocumentPage() {
   // Let fetch failures reach the route error boundary so a temporary CMS
   // outage never replaces a cached list with an empty successful response.
   const posts = await getLegalDocumentationPosts();
@@ -69,3 +70,5 @@ export default async function LegalDocumentPage() {
     </main>
   );
 }
+
+export default withContentFallback(LegalDocumentPage);

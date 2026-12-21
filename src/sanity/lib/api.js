@@ -1,4 +1,4 @@
-import { client } from "./client";
+import { client } from "./publicClient";
 import { getBlogRecency } from "../../lib/blogDates";
 import { resolvePostLinks } from "../../lib/contentLinks";
 
@@ -16,7 +16,7 @@ export async function getPosts() {
     author->{name, image},
     categories[]->{title, _id}
   }`;
-  const posts = await client.fetch(query, {}, { cache: 'no-store' }); // Disables caching
+  const posts = await client.fetch(query, {}, { cache: 'no-store' });
   return posts;
 }
 
@@ -60,11 +60,11 @@ export async function getblogs(slugOrLimit = null, limit = null) {
     author->{name},
     categories[]->{title, _id}
   }`;
-  // Cards do not need Portable Text bodies. Limit sidebar queries in Sanity,
-  // and bypass its CDN so a revalidation reads the latest published content.
+  // Cards do not need Portable Text bodies. Public reads share the persistent
+  // fallback cache and use the CDN rather than querying the live API per visit.
   const posts = await client.fetch(query, { site, excludedSlug }, {
     cache: "no-store",
-    useCdn: false,
+    useCdn: true,
     perspective: "published",
   });
   return resolvePostLinks(posts, "/dholera-updates/blogs");
@@ -81,7 +81,7 @@ export async function getLegalDocumentationBlogs() {
     "noIndex": coalesce(seo.noIndex, noIndex, false)
   }`, { site }, {
     cache: "no-store",
-    useCdn: false,
+    useCdn: true,
     perspective: "published",
   });
 
@@ -126,7 +126,7 @@ export async function getNews(slugOrLimit = null, limit = null) {
   }`;
   const posts = await client.fetch(query, { site, excludedSlug }, {
     cache: "no-store",
-    useCdn: false,
+    useCdn: true,
     perspective: "published",
   });
   return resolvePostLinks(posts, "/dholera-updates/latest-updates");
@@ -144,7 +144,7 @@ export async function getUpdates() {
     author->{name, image},
     categories[]->{title, _id}
   }`;
-  const posts = await client.fetch(query, {}, { cache: 'no-store' }); // Disables caching
+  const posts = await client.fetch(query, {}, { cache: 'no-store' });
   return posts;
 }
 
@@ -170,7 +170,7 @@ export async function getPostBySlug(slug, category = null) {
   }`;
   const post = await client.fetch(query, { slug, site }, ["Blog", "News", "Legal Documents"].includes(category) ? {
     cache: "no-store",
-    useCdn: false,
+    useCdn: true,
     perspective: "published",
   } : undefined);
   return resolvePostLinks(post);
@@ -190,20 +190,8 @@ export async function Inventory() {
     "isSoldOut": "Sold Out" in categories[]->title
   }`;
 
-  const url = `https://${process.env.NEXT_PUBLIC_SANITY_PROJECT_ID}.api.sanity.io/v2021-06-07/data/query/${process.env.NEXT_PUBLIC_SANITY_DATASET}?query=${encodeURIComponent(query)}`;
-
-  try {
-    const response = await fetch(url, { cache: 'no-store' });
-    const json = await response.json();
-    const posts = json.result || [];
-
-    // Filter to return only posts that have a PDF URL
-    const filteredPosts = posts.filter(post => post.pdfUrl);
-    return filteredPosts;
-  } catch (error) {
-    console.error("Error fetching posts:", error);
-    return [];
-  }
+  const posts = await client.fetch(query);
+  return posts.filter(post => post.pdfUrl);
 }
 
 
@@ -218,20 +206,8 @@ export async function Brochure() {
       "author": coalesce(author->name, "Unknown")
   }`;
 
-  const url = `https://${process.env.NEXT_PUBLIC_SANITY_PROJECT_ID}.api.sanity.io/v2021-06-07/data/query/${process.env.NEXT_PUBLIC_SANITY_DATASET}?query=${encodeURIComponent(query)}`;
-
-  try {
-    const response = await fetch(url, { cache: "no-store" }); // ✅ Cache disabled
-    const json = await response.json();
-    const posts = json.result || [];
-
-    // Filter out posts with no pdfUrl
-    const filteredPosts = posts.filter((post) => post.pdfUrl);
-    return filteredPosts;
-  } catch (error) {
-    console.error("Error fetching posts:", error);
-    return [];
-  }
+  const posts = await client.fetch(query);
+  return posts.filter(post => post.pdfUrl);
 }
 
 /* EVENTS & WEBINAR */
@@ -315,7 +291,7 @@ export async function getProjectInfo({ includeBody = true } = {}) {
     author->{name, image},
     categories[]->{title, _id}
   }`;
-  const posts = await client.fetch(query, {}, { cache: 'no-store' }); // Disables caching
+  const posts = await client.fetch(query, {}, { cache: 'no-store' });
   return resolvePostLinks(posts, "/dholera-sir");
 }
 

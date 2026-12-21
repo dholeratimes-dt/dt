@@ -1,8 +1,9 @@
 // app/sitemap.js
 
-import { client } from "@/sanity/lib/client";
+import { client } from "@/sanity/lib/publicClient";
 import { resolveBlogDates } from "@/lib/blogDates";
 import { createRedirectResolver } from "@/lib/redirectRoutes.mjs";
+import { isContentUnavailable } from "@/lib/sanityAvailability.mjs";
 import {
   LEGAL_DOCUMENT_PATH,
   getLegalDocumentationPosts,
@@ -103,7 +104,12 @@ export default async function sitemap() {
       SANITY_OPTIONS
     ),
     getLegalDocumentationPosts(),
-  ]);
+  ].map((result) => result.catch((error) => {
+    // With no saved CMS result, still publish the known static URLs. Never
+    // persist an empty replacement in the content cache or fail deployment.
+    if (isContentUnavailable(error)) return [];
+    throw error;
+  })));
 
   const staticPages = [
     {

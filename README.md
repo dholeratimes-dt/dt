@@ -142,6 +142,73 @@ including dynamic form and modal imports. Unused older components no longer add
 utilities to the shared stylesheet. Development keeps the normal source globs
 so new components receive styles immediately without restarting the server.
 
+## Sanity quota and outage recovery
+
+The homepage skips the middleware's editorial redirect lookup; internal pages
+previously awaited that lookup without handling a cold-start failure. A Sanity
+402 (`plan_limit_reached`) could therefore stop even static internal pages.
+Middleware now retains its last successful rules during an outage, or uses the
+application's local redirect rules if no CMS rules have loaded. Host, HTTPS and
+path normalization continue to work. CMS-only rules become available again
+after a successful retry; middleware's rules are held in memory per worker.
+
+Public CMS reads use Sanity's CDN and Next's data cache. Successful query results
+are also saved in `.cache/sanity`, independently of `.next`, for use after a
+rebuild or PM2 restart. Reads normally refresh after five minutes (redirect and
+sitemap queries use one minute). On quota, rate-limit, server or network errors,
+the last successful non-null result can be served for up to 30 days from its
+original fetch. Failed requests never overwrite snapshots with empty lists or
+missing articles. Requests for the same query share one in-flight fetch.
+
+A quota failure pauses CMS requests for 15 minutes in that cache instance;
+other temporary failures pause them for 30 seconds. After that, the next request
+tries again. The Sanity transport has a five-second timeout and disables its
+automatic retries. Studio editing uses its original client. The existing
+revalidation webhook expires both Next's public data tag and snapshot freshness
+without deleting the last successful snapshots.
+
+When no saved content exists, CMS pages display **Content temporarily
+unavailable**, with homepage and enquiry links, instead of crashing or falsely
+returning an article-not-found result. Full-page placeholders request `noindex`;
+a missing homepage or Dholera SIR subsection leaves the rest of that page
+available and does not add `noindex`. Next may retain a placeholder until its
+normal revalidation interval. Genuine missing article responses remain 404s.
+Sitemaps retain known static URLs and any available cached CMS results if a
+query has no snapshot. The redirect API returns a retryable 503 when it has no
+saved rules. These optional CMS lookups do not prevent a cold production build.
+
+Optional server environment settings:
+
+```dotenv
+# Use an absolute, writable, shared path when deployment replaces release folders.
+SANITY_CACHE_DIR=/var/www/dt/.cache/sanity
+# Maximum age of a disk snapshot served after a temporary CMS failure (30 days).
+SANITY_CACHE_MAX_STALE_SECONDS=2592000
+```
+
+Deploy with the normal production build and restart the existing PM2 application
+with its updated environment. Preserve the configured cache directory between
+releases and give the application user write access. The included GitHub deploy
+workflow sets `/var/www/dt/.cache/sanity` for PM2 and archives successful build
+snapshots alongside the application. Extraction adds those snapshots without
+deleting older runtime snapshots. Without writable storage,
+the cache falls back to memory and logs a warning; those snapshots cannot survive
+a restart. Multiple servers need a shared cache directory for shared snapshots;
+outage retry delays are local to each running cache instance.
+The default directory is relative to the server's working directory. Set an
+absolute `SANITY_CACHE_DIR` when running the standalone server from inside the
+build output, or when the deployment changes the working directory.
+For immediate refreshes after publishing, set the GitHub Actions secret
+`REVALIDATION_SECRET` to the same value used by the Sanity revalidation webhook.
+The deployment passes it to PM2. If it is unset or empty, the webhook rejects
+requests and normal time-based revalidation remains available.
+
+Existing Next data/HTML caches remain useful, but an article that has never
+successfully loaded cannot be reconstructed during a quota outage. This change
+keeps the site accessible; it does not reset Sanity's quota. Do not clear caches
+while recovering from the outage. `clean` and `clean:cache` preserve
+`.cache/sanity`; a deployment's own cleanup must preserve it as well.
+
 ## Local cleanup
 
 Preview the removable generated files and their disk usage with

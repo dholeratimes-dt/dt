@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
 import vm from "node:vm";
+import { contentFallback } from "./helpers/contentFallback.mjs";
 import { siteRedirectRules } from "../src/lib/redirectRules.mjs";
 import { articleRouteRedirects, getArticleRouteDestination } from "../src/lib/articleRoutes.mjs";
 import { resolveRetiredHref } from "../src/lib/retiredRoutes.mjs";
@@ -46,6 +47,7 @@ function loadNewsRoute(post) {
   vm.runInNewContext(code, {
     module, exports: module.exports,
     require(name) {
+      if (name === "@/lib/contentFallback") return contentFallback;
       if (name === "react") return { cache: fn => fn };
       if (name === "next/cache") return { unstable_cache: fn => fn };
       if (name === "next/navigation") return { notFound() { throw new Error("NEXT_HTTP_ERROR_FALLBACK;404"); } };

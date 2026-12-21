@@ -3,16 +3,21 @@ import { NextResponse } from "next/server";
 import { createClient } from "@sanity/client";
 import { canonicalCasePaths, createRedirectResolver } from "./lib/redirectRoutes.mjs";
 import { redirectQuery } from "./lib/redirectQuery.mjs";
+import { sanityRetryDelay } from "./lib/sanityAvailability.mjs";
 
 const client = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET,
   apiVersion: "2024-01-01",
-  useCdn: false,
+  useCdn: true,
+  perspective: "published",
+  timeout: 5000,
+  maxRetries: 0,
 });
 
 // ✅ Current site ka naam
 const SITE_NAME = process.env.SITE_NAME || "dholera-times";
+const applicationRedirects = createRedirectResolver([]);
 
 let redirectCache = null;
 let cacheTime = 0;
@@ -41,13 +46,21 @@ function refreshRedirects() {
 }
 
 async function fetchRedirects(event) {
-  // The first request must resolve redirects before serving the destination.
-  if (!redirectCache) return refreshRedirects();
+  // CMS redirects are optional: a cold quota failure must not block every page.
+  if (!redirectCache) {
+    if (Date.now() < retryAfter) return applicationRedirects;
+    try { return await refreshRedirects(); }
+    catch (error) {
+      retryAfter = Date.now() + sanityRetryDelay(error);
+      console.warn("Could not load CMS redirects; using the application redirects.");
+      return applicationRedirects;
+    }
+  }
 
   if (Date.now() - cacheTime >= CACHE_TTL && Date.now() >= retryAfter) {
-    const refresh = refreshRedirects().catch(() => {
+    const refresh = refreshRedirects().catch((error) => {
       // Keep the last successful rules during a CMS outage, with a retry delay.
-      retryAfter = Date.now() + 5000;
+      retryAfter = Date.now() + sanityRetryDelay(error);
       console.warn("Could not refresh redirects; using the cached rules.");
     });
     // Keep background work alive without adding a CMS round trip to page TTFB.

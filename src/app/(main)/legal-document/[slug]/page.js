@@ -1,3 +1,4 @@
+import { withContentFallback, withMetadataFallback } from "@/lib/contentFallback";
 import { notFound } from "next/navigation";
 import { getNewsRecommendations } from "@/sanity/lib/recommendations";
 import {
@@ -14,7 +15,7 @@ export function generateStaticParams() {
   return [];
 }
 
-export async function generateMetadata({ params }) {
+async function generatePageMetadata({ params }) {
   const { slug } = await params;
   if (!slug) notFound();
   const post = await getLegalDocumentationPost(slug);
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }) {
   );
 }
 
-export default async function LegalDocumentDetail({ params }) {
+async function LegalDocumentDetail({ params }) {
   const { slug } = await params;
   if (!slug) notFound();
   const post = await getLegalDocumentationPost(slug);
@@ -49,3 +50,7 @@ export default async function LegalDocumentDetail({ params }) {
     />
   );
 }
+
+export const generateMetadata = withMetadataFallback(generatePageMetadata);
+
+export default withContentFallback(LegalDocumentDetail);

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
 import vm from "node:vm";
+import { contentFallback } from "./helpers/contentFallback.mjs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { resolveBlogDates } from "../src/lib/blogDates.js";
@@ -132,6 +133,7 @@ function loadMetadataRoute(post, legalPosts = []) {
     module: routeModule,
     exports: routeModule.exports,
     require(name) {
+      if (name === "@/lib/contentFallback") return contentFallback;
       if (name === "react") return { cache: (fn) => fn };
       if (name === "next/cache") return { unstable_cache: (fn) => fn };
       if (name === "next/navigation") return {

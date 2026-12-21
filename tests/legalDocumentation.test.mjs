@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
 import vm from "node:vm";
+import { contentFallback } from "./helpers/contentFallback.mjs";
 import { createBlogMetadata } from "../src/app/(main)/dholera-updates/blogs/blogMetadata.js";
 import { getBlogRecency } from "../src/lib/blogDates.js";
 
@@ -21,7 +22,7 @@ function load(file, mocks) {
   const module = { exports: {} };
   vm.runInNewContext(code, {
     module, exports: module.exports,
-    require: (name) => mocks[name] || {},
+    require: (name) => name === "@/lib/contentFallback" ? contentFallback : mocks[name] || {},
   });
   return module.exports;
 }
@@ -52,7 +53,7 @@ test("Legal Documents category alone includes published articles in the list and
   const api = load("../src/sanity/lib/api.js", {
     "../../lib/contentLinks": { resolvePostLinks: async (value) => value },
     "../../lib/blogDates": { getBlogRecency },
-    "./client": { client: { async fetch(query, params, options) {
+    "./publicClient": { client: { async fetch(query, params, options) {
       calls.push({ options });
       const result = await evaluate(parse(query), { dataset, params });
       return result.get();
@@ -67,7 +68,7 @@ test("Legal Documents category alone includes published articles in the list and
   assert.equal(await api.getPostBySlug("ordinary-blog", "Legal Documents"), null);
   for (const { options } of calls) {
     assert.equal(options.cache, "no-store");
-    assert.equal(options.useCdn, false);
+    assert.equal(options.useCdn, true);
     assert.equal(options.perspective, "published");
   }
 });

@@ -1,3 +1,5 @@
+import { isContentUnavailable } from "@/lib/sanityAvailability.mjs";
+import { withContentFallback } from "@/lib/contentFallback";
 import { getblogs } from "@/sanity/lib/api";
 import { unstable_cache } from "next/cache";
 import { getBlogRecency } from "@/lib/blogDates";
@@ -79,7 +81,7 @@ function normalizeUniquePosts(posts) {
 
 /* BLOGS PAGE*/
 
-export default async function BlogsPage() {
+async function BlogsPage() {
   let posts = [];
   let legalSlugs = new Set();
 
@@ -92,6 +94,7 @@ export default async function BlogsPage() {
     posts = normalizeUniquePosts(postsData);
     legalSlugs = new Set(legalPosts.map((post) => post.slug.current));
   } catch (error) {
+    if (isContentUnavailable(error)) throw error;
     console.error("Error fetching blog posts:", error);
   }
 
@@ -201,3 +204,5 @@ export default async function BlogsPage() {
     </main>
   );
 }
+
+export default withContentFallback(BlogsPage);

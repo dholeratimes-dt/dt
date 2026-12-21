@@ -1,4 +1,4 @@
-import { client } from "@/sanity/lib/client";
+import { client } from "@/sanity/lib/publicClient";
 import { resolvePostLinks } from "./contentLinks";
 
 // Fetch only the eight cards displayed on the homepage, without article bodies.
@@ -10,7 +10,7 @@ export async function getHomeUpdates() {
   ] | order(coalesce(publishedAt, createdAt, _createdAt) desc, _id asc)[0...8] {
     _id, title, slug, mainImage, createdAt, publishedAt, _createdAt,
     "_type": select("Blog" in categories[]->title => "blog", "news")
-  }`, {}, { next: { revalidate: 300, tags: ["home-updates"] }, useCdn: false, perspective: "published" });
+  }`, {}, { next: { revalidate: 300, tags: ["home-updates"] }, useCdn: true, perspective: "published" });
   return resolvePostLinks(posts, (post) => post._type === "blog"
     ? "/dholera-updates/blogs" : "/dholera-updates/latest-updates");
 }

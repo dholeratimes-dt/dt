@@ -1,3 +1,5 @@
+import { isContentUnavailable } from "@/lib/sanityAvailability.mjs";
+import { withContentFallback } from "@/lib/contentFallback";
 import { getNews } from "@/sanity/lib/api";
 import { unstable_cache } from "next/cache";
 import { getBlogRecency } from "@/lib/blogDates";
@@ -263,7 +265,7 @@ function NewsCard({
    PAGE
 ============================================================ */
 
-export default async function New() {
+async function New() {
   /* =========================================================
      FETCH NEWS
   ========================================================= */
@@ -294,6 +296,7 @@ export default async function New() {
         a.slug.current.localeCompare(b.slug.current);
     });
   } catch (error) {
+    if (isContentUnavailable(error)) throw error;
     console.error(
       "Error fetching news:",
       error,
@@ -768,3 +771,5 @@ export default async function New() {
     </>
   );
 }
+
+export default withContentFallback(New);

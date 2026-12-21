@@ -17,6 +17,7 @@
 /.next/
 /.next-perf/
 /tmp/
+/.cache/sanity/
 /out/
 
 # production

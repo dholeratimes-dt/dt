@@ -1,3 +1,4 @@
+import { withContentFallback } from "@/lib/contentFallback";
 import Link from "next/link";
 
 import { ArrowRight } from "lucide-react";
@@ -451,7 +452,7 @@ function ViewAllUpdatesLink() {
    LATEST UPDATES
 ============================================================ */
 
-export default async function LatestUpdates() {
+async function LatestUpdates() {
   const content = await getHomeUpdates();
 
   if (!content?.length) {
@@ -607,3 +608,5 @@ export default async function LatestUpdates() {
     </section>
   );
 }
+
+export default withContentFallback(LatestUpdates, { partial: true });

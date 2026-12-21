@@ -1,3 +1,5 @@
+import { isContentUnavailable } from "@/lib/sanityAvailability.mjs";
+import { withContentFallback, withMetadataFallback } from "@/lib/contentFallback";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import Link from "next/link";
@@ -46,7 +48,7 @@ const getLegalDocumentPath = cache(async (slug) => {
 
 /* ARTICLE METADATA*/
 
-export async function generateMetadata({ params }) {
+async function generatePageMetadata({ params }) {
   const { slug } = await params;
   if (!slug) notFound();
 
@@ -64,7 +66,7 @@ export async function generateMetadata({ params }) {
 
 /* BLOG DETAIL PAGE*/
 
-export default async function BlogDetail({ params }) {
+async function BlogDetail({ params }) {
   const { slug } = await params;
 
   if (!slug) notFound();
@@ -110,6 +112,7 @@ export default async function BlogDetail({ params }) {
       );
     }
   } catch (error) {
+    if (isContentUnavailable(error)) throw error;
     console.error("Error loading blog post:", slug, error);
 
     return (
@@ -143,3 +146,7 @@ export default async function BlogDetail({ params }) {
     />
   );
 }
+
+export const generateMetadata = withMetadataFallback(generatePageMetadata);
+
+export default withContentFallback(BlogDetail);

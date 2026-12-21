@@ -1,3 +1,5 @@
+import { isContentUnavailable } from "@/lib/sanityAvailability.mjs";
+import { withContentFallback, withMetadataFallback } from "@/lib/contentFallback";
 import ArticleContent from "../../../components/blog/ArticleContent";
 import { resolveRetiredHref } from "@/lib/retiredRoutes.mjs";
 import { cache } from "react";
@@ -79,7 +81,7 @@ const TrendingBlogItem = ({ post }) => {
   );
 };
 
-export async function generateMetadata({ params }) {
+async function generatePageMetadata({ params }) {
   const { slug } = await params;
   if (!slug) notFound();
   const post = await getNewsPost(slug);
@@ -96,7 +98,7 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function BlogDetail({ params }) {
+async function BlogDetail({ params }) {
   const { slug } = await params;
 
   if (!slug) notFound();
@@ -1116,6 +1118,7 @@ export default async function BlogDetail({ params }) {
       </>
     );
   } catch (error) {
+    if (isContentUnavailable(error)) throw error;
     console.error("Error loading blog post:", slug, error);
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -1133,3 +1136,7 @@ export default async function BlogDetail({ params }) {
     );
   }
 }
+
+export const generateMetadata = withMetadataFallback(generatePageMetadata);
+
+export default withContentFallback(BlogDetail);

@@ -5,6 +5,7 @@ import test from "node:test";
 import vm from "node:vm";
 import { canonicalCasePaths, createRedirectResolver } from "../src/lib/redirectRoutes.mjs";
 import { redirectQuery } from "../src/lib/redirectQuery.mjs";
+import { sanityRetryDelay } from "../src/lib/sanityAvailability.mjs";
 
 const require = createRequire(import.meta.url);
 const { transformSync } = require("next/dist/build/swc");
@@ -39,6 +40,7 @@ function setup(env = {}) {
     process: { env },
     console: { warn() {} },
     require(name) {
+      if (name === "./lib/sanityAvailability.mjs") return { sanityRetryDelay };
       if (name === "./lib/redirectRoutes.mjs") return { canonicalCasePaths, createRedirectResolver };
       if (name === "./lib/redirectQuery.mjs") return { redirectQuery };
       if (name === "next/server") return {
@@ -271,7 +273,7 @@ test("failed refresh keeps successful rules and backs off before retrying", asyn
   await Promise.all(app.background);
   await app.request("/old");
   assert.equal(app.calls.length, 2);
-  app.advance(5000);
+  app.advance(30000);
   app.respondWith(async () => rule("/recovered"));
   await app.request();
   await Promise.all(app.background);
@@ -279,12 +281,37 @@ test("failed refresh keeps successful rules and backs off before retrying", asyn
   assert.equal(app.calls.length, 3);
 });
 
-test("an empty rule list is cached and an unsuccessful cold lookup can retry", async () => {
+test("a failed cold lookup serves pages and application redirects, then retries after backoff", async () => {
   const app = setup();
   app.respondWith(async () => { throw new Error("CMS unavailable"); });
-  await assert.rejects(app.request(), /CMS unavailable/);
+  assert.equal((await app.request()).type, "next");
+  const redirect = await app.request("/projects/maple?ref=outage");
+  assert.equal(redirect.status, 308);
+  assert.equal(redirect.url, "https://www.dholeratimes.com/contact/inquiry?ref=outage");
+  await app.request();
+  assert.equal(app.calls.length, 1);
+  app.advance(30000);
   app.respondWith(async () => []);
   await app.request();
   await app.request();
+  assert.equal(app.calls.length, 2);
+});
+
+test("cold quota failures share a lookup, preserve normalization and suppress requests for 15 minutes", async () => {
+  const app = setup();
+  const response = deferred();
+  app.respondWith(() => response.promise);
+  const requests = [app.request("/about"), app.request("/contact/inquiry")];
+  response.reject(Object.assign(new Error("plan_limit_reached"), { statusCode: 402 }));
+  assert.ok((await Promise.all(requests)).every(result => result.type === "next"));
+  const normalized = await app.request("/about/", "dholeratimes.com", "http");
+  assert.equal(normalized.url, "https://www.dholeratimes.com/about");
+  assert.equal(app.calls.length, 1);
+  app.advance(15 * 60000 - 1);
+  await app.request();
+  assert.equal(app.calls.length, 1);
+  app.advance(1);
+  app.respondWith(async () => rule());
+  assert.equal((await app.request("/old")).url, "https://www.dholeratimes.com/new");
   assert.equal(app.calls.length, 2);
 });

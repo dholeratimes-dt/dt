@@ -1,6 +1,8 @@
 
 import { Suspense } from "react";
 import { unstable_cache } from "next/cache";
+import ContentUnavailable from "../components/ContentUnavailable";
+import { isContentUnavailable } from "@/lib/sanityAvailability.mjs";
 
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
@@ -525,6 +527,7 @@ async function ProjectBlogSection() {
           },
     }));
   } catch (error) {
+    if (isContentUnavailable(error)) return <ContentUnavailable page={false} />;
     console.error(
       "Error fetching blog posts:",
       error,
@@ -593,6 +596,7 @@ async function LatestNewsSection() {
           .slice(0, 3)
       : [];
   } catch (error) {
+    if (isContentUnavailable(error)) return <ContentUnavailable page={false} />;
     console.error(
       "Error fetching Dholera updates:",
       error,

@@ -6,6 +6,7 @@ import vm from "node:vm";
 import { resolveBlogDates } from "../src/lib/blogDates.js";
 import { articleRouteRedirects } from "../src/lib/articleRoutes.mjs";
 import { createRedirectResolver } from "../src/lib/redirectRoutes.mjs";
+import { ContentUnavailableError, isContentUnavailable } from "../src/lib/sanityAvailability.mjs";
 
 const require = createRequire(import.meta.url);
 const { transformSync } = require("next/dist/build/swc");
@@ -18,21 +19,26 @@ const { code } = transformSync(
   },
 );
 
-async function generate({ blogs = [], updates = [], aboutDholera = [], redirects = [], legalPosts = [] } = {}) {
+async function generate({ blogs = [], updates = [], aboutDholera = [], redirects = [], legalPosts = [], unavailable = [] } = {}) {
   const calls = [];
   const module = { exports: {} };
   vm.runInNewContext(code, {
     module, exports: module.exports, URL,
     require(name) {
+      if (name === "@/lib/sanityAvailability.mjs") return { isContentUnavailable };
       if (name === "@/lib/redirectRoutes.mjs") return { createRedirectResolver };
       if (name === "@/lib/blogDates") return { resolveBlogDates };
       if (name === "@/sanity/lib/legalDocumentation") return {
         LEGAL_DOCUMENT_PATH: "/legal-document",
-        getLegalDocumentationPosts: async () => legalPosts,
+        getLegalDocumentationPosts: async () => {
+          if (unavailable.includes("legal")) throw new ContentUnavailableError();
+          return legalPosts;
+        },
       };
-      if (name !== "@/sanity/lib/client") throw new Error(`Unexpected import: ${name}`);
+      if (name !== "@/sanity/lib/publicClient") throw new Error(`Unexpected import: ${name}`);
       return { client: { fetch: async (query, params, options) => {
         calls.push({ query, params, options });
+        if (unavailable.some(part => query.includes(part))) throw new ContentUnavailableError();
         if (query.includes('_type == "redirect"')) return redirects;
         if (query.includes('"Blog" in categories')) return blogs;
         if (query.includes('"News" in categories')) return updates;
@@ -46,6 +52,13 @@ async function generate({ blogs = [], updates = [], aboutDholera = [], redirects
 }
 
 const base = "https://www.dholeratimes.com";
+
+test("a cold CMS outage retains static sitemap URLs and does not prevent generation", async () => {
+  const expected = await generate();
+  const result = await generate({ unavailable: ["Blog", "News", "project-Info", "redirect", "legal"] });
+  assert.deepEqual(result.pages, expected.pages);
+  assert.ok(result.pages.some(page => page.url === `${base}/about`));
+});
 const auditedPaths = [
   "/dholera-sir/about-dholera-sir",
   "/dholera-sir/mega-industries-in-dholera",
