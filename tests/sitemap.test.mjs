@@ -35,16 +35,18 @@ async function generate({ blogs = [], updates = [], aboutDholera = [], redirects
           return legalPosts;
         },
       };
-      if (name !== "@/sanity/lib/publicClient") throw new Error(`Unexpected import: ${name}`);
-      return { client: { fetch: async (query, params, options) => {
-        calls.push({ query, params, options });
-        if (unavailable.some(part => query.includes(part))) throw new ContentUnavailableError();
-        if (query.includes('_type == "redirect"')) return redirects;
-        if (query.includes('"Blog" in categories')) return blogs;
-        if (query.includes('"News" in categories')) return updates;
-        if (query.includes('"project-Info" in categories')) return aboutDholera;
-        throw new Error(`Unexpected query: ${query}`);
-      } } };
+      if (name === "@/lib/sanity.redirects") return { getRedirects: async () => {
+        calls.push("redirects");
+        if (unavailable.includes("redirect")) throw new ContentUnavailableError();
+        return redirects;
+      } };
+      if (name === "@/sanity/lib/postIndex") return { getPublishedPostIndex: async () => {
+        calls.push("index");
+        if (unavailable.includes("Blog")) throw new ContentUnavailableError();
+        return [[blogs, "Blog"], [updates, "News"], [aboutDholera, "project-Info"]]
+          .flatMap(([posts, category]) => posts.map(post => ({ authorName: "Dholera Times", ...post, categories: [category] })));
+      } };
+      throw new Error(`Unexpected import: ${name}`);
     },
   });
   const pages = JSON.parse(JSON.stringify(await module.exports.default()));
@@ -170,23 +172,18 @@ test("disabled CMS cycles do not remove crawlable pages or reverse a legal canon
   assert.ok(!pages.some(({ url }) => url === `${base}/dholera-updates/blogs/legal-guide`));
 });
 
-test("sitemap queries stay scoped to this site, preserve noindex exclusions and cache for 60 seconds", async () => {
+test("sitemap uses one shared catalog and redirect cache instead of four discovery queries", async () => {
   const { pages, calls } = await generate();
   assert.equal(pages.length, 12, "indexable static pages and the legal document page remain");
   assert.ok(pages.some(({ url }) => url === `${base}/legal-document`));
   for (const path of ["/copyright", "/policies/privacy", "/policies/termsandconditions"]) {
     assert.ok(pages.some(({ url }) => url === `${base}${path}`), path);
   }
-  assert.equal(calls.length, 4);
-  for (const { query, options } of calls) {
-    assert.equal(options.next.revalidate, 60);
-    assert.ok(query.includes('site == "dholera-times"'));
-    if (query.includes('_type == "post"')) {
-      assert.ok(query.includes("coalesce(seo.noIndex, noIndex, false) == false"));
-      assert.ok(query.includes('author->name == "Dholera Times"'));
-      assert.ok(query.includes('!(_id in path("drafts.**"))'));
-      assert.ok(query.includes('!(_id in path("versions.**"))'));
-      assert.ok(!query.includes('"Updates" in categories'));
-    }
-  }
+  assert.deepEqual(calls, ["index", "redirects"]);
+  const { pages: filtered } = await generate({
+    blogs: [{ ...post("hidden"), noIndex: true }, { ...post("other-author"), authorName: "Another author" }, post("visible")],
+  });
+  assert.ok(!filtered.some(page => page.url.endsWith("/hidden")));
+  assert.ok(!filtered.some(page => page.url.endsWith("/other-author")));
+  assert.ok(filtered.some(page => page.url.endsWith("/visible")));
 });

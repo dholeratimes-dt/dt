@@ -23,7 +23,7 @@ const PAGE_PATH =
 const getCachedNews = unstable_cache(
   () => getNews(),
   ["dholera-public-news-v1"],
-  { revalidate: 300, tags: ["dholera-news"] },
+  { revalidate: 3600, tags: ["dholera-news"] },
 );
 
 /* ============================================================
@@ -74,7 +74,7 @@ function NewsCard({
         motion-reduce:transition-none
       "
     >
-      <Link
+      <Link prefetch={false}
         href={post.href || href}
         className="
           flex

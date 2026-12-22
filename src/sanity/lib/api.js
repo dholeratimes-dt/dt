@@ -1,6 +1,7 @@
 import { client } from "./publicClient";
 import { getBlogRecency } from "../../lib/blogDates";
 import { resolvePostLinks } from "../../lib/contentLinks";
+import { hasPublishedPost } from "./postIndex";
 
 const site = "dholera-times"
 // Fetch all blog posts
@@ -16,7 +17,7 @@ export async function getPosts() {
     author->{name, image},
     categories[]->{title, _id}
   }`;
-  const posts = await client.fetch(query, {}, { cache: 'no-store' });
+  const posts = await client.fetch(query, {}, { next: { revalidate: 3600 } });
   return posts;
 }
 
@@ -34,7 +35,7 @@ export async function getProjects() {
     "category": categories[0]->title // Get the first category for easy access
   }`;
   
-  const posts = await client.fetch(query, {}, { cache: 'no-store' });
+  const posts = await client.fetch(query, {}, { next: { revalidate: 3600 } });
   return posts;
 }
 /* Blogs */
@@ -63,7 +64,7 @@ export async function getblogs(slugOrLimit = null, limit = null) {
   // Cards do not need Portable Text bodies. Public reads share the persistent
   // fallback cache and use the CDN rather than querying the live API per visit.
   const posts = await client.fetch(query, { site, excludedSlug }, {
-    cache: "no-store",
+    next: { revalidate: 3600 },
     useCdn: true,
     perspective: "published",
   });
@@ -80,7 +81,7 @@ export async function getLegalDocumentationBlogs() {
     createdAt, publishedAt, _createdAt, _updatedAt,
     "noIndex": coalesce(seo.noIndex, noIndex, false)
   }`, { site }, {
-    cache: "no-store",
+    next: { revalidate: 3600 },
     useCdn: true,
     perspective: "published",
   });
@@ -125,7 +126,7 @@ export async function getNews(slugOrLimit = null, limit = null) {
     categories[]->{title, _id}
   }`;
   const posts = await client.fetch(query, { site, excludedSlug }, {
-    cache: "no-store",
+    next: { revalidate: 3600 },
     useCdn: true,
     perspective: "published",
   });
@@ -144,11 +145,13 @@ export async function getUpdates() {
     author->{name, image},
     categories[]->{title, _id}
   }`;
-  const posts = await client.fetch(query, {}, { cache: 'no-store' });
+  const posts = await client.fetch(query, {}, { next: { revalidate: 3600 } });
   return posts;
 }
 
 export async function getPostBySlug(slug, category = null) {
+  if (["Blog", "News", "project-Info", "Legal Documents"].includes(category)
+      && !await hasPublishedPost(slug, category)) return null;
   const categoryFilter = category
     ? `&& "${category}" in categories[]->title`
     : "";
@@ -169,7 +172,7 @@ export async function getPostBySlug(slug, category = null) {
     author->{ name, image }, categories[]->{ title, _id }, readingTime
   }`;
   const post = await client.fetch(query, { slug, site }, ["Blog", "News", "Legal Documents"].includes(category) ? {
-    cache: "no-store",
+    next: { revalidate: 3600 },
     useCdn: true,
     perspective: "published",
   } : undefined);
@@ -228,7 +231,7 @@ export async function getEvents() {
   }`;
 
   try {
-    const events = await client.fetch(query, { slug }, { cache: 'no-store' });
+    const events = await client.fetch(query, { slug }, { next: { revalidate: 3600 } });
     return events;
   } catch (error) {
     console.error("Error fetching events:", error);
@@ -253,7 +256,7 @@ export async function getWebinar() {
   }`;
 
   try {
-    const events = await client.fetch(query, { slug }, { cache: 'no-store' });
+    const events = await client.fetch(query, { slug }, { next: { revalidate: 3600 } });
     return events;
   } catch (error) {
     console.error("Error fetching events:", error);
@@ -276,12 +279,15 @@ export async function getEventBySlug(slug) {
     "eventMaterials": eventMaterials.asset->url,
     categories[]->{title, _id}
   }`;
-  const post = await client.fetch(query, { slug }, { cache: 'no-store' });
+  const post = await client.fetch(query, { slug }, { next: { revalidate: 3600 } });
   return post;
 }
 
 export async function getProjectInfo({ includeBody = true } = {}) {
-  const query = `*[_type == "post" && "project-Info" in categories[]->title && author-> name == "Dholera Times" ]{
+  const query = `*[_type == "post" && site == $site
+    && "project-Info" in categories[]->title && author->name == "Dholera Times"
+    && !(_id in path("drafts.**")) && !(_id in path("versions.**"))
+  ]{
     _id,
     title,
     slug,
@@ -291,7 +297,7 @@ export async function getProjectInfo({ includeBody = true } = {}) {
     author->{name, image},
     categories[]->{title, _id}
   }`;
-  const posts = await client.fetch(query, {}, { cache: 'no-store' });
+  const posts = await client.fetch(query, { site }, { next: { revalidate: 3600 } });
   return resolvePostLinks(posts, "/dholera-sir");
 }
 
@@ -314,7 +320,7 @@ export async function getAllProjects() {
     "isSoldOut": "Sold Out" in categories[]->title
   }`;
   
-  const posts = await client.fetch(query, {}, { cache: 'no-store' });
+  const posts = await client.fetch(query, {}, { next: { revalidate: 3600 } });
   
   // Sort by category, with Sold Out category at the end
   const sortedPosts = posts.sort((a, b) => {
@@ -356,7 +362,7 @@ export async function getProjectsForSidebar(currentProjectSlug = null) {
     "isSoldOut": "Sold Out" in categories[]->title
   }`;
   
-  const posts = await client.fetch(query, {}, { cache: 'no-store' });
+  const posts = await client.fetch(query, {}, { next: { revalidate: 3600 } });
   
   // Find current project to determine its status
   const currentProject = currentProjectSlug 

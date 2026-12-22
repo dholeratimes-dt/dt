@@ -5,6 +5,6 @@ export async function getRedirects() {
   return client.fetch(
     redirectQuery,
     { site: process.env.SITE_NAME || 'dholera-times', contentSite: 'dholera-times' },
-    { useCdn: true, perspective: 'published', next: { revalidate: 60, tags: ['redirect'] } }
+    { next: { revalidate: 3600, tags: ['redirect'] } }
   )
 }

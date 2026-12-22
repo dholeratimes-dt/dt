@@ -1,6 +1,5 @@
 
 import { Suspense } from "react";
-import { unstable_cache } from "next/cache";
 import ContentUnavailable from "../components/ContentUnavailable";
 import { isContentUnavailable } from "@/lib/sanityAvailability.mjs";
 
@@ -13,7 +12,7 @@ import {
   Landmark,
 } from "lucide-react";
 
-import { getNews } from "@/sanity/lib/api";
+import { getNewsRecommendations } from "@/sanity/lib/recommendations";
 import { getProjectCards } from "@/sanity/lib/projectInfo";
 
 import { urlFor } from "@/sanity/lib/image";
@@ -24,13 +23,10 @@ import CommonFAQ from "../components/Common/Faq";
 import MegaProjectsSection from "./MegaProject";
 import BlogSlider from "./BlogSlider";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
-const getLatestNews = unstable_cache(
-  () => getNews(3),
-  ["dholera-sir-latest-news-v1"],
-  { revalidate: 300, tags: ["dholera-news"] },
-);
+// Reuse the six-card news snapshot already needed by article sidebars.
+const getLatestNews = () => getNewsRecommendations(null, 3);
 
 /* SEO*/
 
@@ -294,7 +290,7 @@ function UpdateCard({ post }) {
         motion-reduce:transition-none
       "
     >
-      <Link
+      <Link prefetch={false}
         href={href}
         className="
           flex
@@ -673,7 +669,7 @@ async function LatestNewsSection() {
             </span>
           </h2>
 
-          <Link
+          <Link prefetch={false}
             href="/dholera-updates/latest-updates"
             className="
               inline-flex
@@ -872,7 +868,7 @@ export default function DholeraSirPage() {
             >
               Dholera Special Investment
               Region{" "}
-              <Link
+              <Link prefetch={false}
                 href="/dholera-updates/blogs/what-is-dholera-sir-real-estate-investment-benefits"
                 className="text-blue-600 hover:underline"
               >

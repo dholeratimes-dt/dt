@@ -31,7 +31,7 @@ test("different articles share two bounded caches while retaining order, exclusi
   const compiledModule = { exports: {} };
   vm.runInNewContext(code, { module: compiledModule, exports: compiledModule.exports, require: (name) => mocks[name] });
   const { getBlogRecommendations, getNewsRecommendations } = compiledModule.exports;
-  for (const slug of ["post-0", "post-3", "older-article"]) {
+  for (const slug of [null, "post-0", "post-3", "older-article"]) {
     for (const getCards of [getBlogRecommendations, getNewsRecommendations]) {
       for (const limit of [3, 5]) {
         const result = await getCards(slug, limit);
@@ -42,6 +42,6 @@ test("different articles share two bounded caches while retaining order, exclusi
   assert.deepEqual(calls, [{ name: "getblogs", args: [6] }, { name: "getNews", args: [6] }]);
   assert.equal(caches.length, 2);
   assert.deepEqual(Array.from(caches, ({ options }) => [...options.tags]), [["dholera-blogs"], ["dholera-news"]]);
-  assert.ok(caches.every(({ options }) => options.revalidate === 300));
+  assert.ok(caches.every(({ options }) => options.revalidate === 3600));
   assert.equal(posts.length, 6, "selection must not mutate the cached lists");
 });

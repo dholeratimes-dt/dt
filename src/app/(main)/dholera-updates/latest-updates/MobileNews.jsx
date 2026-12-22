@@ -737,7 +737,7 @@ export default function MobileNews({
                 hover:shadow-[#FFA000]/10
               "
             >
-              <Link
+              <Link prefetch={false}
                 href={post.href || `/dholera-updates/latest-updates/${post.slug.current}`}
               >
                 {/* ===========================================

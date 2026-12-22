@@ -48,7 +48,8 @@ test("llms.txt lists every current canonical sitemap URL and refreshes dynamical
   const response = await route.GET();
   const body = await response.text();
 
-  assert.equal(route.revalidate, 60);
+  assert.equal(route.revalidate, 3600);
+  assert.match(response.headers.get("cache-control"), /s-maxage=3600/);
   assert.equal(response.headers.get("content-type"), "text/plain; charset=utf-8");
   assert.equal(getSitemapCalls(), 1);
   for (const { url } of pages) assert.ok(body.includes(`](${url})`), url);

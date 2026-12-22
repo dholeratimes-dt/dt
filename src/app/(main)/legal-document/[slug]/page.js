@@ -9,7 +9,7 @@ import {
 import BlogArticle from "../../components/blog/BlogArticle";
 import { createBlogMetadata } from "../../dholera-updates/blogs/blogMetadata";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return [];

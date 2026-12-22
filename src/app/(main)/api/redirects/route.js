@@ -3,7 +3,7 @@ import { getRedirects } from '@/lib/sanity.redirects'
 import { NextResponse } from 'next/server'
 import { isContentUnavailable } from '@/lib/sanityAvailability.mjs'
 
-export const revalidate = 60 // ISR every 60s
+export const revalidate = 3600
 
 export async function GET() {
   try {

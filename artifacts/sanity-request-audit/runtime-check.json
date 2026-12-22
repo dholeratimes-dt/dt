@@ -1,0 +1,577 @@
+{
+  "checkedAt": "2026-12-22T07:48:49.943Z",
+  "sitemapUrls": 139,
+  "totalHttpRequests": 89,
+  "randomMissingSlugs": 50,
+  "extraSanityRequestsForMissingSlugs": 0,
+  "extraSanityRequestsAfterRestart": 0,
+  "publishRefreshRequests": 6,
+  "outbound": [
+    {
+      "host": "c3e1h345.apicdn.sanity.io",
+      "tag": "dholera-times.public.query-a3a8346d800d1d44",
+      "authenticated": false
+    },
+    {
+      "host": "c3e1h345.apicdn.sanity.io",
+      "tag": "dholera-times.public.query-746d854d22085904",
+      "authenticated": false
+    },
+    {
+      "host": "c3e1h345.apicdn.sanity.io",
+      "tag": "dholera-times.public.query-aa9b7b20fc699e50",
+      "authenticated": false
+    },
+    {
+      "host": "c3e1h345.apicdn.sanity.io",
+      "tag": "dholera-times.public.query-a527e97b7fa78de7",
+      "authenticated": false
+    },
+    {
+      "host": "c3e1h345.apicdn.sanity.io",
+      "tag": "dholera-times.public.query-e7ab72152956f1c1",
+      "authenticated": false
+    },
+    {
+      "host": "c3e1h345.apicdn.sanity.io",
+      "tag": "dholera-times.public.query-b48f36bc00f6d71a",
+      "authenticated": false
+    }
+  ],
+  "results": [
+    {
+      "path": "/",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=31536000"
+    },
+    {
+      "path": "/dholera-sir",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/latest-updates",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/legal-document",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/llms.txt",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "public, s-maxage=3600, stale-while-revalidate=300"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/latest-updates/tillman-global-data-centre-dholera-investment",
+      "status": 200,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-1",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-2",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-0",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-3",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-4",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-6",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-7",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-9",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-8",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-10",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-5",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-11",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-13",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-12",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-14",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-15",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-16",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-17",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-18",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-19",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-20",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-22",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-24",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-23",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-21",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-26",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-25",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-27",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-28",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-30",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-29",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-34",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-36",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-35",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-37",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-39",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-38",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-41",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-33",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-32",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-40",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-42",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-45",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-43",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-44",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-46",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-31",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-47",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-48",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/dholera-updates/blogs/quota-audit-missing-49",
+      "status": 404,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/projects/maple?audit=1",
+      "status": 308,
+      "cache": null,
+      "cacheControl": null
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "STALE",
+      "cacheControl": null
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=31536000"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "path": "/api/revalidate?secret=local-audit-secret",
+      "status": 200,
+      "cache": null,
+      "cacheControl": null
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "cache": "MISS",
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "MISS",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    }
+  ]
+}

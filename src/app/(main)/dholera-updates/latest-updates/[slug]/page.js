@@ -29,7 +29,7 @@ import LeadFormBlock from "@/app/(main)/components/blog/LeadFormBlock";
 // Tata Electronics to Spend $5-6 Billion on Equipment for Dholera Semiconductor Fab
 const TATA_EQUIPMENT_NEWS_POST_ID = "6fdf0f41-025f-46c1-a3a2-69522ff4cb6d";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 // Reuse each published article's HTML, as the blog detail route already does.
 export function generateStaticParams() {
@@ -39,7 +39,7 @@ export function generateStaticParams() {
 const getCachedNewsBySlug = unstable_cache(
   (slug) => getNewsBySlug(slug),
   ["dholera-news-detail-v1"],
-  { revalidate: 300, tags: ["dholera-news-detail"] },
+  { revalidate: 3600, tags: ["dholera-news-detail"] },
 );
 const getNewsPost = cache((slug) => getCachedNewsBySlug(slug));
 
@@ -54,7 +54,7 @@ const URLFormatter = (text) => {
 // Trending Blog Item Component
 const TrendingBlogItem = ({ post }) => {
   return (
-    <Link href={post.href || `/dholera-updates/latest-updates/${post.slug.current}`}>
+    <Link prefetch={false} href={post.href || `/dholera-updates/latest-updates/${post.slug.current}`}>
       <div className="flex gap-4 items-center bg-white hover:bg-gray-50 p-4 rounded-lg border border-gray-100 transition-all hover:shadow-md">
         {post.mainImage && (
           <div className="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
@@ -274,7 +274,7 @@ async function BlogDetail({ params }) {
           const titleText = value.title || linkText; // Use provided title or fallback to link text
 
           return (
-            <Link
+            <Link prefetch={false}
               href={resolveRetiredHref(value.href)}
               title={titleText}
               rel="noopener noreferrer"
@@ -312,7 +312,7 @@ async function BlogDetail({ params }) {
           };
 
           return (
-            <Link
+            <Link prefetch={false}
               href={resolveRetiredHref(value.href)}
               className={`inline-block px-8 py-3 rounded-xl text-white font-semibold transition-all duration-300 transform hover:scale-105 ${getButtonClasses()}`}
             >
@@ -589,7 +589,7 @@ async function BlogDetail({ params }) {
                   <nav className="flex" aria-label="Breadcrumb">
                     <ol className="inline-flex items-center space-x-1 md:space-x-3">
                       <li className="inline-flex items-center">
-                        <Link
+                        <Link prefetch={false}
                           href="/"
                           className="inline-flex items-center text-sm font-medium text-gray-500 hover:text-gray-700"
                         >
@@ -610,7 +610,7 @@ async function BlogDetail({ params }) {
                               clipRule="evenodd"
                             ></path>
                           </svg>
-                          <Link
+                          <Link prefetch={false}
                             href="/dholera-updates/latest-updates"
                             className="ml-1 text-sm font-medium text-gray-500 hover:text-gray-700 md:ml-2"
                           >
@@ -719,7 +719,7 @@ async function BlogDetail({ params }) {
                       </h4>
                       <div className="flex flex-wrap gap-2">
                         {post.tags.map((tag) => (
-                          <Link
+                          <Link prefetch={false}
                             key={tag}
                             href={`/dholera-updates/latest-updates/tag/${tag}`}
                             className="px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm rounded-full transition"
@@ -768,7 +768,7 @@ async function BlogDetail({ params }) {
                       )}
                     </div>
                     <div className="flex items-center justify-center mt-6">
-                      <Link href="/dholera-updates/blogs">
+                      <Link prefetch={false} href="/dholera-updates/blogs">
                         <span className="text-center rounded-xl text-white font-semibold bg-[#FFA000] hover:bg-[#FFA000] p-3 transition-colors">
                           Explore More
                         </span>
@@ -787,7 +787,7 @@ async function BlogDetail({ params }) {
                 <h2 className="text-2xl font-bold text-gray-900">
                   You might also like
                 </h2>
-                <Link
+                <Link prefetch={false}
                   href="/dholera-updates/blogs"
                   className="
                     inline-flex
@@ -826,7 +826,7 @@ async function BlogDetail({ params }) {
                           }}
                         >
                           {relatedBlogs.map((blog, index) => (
-                            <Link
+                            <Link prefetch={false}
                               key={blog._id}
                               href={blog.href || `/dholera-updates/blogs/${blog.slug.current}`}
                               className="group snap-start flex-shrink-0 first:ml-0"
@@ -948,7 +948,7 @@ async function BlogDetail({ params }) {
                     {/* Desktop Grid Layout with Enhanced Design */}
                     <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                       {relatedBlogs.map((blog) => (
-                        <Link
+                        <Link prefetch={false}
                           key={blog._id}
                           href={blog.href || `/dholera-updates/blogs/${blog.slug.current}`}
                           className="group"
@@ -1125,7 +1125,7 @@ async function BlogDetail({ params }) {
         <div className="text-center">
           <h1 className="text-2xl font-bold mb-2">Error loading blog post</h1>
           <p className="text-gray-600">Please try again later</p>
-          <Link
+          <Link prefetch={false}
             href="/dholera-updates/latest-updates"
             className="mt-4 inline-block text-[#d7b56d] hover:text-[#c6a45d]"
           >

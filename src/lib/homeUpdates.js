@@ -10,7 +10,7 @@ export async function getHomeUpdates() {
   ] | order(coalesce(publishedAt, createdAt, _createdAt) desc, _id asc)[0...8] {
     _id, title, slug, mainImage, createdAt, publishedAt, _createdAt,
     "_type": select("Blog" in categories[]->title => "blog", "news")
-  }`, {}, { next: { revalidate: 300, tags: ["home-updates"] }, useCdn: true, perspective: "published" });
+  }`, {}, { next: { revalidate: 3600, tags: ["home-updates"] }, useCdn: true, perspective: "published" });
   return resolvePostLinks(posts, (post) => post._type === "blog"
     ? "/dholera-updates/blogs" : "/dholera-updates/latest-updates");
 }

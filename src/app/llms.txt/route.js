@@ -1,6 +1,6 @@
 import sitemap from "../sitemap.js";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 const BASE_URL = "https://www.dholeratimes.com";
 
@@ -89,7 +89,7 @@ export async function GET() {
   return new Response(formatLlmsText(pages), {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=300",
     },
   });
 }

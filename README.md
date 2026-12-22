@@ -152,10 +152,10 @@ application's local redirect rules if no CMS rules have loaded. Host, HTTPS and
 path normalization continue to work. CMS-only rules become available again
 after a successful retry; middleware's rules are held in memory per worker.
 
-Public CMS reads use Sanity's CDN and Next's data cache. Successful query results
+Public CMS reads use Sanity's CDN anonymously and Next's data cache. Successful query results
 are also saved in `.cache/sanity`, independently of `.next`, for use after a
-rebuild or PM2 restart. Reads normally refresh after five minutes (redirect and
-sitemap queries use one minute). On quota, rate-limit, server or network errors,
+rebuild or PM2 restart. Reads normally refresh after one hour, on demand, with
+earlier expiration through the authenticated publishing webhook. On quota, rate-limit, server or network errors,
 the last successful non-null result can be served for up to 30 days from its
 original fetch. Failed requests never overwrite snapshots with empty lists or
 missing articles. Requests for the same query share one in-flight fetch.
@@ -166,6 +166,37 @@ tries again. The Sanity transport has a five-second timeout and disables its
 automatic retries. Studio editing uses its original client. The existing
 revalidation webhook expires both Next's public data tag and snapshot freshness
 without deleting the last successful snapshots.
+
+Webhook retries use Sanity's `idempotency-key` to avoid invalidating the same
+content again after it has refreshed. Completion keys are hashed and kept in
+the cache metadata (the latest 1,024 deliveries, for up to 24 hours), including
+across restarts when disk storage is writable. Completion is recorded only
+after both snapshot and Next tag/path invalidation succeed, so failed work can
+retry. Manual requests without a delivery key still force a refresh.
+Draft/release-version events, contact submissions, and explicitly different
+projects/datasets are ignored. Other-site post/redirect events can be ignored
+when a payload includes both `before` and `after` and proves neither belongs
+to this site. Unknown legacy payloads still refresh, preserving deletes and
+moves between sites. An optional webhook projection for that check is:
+
+```groq
+{
+  "before": before(){_id, _type, site},
+  "after": after(){_id, _type, site}
+}
+```
+
+Middleware runs on Node.js (Next 15.5 or newer) and shares the public redirect
+snapshot with article links, the redirect API and the sitemap. Its small
+in-memory resolver checks that snapshot every minute without querying Sanity
+every minute. A webhook therefore updates middleware rules within about a
+minute of a subsequent visit. The sitemap and `llms.txt` share one post catalog;
+unknown article slugs use that same catalog instead of querying each random URL.
+Public request tags use `dholera-times.public.query-<hash>` for attribution in
+Sanity request logs. See [the request audit](docs/sanity-api-usage-audit.md).
+Article cards and links in the content sections disable Next.js prefetching,
+so scrolling past them does not load article routes and their CMS data before
+a visitor clicks. Normal link navigation and server-side caching still work.
 
 When no saved content exists, CMS pages display **Content temporarily
 unavailable**, with homepage and enquiry links, instead of crashing or falsely
@@ -202,6 +233,10 @@ For immediate refreshes after publishing, set the GitHub Actions secret
 `REVALIDATION_SECRET` to the same value used by the Sanity revalidation webhook.
 The deployment passes it to PM2. If it is unset or empty, the webhook rejects
 requests and normal time-based revalidation remains available.
+In that case new posts and edits may take approximately an hour to appear;
+layered ISR refreshes can take longer by a subsequent request/revalidation cycle.
+Configure the webhook for published content for this site; draft edits and
+unrelated sites should not invalidate all these caches.
 
 Existing Next data/HTML caches remain useful, but an article that has never
 successfully loaded cannot be reconstructed during a quota outage. This change
@@ -228,13 +263,13 @@ and junction targets are rejected before cleanup begins. Run `npm run build`
 after a full cleanup before `npm start`. Normal builds retain useful caches;
 cleanup is an explicit maintenance step, not part of each request or build.
 
-Article recommendations share two cached lists of six cards for five minutes,
+Article recommendations share two cached lists of six cards for one hour,
 instead of storing nearly identical sidebar lists for every visited slug.
 The existing `dholera-blogs` and `dholera-news` webhook tags refresh these lists.
 The public logo and favicon can be cached for one day; Next.js manages caching
 for HTML, hashed build assets and optimized images.
-The Dholera SIR landing page also revalidates every five minutes, fetching only
-the three news cards it displays and sharing body-free project cards with its
+The Dholera SIR landing page also revalidates every hour, displaying three cards
+from the shared six-card news cache and sharing body-free project cards with its
 article sidebars. The existing revalidation webhook refreshes these caches.
 
 ## Learn More

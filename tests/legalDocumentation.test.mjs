@@ -53,6 +53,7 @@ test("Legal Documents category alone includes published articles in the list and
   const api = load("../src/sanity/lib/api.js", {
     "../../lib/contentLinks": { resolvePostLinks: async (value) => value },
     "../../lib/blogDates": { getBlogRecency },
+    "./postIndex": { hasPublishedPost: async () => true },
     "./publicClient": { client: { async fetch(query, params, options) {
       calls.push({ options });
       const result = await evaluate(parse(query), { dataset, params });
@@ -67,7 +68,7 @@ test("Legal Documents category alone includes published articles in the list and
   assert.deepEqual(detail.body, legalPost.body);
   assert.equal(await api.getPostBySlug("ordinary-blog", "Legal Documents"), null);
   for (const { options } of calls) {
-    assert.equal(options.cache, "no-store");
+    assert.equal(options.next.revalidate, 3600);
     assert.equal(options.useCdn, true);
     assert.equal(options.perspective, "published");
   }

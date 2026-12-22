@@ -1,19 +1,9 @@
 // src/middleware.js
 import { NextResponse } from "next/server";
-import { createClient } from "@sanity/client";
+import { contentCache } from "./sanity/lib/publishedContent";
 import { canonicalCasePaths, createRedirectResolver } from "./lib/redirectRoutes.mjs";
 import { redirectQuery } from "./lib/redirectQuery.mjs";
 import { sanityRetryDelay } from "./lib/sanityAvailability.mjs";
-
-const client = createClient({
-  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
-  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET,
-  apiVersion: "2024-01-01",
-  useCdn: true,
-  perspective: "published",
-  timeout: 5000,
-  maxRetries: 0,
-});
 
 // ✅ Current site ka naam
 const SITE_NAME = process.env.SITE_NAME || "dholera-times";
@@ -28,10 +18,10 @@ const CACHE_TTL = 60 * 1000;
 function refreshRedirects() {
   // Concurrent page requests share one CMS request, including on cold starts.
   if (!redirectRefresh) {
-    redirectRefresh = client.fetch(
+    redirectRefresh = contentCache.fetch(
       redirectQuery,
       { site: SITE_NAME, contentSite: "dholera-times" },
-      { perspective: "published" }
+      { ttlMs: 3600 * 1000 }
     ).then((redirects) => {
       if (!Array.isArray(redirects)) throw new Error("Invalid redirect data");
       redirectCache = createRedirectResolver(redirects);
@@ -119,6 +109,9 @@ export async function middleware(request, event) {
 }
 
 export const config = {
+  // Node lets redirects reuse the durable cache instead of an Edge isolate's
+  // one-minute cache, including across restarts and alongside page rendering.
+  runtime: "nodejs",
   // Origin normalization must also protect API and Studio requests when Nginx
   // forwards HTTP/apex requests to the application. They skip the CMS above.
   matcher: ["/:path*"],

@@ -16,7 +16,7 @@ import LeadForm from "../../dholera-sir/LeadForm";
 
 /* SETTINGS*/
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export const metadata = {
   title: "Dholera Blogs: Plot Investment Guides | Dholera Times",
@@ -52,7 +52,7 @@ const getCachedBlogs = unstable_cache(
   },
   ["dholera-public-blogs-v3"],
   {
-    revalidate: 300,
+    revalidate: 3600,
     tags: ["dholera-blogs"],
   },
 );
@@ -134,7 +134,7 @@ async function BlogsPage() {
                   basePath={
                     legalSlugs.has(post.slug.current) ? LEGAL_DOCUMENT_PATH : undefined
                   }
-                  prefetch={legalSlugs.has(post.slug.current)}
+                  prefetch={false}
                 />
               ))}
             </BlogGrid>
@@ -193,7 +193,7 @@ async function BlogsPage() {
                     basePath={
                       legalSlugs.has(post.slug.current) ? LEGAL_DOCUMENT_PATH : undefined
                     }
-                    prefetch={legalSlugs.has(post.slug.current)}
+                    prefetch={false}
                   />
                 ))}
               </div>

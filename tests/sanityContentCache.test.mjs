@@ -157,3 +157,59 @@ test("datasets and query parameters never share snapshots", async t => {
   await assert.rejects(app.restart({ namespace: "another project" }).fetch("article", { slug: "first" }), unavailable);
   await assert.rejects(app.cache.fetch("article", { slug: "second" }), unavailable);
 });
+
+test("a webhook arriving during an in-flight fetch keeps that old response expired", async t => {
+  const app = await setup(t);
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  app.respondWith(async () => { await gate; return ["before publish"]; });
+  const fetching = app.cache.fetch("article");
+  // Wait until the actual transport begins, after the asynchronous disk read.
+  while (!app.calls) await new Promise(resolve => setImmediate(resolve));
+  app.advance(1);
+  await app.cache.invalidate();
+  app.advance(1);
+  release();
+  assert.deepEqual(await fetching, ["before publish"]);
+  app.respondWith(async () => ["after publish"]);
+  assert.deepEqual(await app.cache.fetch("article"), ["after publish"]);
+  assert.equal(app.calls, 2);
+});
+
+test("delivery completion persists across restarts without expiring refetched content again", async t => {
+  const app = await setup(t);
+  await app.cache.fetch("article");
+  app.advance(1);
+  let invalidations = 0;
+  assert.equal(await app.cache.invalidate({ eventId: "delivery" }, () => { invalidations++; }), true);
+  app.advance(1);
+  await app.cache.fetch("article");
+  const restarted = app.restart();
+  assert.equal(await restarted.invalidate({ eventId: "delivery" }, () => { invalidations++; }), false);
+  await restarted.fetch("article");
+  assert.equal(invalidations, 1);
+  assert.equal(app.calls, 2);
+  assert.equal(await restarted.invalidate({ eventId: "different-delivery" }), true);
+});
+
+test("concurrent retries share one invalidation, and incomplete invalidations remain retryable", async t => {
+  const app = await setup(t);
+  let invalidations = 0;
+  const results = await Promise.all(Array.from({ length: 20 }, () =>
+    app.cache.invalidate({ eventId: "concurrent" }, () => { invalidations++; })));
+  assert.equal(results.filter(Boolean).length, 1);
+  assert.equal(invalidations, 1);
+  await assert.rejects(app.cache.invalidate({ eventId: "retryable" }, () => { throw new Error("Next invalidation failed"); }));
+  assert.equal(await app.restart().invalidate({ eventId: "retryable" }, () => { invalidations++; }), true);
+  assert.equal(invalidations, 2);
+});
+
+test("manual invalidation is never suppressed and delivery keys expire after one day", async t => {
+  const app = await setup(t);
+  assert.equal(await app.cache.invalidate({ eventId: "delivery" }), true);
+  assert.equal(await app.cache.invalidate(), true);
+  assert.equal(await app.cache.invalidate(), true);
+  assert.equal(await app.cache.invalidate({ eventId: "delivery" }), false);
+  app.advance(24 * 60 * 60 * 1000);
+  assert.equal(await app.cache.invalidate({ eventId: "delivery" }), true);
+});

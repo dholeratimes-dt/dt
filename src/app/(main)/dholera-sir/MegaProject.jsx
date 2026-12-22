@@ -155,7 +155,7 @@ function LatestNewsItem({ post }) {
 
   return (
     <article className="min-w-0">
-      <Link
+      <Link prefetch={false}
         href={post.href || href}
         className="
           group
@@ -391,7 +391,7 @@ export default function MegaProjectsSection() {
             "
           >
             {megaProjects.map((project) => (
-              <Link
+              <Link prefetch={false}
                 key={project.id || project.title}
                 href={project.href || "#"}
                 className="block"

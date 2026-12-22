@@ -49,10 +49,10 @@ function setup(env = {}) {
           redirect: (url, { status }) => ({ type: "redirect", url: url.toString(), status }),
         },
       };
-      if (name === "@sanity/client") return {
-        createClient: () => ({
-          fetch: async (query, params) => { calls.push({ query, params }); return respond(query, params); },
-        }),
+      if (name === "./sanity/lib/publishedContent") return {
+        contentCache: {
+          fetch: async (query, params, options) => { calls.push({ query, params, options }); return respond(query, params); },
+        },
       };
       throw new Error(`Unexpected import: ${name}`);
     },
@@ -235,6 +235,7 @@ test("cold requests share one lookup and retain redirect status and query string
   const requests = [app.request("/old?utm_source=test"), app.request("/about")];
   assert.equal(app.calls.length, 1);
   assert.equal(app.calls[0].params.site, "dholera-times");
+  assert.equal(app.calls[0].options.ttlMs, 3600000, "middleware must reuse hourly durable reads");
   response.resolve(rule("/new", false));
   const [redirect, page] = await Promise.all(requests);
   assert.equal(redirect.status, 302);

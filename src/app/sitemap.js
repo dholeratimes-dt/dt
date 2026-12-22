@@ -1,6 +1,7 @@
 // app/sitemap.js
 
-import { client } from "@/sanity/lib/publicClient";
+import { getPublishedPostIndex } from "@/sanity/lib/postIndex";
+import { getRedirects } from "@/lib/sanity.redirects";
 import { resolveBlogDates } from "@/lib/blogDates";
 import { createRedirectResolver } from "@/lib/redirectRoutes.mjs";
 import { isContentUnavailable } from "@/lib/sanityAvailability.mjs";
@@ -10,99 +11,13 @@ import {
 } from "@/sanity/lib/legalDocumentation";
 
 const BASE_URL = "https://www.dholeratimes.com";
-
-const SANITY_OPTIONS = {
-  next: {
-    revalidate: 60,
-  },
-};
+export const revalidate = 3600;
 
 export default async function sitemap() {
-  const [blogs, updates, aboutDholera, redirects, legalPosts] = await Promise.all([
-
-    client.fetch(
-      `
-        *[
-          _type == "post"
-          && "Blog" in categories[]->title
-          && site == "dholera-times"
-          && defined(slug.current)
-          && author->name == "Dholera Times"
-          && slug.current != "" && slug.current != "#"
-          && !(_id in path("drafts.**")) && !(_id in path("versions.**"))
-          && coalesce(seo.noIndex, noIndex, false) == false
-        ]
-        | order(_updatedAt desc)
-        {
-          "slug": slug.current,
-          createdAt,
-          publishedAt,
-          _createdAt,
-          _updatedAt
-        }
-      `,
-      {},
-      SANITY_OPTIONS
-    ),
-    
-
-    client.fetch(
-      `
-        *[
-          _type == "post"
-          &&
-          "News" in categories[]->title
-          &&
-          site == "dholera-times"
-          &&
-          defined(slug.current)
-          && author->name == "Dholera Times"
-          && slug.current != "" && slug.current != "#"
-          && !(_id in path("drafts.**")) && !(_id in path("versions.**"))
-          &&
-          coalesce(seo.noIndex, noIndex, false) == false
-        ]
-        | order(_updatedAt desc)
-        {
-          "slug": slug.current,
-          _updatedAt
-        }
-      `,
-      {},
-      SANITY_OPTIONS
-    ),
-
-    client.fetch(
-      `
-        *[
-          _type == "post"
-          && "project-Info" in categories[]->title
-          && site == "dholera-times"
-          && defined(slug.current)
-          && author->name == "Dholera Times"
-          && slug.current != "" && slug.current != "#"
-          && !(_id in path("drafts.**")) && !(_id in path("versions.**"))
-          && coalesce(seo.noIndex, noIndex, false) == false
-        ]
-        | order(_updatedAt desc)
-        {
-          "slug": slug.current,
-          _updatedAt
-        }
-      `,
-      {},
-      SANITY_OPTIONS
-    ),
-
-    // Old posts can remain published after their URLs move to another section.
-    // Use the site's CMS rules to exclude those redirect sources from discovery.
-    client.fetch(
-      `*[_type == "redirect" && site == "dholera-times" && defined(source)
-        && !(_id in path("drafts.**")) && !(_id in path("versions.**"))
-      ]{ source, destination, permanent }`,
-      {},
-      SANITY_OPTIONS
-    ),
+  const [posts, redirects, legalPosts] = await Promise.all([
+    getPublishedPostIndex(),
+    // Share the same redirect query/snapshot as middleware and article links.
+    getRedirects(),
     getLegalDocumentationPosts(),
   ].map((result) => result.catch((error) => {
     // With no saved CMS result, still publish the known static URLs. Never
@@ -110,6 +25,11 @@ export default async function sitemap() {
     if (isContentUnavailable(error)) return [];
     throw error;
   })));
+
+  const indexable = posts.filter(post => !post.noIndex && post.authorName === "Dholera Times");
+  const blogs = indexable.filter(post => post.categories.includes("Blog"));
+  const updates = indexable.filter(post => post.categories.includes("News"));
+  const aboutDholera = indexable.filter(post => post.categories.includes("project-Info"));
 
   const staticPages = [
     {

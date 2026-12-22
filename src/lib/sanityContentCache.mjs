@@ -27,6 +27,8 @@ export function createContentCache({
   let retryAt = 0;
   let invalidatedAt = 0;
   let storageWarning = false;
+  let invalidationQueue = Promise.resolve();
+  let processedEvents = new Map();
   const invalidationFile = join(directory, "invalidated.json");
 
   function warnStorage() {
@@ -87,9 +89,13 @@ export function createContentCache({
       }
 
       try {
-        const data = await fetcher(query, params);
+        // Stable, query-specific tags identify our actual outbound requests
+        // in Sanity logs without sending article slugs or other parameters.
+        const startedAt = now();
+        const data = await fetcher(query, params, { tag: `query-${key.slice(0, 16)}` });
         if (data === undefined) throw new Error("Invalid Sanity query response");
-        const updated = { version: 1, savedAt: now(), data };
+        // A publish webhook during the request must still expire its result.
+        const updated = { version: 1, savedAt: startedAt, data };
         remember(key, updated);
         await save(file, updated);
         return structuredClone(data);
@@ -110,9 +116,37 @@ export function createContentCache({
   return {
     fetch: fetchContent,
     // Expire freshness only. Keep last-good data for outages after a webhook.
-    async invalidate() {
-      invalidatedAt = now();
-      await save(invalidationFile, { at: invalidatedAt });
+    invalidate({ eventId } = {}, onInvalidate = () => {}) {
+      // Serialize deliveries in this process. Persist completed delivery keys
+      // so retries after a restart do not expire freshly refetched content.
+      const work = invalidationQueue.then(async () => {
+        const disk = await readJson(invalidationFile);
+        const timestamp = now();
+        const events = new Map([
+          ...(Array.isArray(disk?.events) ? disk.events : []),
+          ...processedEvents,
+        ].filter(entry => Array.isArray(entry) && typeof entry[0] === "string"
+          && Number.isFinite(entry[1]) && timestamp - entry[1] >= 0
+          && timestamp - entry[1] < 24 * 60 * 60 * 1000));
+        const eventKey = typeof eventId === "string" && eventId
+          ? createHash("sha256").update(JSON.stringify(stableValue({ namespace, eventId }))).digest("hex")
+          : null;
+        if (eventKey && events.has(eventKey)) return false;
+
+        invalidatedAt = Math.max(timestamp, disk?.at || 0, invalidatedAt);
+        await save(invalidationFile, { at: invalidatedAt, events: [...events] });
+        // A failed Next tag/path invalidation must remain retryable. Record
+        // completion only after every invalidation succeeds.
+        await onInvalidate();
+        if (eventKey) {
+          events.set(eventKey, timestamp);
+          processedEvents = new Map([...events].slice(-1024));
+          await save(invalidationFile, { at: invalidatedAt, events: [...processedEvents] });
+        }
+        return true;
+      });
+      invalidationQueue = work.catch(() => {});
+      return work;
     },
   };
 }

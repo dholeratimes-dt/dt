@@ -6,13 +6,13 @@ import { getblogs, getNews } from "./api";
 const getBlogCards = unstable_cache(
   () => getblogs(6),
   ["dholera-blog-recommendations-v1"],
-  { revalidate: 300, tags: ["dholera-blogs"] },
+  { revalidate: 3600, tags: ["dholera-blogs"] },
 );
 
 const getNewsCards = unstable_cache(
   () => getNews(6),
   ["dholera-news-recommendations-v1"],
-  { revalidate: 300, tags: ["dholera-news"] },
+  { revalidate: 3600, tags: ["dholera-news"] },
 );
 
 function selectCards(posts, excludedSlug, limit) {

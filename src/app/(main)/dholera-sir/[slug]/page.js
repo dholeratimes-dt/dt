@@ -19,7 +19,7 @@ import {
   getHeadingText,
 } from "../../components/blog/tableOfContents.js";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return [];
@@ -28,7 +28,7 @@ export function generateStaticParams() {
 const getCachedSirPost = unstable_cache(
   (slug) => getAboutBySlug(slug),
   ["dholera-sir-detail-v1"],
-  { revalidate: 300, tags: ["dholera-sir-detail"] },
+  { revalidate: 3600, tags: ["dholera-sir-detail"] },
 );
 const getSirPost = cache((slug) => getCachedSirPost(slug));
 
@@ -74,7 +74,7 @@ const formatPostDate = (dateValue) => {
 
 const TrendingBlogItem = ({ post }) => {
   return (
-    <Link href={post.href || `/dholera-sir/${post.slug.current}`}>
+    <Link prefetch={false} href={post.href || `/dholera-sir/${post.slug.current}`}>
       <div className="flex gap-4 items-center bg-white hover:bg-gray-50 p-4 rounded-lg border border-gray-100 transition-all hover:shadow-md">
         {post.mainImage && (
           <div className="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
@@ -123,7 +123,7 @@ async function BlogDetail({ params }) {
         <div className="min-h-screen flex items-center justify-center">
           <div className="text-center">
             <h1 className="text-2xl font-bold mb-2">Blog post not found</h1>
-            <Link
+            <Link prefetch={false}
               href="/dholera-updates/latest-updates"
               className="mt-4 inline-block text-[#d3b66b] hover:text-[#b69b5e]"
             >
@@ -271,7 +271,7 @@ async function BlogDetail({ params }) {
 
       marks: {
         link: ({ children, value }) => (
-          <Link
+          <Link prefetch={false}
             href={resolveRetiredHref(value.href)}
             title={value.title || ""} // Add the title attribute here
             rel="noopener noreferrer"
@@ -308,7 +308,7 @@ async function BlogDetail({ params }) {
           };
 
           return (
-            <Link
+            <Link prefetch={false}
               href={resolveRetiredHref(value.href)}
               className={`inline-block px-8 py-3 rounded-xl text-white font-semibold transition-all duration-300 transform hover:scale-105 ${getButtonClasses()}`}
             >
@@ -560,7 +560,7 @@ async function BlogDetail({ params }) {
                 <nav className="flex" aria-label="Breadcrumb">
                   <ol className="inline-flex items-center space-x-1 md:space-x-3">
                     <li className="inline-flex items-center">
-                      <Link
+                      <Link prefetch={false}
                         href="/"
                         className="inline-flex items-center text-sm font-medium text-gray-500 hover:text-gray-700"
                       >
@@ -581,7 +581,7 @@ async function BlogDetail({ params }) {
                             clipRule="evenodd"
                           ></path>
                         </svg>
-                        <Link
+                        <Link prefetch={false}
                           href="/dholera-sir"
                           className="ml-1 text-sm font-medium text-gray-500 hover:text-gray-700 md:ml-2"
                         >
@@ -713,7 +713,7 @@ async function BlogDetail({ params }) {
                     </h4>
                     <div className="flex flex-wrap gap-2">
                       {post.tags.map((tag) => (
-                        <Link
+                        <Link prefetch={false}
                           key={tag}
                           href={`/dholera-updates/blogs/tag/${tag}`}
                           className="px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm rounded-full transition"
@@ -801,7 +801,7 @@ async function BlogDetail({ params }) {
         <div className="text-center">
           <h1 className="text-2xl font-bold mb-2">Error loading blog post</h1>
           <p className="text-gray-600">Please try again later</p>
-          <Link
+          <Link prefetch={false}
             href="/dholera-sir"
             className="mt-4 inline-block text-[#d3b66b] hover:text-[#b69b5e]"
           >

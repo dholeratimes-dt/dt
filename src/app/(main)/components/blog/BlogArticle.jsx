@@ -330,7 +330,7 @@ function createPortableTextComponents(headingIds, whatsappRegistrationLinkKeys) 
         }
 
         return (
-          <Link
+          <Link prefetch={false}
             href={resolveRetiredHref(value.href)}
             title={value.title || extractText(children)}
             rel="noopener noreferrer"
@@ -383,7 +383,7 @@ function createPortableTextComponents(headingIds, whatsappRegistrationLinkKeys) 
         if (!value?.href) return children;
 
         return (
-          <Link
+          <Link prefetch={false}
             href={resolveRetiredHref(value.href)}
             className={`
               inline-block rounded-xl px-8 py-3
@@ -766,7 +766,7 @@ function RelatedBlogsSection({ relatedBlogs }) {
             You might also like
           </h2>
 
-          <Link
+          <Link prefetch={false}
             href={NEWS_PATH}
             className="
               rounded-xl bg-[#FFA000] p-1
@@ -891,7 +891,7 @@ export default function BlogArticle({
               <nav className="flex" aria-label="Breadcrumb">
                 <ol className="inline-flex items-center space-x-1 md:space-x-3">
                   <li className="inline-flex items-center">
-                    <Link
+                    <Link prefetch={false}
                       href="/"
                       className="
                         inline-flex items-center text-sm
@@ -906,7 +906,7 @@ export default function BlogArticle({
                     <div className="flex items-center">
                       <BreadcrumbChevron />
 
-                      <Link
+                      <Link prefetch={false}
                         href={sectionPath}
                         className="
                           ml-1 text-sm font-medium
@@ -1093,7 +1093,7 @@ export default function BlogArticle({
 
                   <div className="flex flex-wrap gap-2">
                     {post.tags.map((tag) => (
-                      <Link
+                      <Link prefetch={false}
                         key={tag}
                         href={`${sectionPath}/tag/${tag}`}
                         className="
@@ -1175,7 +1175,7 @@ export default function BlogArticle({
                 </div>
 
                 <div className="border-t border-black/[0.07] px-4 py-4 sm:px-5">
-                  <Link
+                  <Link prefetch={false}
                     href={sectionPath}
                     className="
                       inline-flex min-h-[42px] w-full

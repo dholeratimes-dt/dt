@@ -16,7 +16,7 @@ import BlogArticle from "../../../components/blog/BlogArticle";
 const SITE = "dholera-times";
 const BLOGS_PATH = "/dholera-updates/blogs";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 // Cache each article's HTML on its first visit and revalidate it in the
 // background, instead of rendering the same published content on every request.
@@ -30,7 +30,7 @@ const getCachedBlogBySlug = unstable_cache(
   async (slug) => getBlogBySlug(slug, SITE),
   ["dholera-blog-detail-v2"],
   {
-    revalidate: 300,
+    revalidate: 3600,
     tags: ["dholera-blog-detail"],
   },
 );
@@ -124,7 +124,7 @@ async function BlogDetail({ params }) {
 
           <p className="text-gray-600">Please try again later</p>
 
-          <Link
+          <Link prefetch={false}
             href={BLOGS_PATH}
             className="mt-4 inline-block text-[#C69C21] hover:text-[#FDB913]"
           >

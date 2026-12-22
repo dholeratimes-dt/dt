@@ -7,13 +7,13 @@ export const LEGAL_DOCUMENT_PATH = "/legal-document";
 export const getLegalDocumentationPosts = unstable_cache(
   getLegalDocumentationBlogs,
   ["dholera-legal-document-category-v2"],
-  { revalidate: 300, tags: ["dholera-blogs"] },
+  { revalidate: 3600, tags: ["dholera-blogs"] },
 );
 
 const getCachedArticle = unstable_cache(
   (slug) => getPostBySlug(slug, "Legal Documents"),
   ["dholera-legal-document-detail-v2"],
-  { revalidate: 300, tags: ["dholera-blog-detail"] },
+  { revalidate: 3600, tags: ["dholera-blog-detail"] },
 );
 
 // Only articles selected for this collection have a legal document URL.

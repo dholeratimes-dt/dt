@@ -17,7 +17,7 @@ const CARD_IMAGE_SIZES = `
   432px
 `;
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export const metadata = {
   title: "Dholera Land Legal Documents Guide | Dholera Times",

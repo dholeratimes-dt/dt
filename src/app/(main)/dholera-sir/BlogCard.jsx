@@ -88,7 +88,7 @@ export default function BlogCard({ post }) {
         sm:rounded-[22px]
       "
     >
-      <Link
+      <Link prefetch={false}
         href={post.href || href}
         className="
           flex
