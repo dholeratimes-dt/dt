@@ -21,19 +21,19 @@ const testimonials = [
     quote:
       "Dholera Times is a helpful platform for staying updated with the latest news and developments in Dholera. The content is simple, clear, and easy to understand.",
     name: "Amit Khurana",
-    location: "India",
+    location: "Gurgaon",
   },
   {
     quote:
       "The website explains Dholera Smart City, infrastructure updates, airport news, expressway progress, and investment-related topics in a very practical way.",
     name: "Sandeep Mishra",
-    location: "India",
+    location: "UP",
   },
   {
     quote:
       "I like how Dholera Times shares updates without making the information confusing. It is useful for anyone who wants to understand Dholera from the basics.",
     name: "Pulkit Sharma",
-    location: "India",
+    location: "Noida",
   },
   {
     quote:
@@ -45,13 +45,13 @@ const testimonials = [
     quote:
       "Dholera Times gives clear and regular information about Dholera’s progress. It helps readers understand what is happening on the ground in a trusted way.",
     name: "Sohail",
-    location: "India",
+    location: "Delhi",
   },
   {
     quote:
       "Dholera mein investment explore karne se pehle maine Dholera Times se kaafi updates samjhe. Website par information simple, useful aur easy to read hai.",
     name: "Nikhil Goel",
-    location: "India",
+    location: "Gurgaon",
   },
 ];
 

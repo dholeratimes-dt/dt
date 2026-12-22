@@ -12,7 +12,7 @@ const exploreItems = [
     title: "Dholera SIR",
     description:
       "Understand the master plan, Activation Area, infrastructure and development of Dholera Smart City.",
-    button: "Explore Dholera SIR",
+    button: "Read More",
     href: "/dholera-sir",
     icon: Landmark,
   },
@@ -20,7 +20,7 @@ const exploreItems = [
     title: "Companies & Industries",
     description:
       "Track semiconductor, manufacturing, renewable energy and other industries entering Dholera.",
-    button: "Companies in Dholera",
+    button: "Read More",
     href: "/dholera-updates/blogs/the-top-10-companies-invested-in-dholera-smart-city",
     icon: Factory,
   },
@@ -28,7 +28,7 @@ const exploreItems = [
     title: "Dholera Real Estate Market",
     description:
       "Research residential plots, land prices, locations and property opportunities around Dholera.",
-    button: "Explore Property",
+    button: "Read More",
     href: "/dholera-updates/blogs/dholera-real-estate-market-outlook",
     icon: Building2,
   },
@@ -36,7 +36,7 @@ const exploreItems = [
     title: "NRI Investment",
     description:
       "Understand documentation, rules and property-investment considerations for NRIs.",
-    button: "NRI Guide",
+    button: "Read More",
     href: "/nri-investment-guide-dholera",
     icon: Home,
   },
@@ -522,29 +522,6 @@ export default function ExploreDholera() {
             >
               Explore <span className="text-brand">Dholera</span>
             </h2>
-
-            <p
-              className="
-                mt-3
-
-                w-full
-                max-w-4xl
-
-                text-[15px]
-                leading-7
-
-                text-black/65
-
-                sm:mt-4
-                sm:text-[16px]
-
-                lg:max-w-none
-                lg:whitespace-nowrap
-              "
-            >
-              Explore key information about Dholera Smart City, industries, real
-              estate and investment guidance.
-            </p>
           </header>
 
           {/* ===================================================

@@ -1,9 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import whatsapp from "@/assets/whatsapp.svg";
+import styles from "./Whatsapp.module.css";
 
 export default function Whatsapp() {
+  const isHomePage = usePathname() === "/";
   const handleWhatsAppClick = () => {
     if (typeof window === "undefined") return;
 
@@ -31,7 +34,6 @@ export default function Whatsapp() {
       onClick={handleWhatsAppClick}
       aria-label="Chat with us on WhatsApp (1 unread message)"
       className="
-        group
         fixed
         bottom-5
         right-5
@@ -43,15 +45,6 @@ export default function Whatsapp() {
         border-0
         bg-transparent
         p-0
-
-        transition-transform
-        duration-300
-
-        hover:-translate-y-0.5
-        hover:scale-[1.04]
-
-        active:translate-y-0
-        active:scale-95
 
         focus-visible:outline-none
         focus-visible:ring-2
@@ -76,18 +69,14 @@ export default function Whatsapp() {
           object-contain
 
           drop-shadow-[0_6px_14px_rgba(0,0,0,0.18)]
-
-          transition-transform
-          duration-300
-
-          group-hover:scale-[1.02]
         "
       />
 
       {/* Notification badge */}
       <span
         aria-hidden="true"
-        className="
+        className={`
+          ${isHomePage ? styles.badgeHeartbeat : ""}
           absolute
           -right-[2px]
           -top-[3px]
@@ -112,12 +101,7 @@ export default function Whatsapp() {
           text-white
 
           shadow-[0_3px_8px_rgba(0,0,0,0.2)]
-
-          transition-transform
-          duration-300
-
-          group-hover:scale-110
-        "
+        `}
       >
         1
       </span>

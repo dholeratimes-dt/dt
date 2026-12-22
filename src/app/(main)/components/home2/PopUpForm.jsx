@@ -795,9 +795,7 @@ export default function PopupForm({ initiallyOpen = false }) {
                       sm:text-[25px]
                     "
                   >
-                    Registry Ready Plots
-                    in Dholera Starting
-                    from ₹10 Lakh
+                    Invest in Dholera with Expert Guidance
                   </h2>
                 </div>
 

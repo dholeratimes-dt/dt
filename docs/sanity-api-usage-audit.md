@@ -80,15 +80,18 @@ arriving during a fetch also leaves that older response expired on disk.
 - Production build succeeds with Next **15.5.12**; CMS pages, sitemap,
   `llms.txt` and the redirect API are emitted with hourly revalidation. Node
   middleware and its traced dependencies are included in standalone output.
-- Local production HTTP verification covers **89 requests**, **139 sitemap
+- Local production HTTP verification covers **116 requests**, **139 sitemap
   URLs**, valid blog/news pages, canonical redirects, 20 repeated article visits,
   50 distinct invalid URLs, restart reuse, and a local publishing webhook.
   The invalid URLs caused **zero additional Sanity requests**; restarting caused
-  **zero additional requests**. Refreshing a sitemap and article after the test
-  webhook made **six requests**, all anonymous, tagged CDN reads. The webhook
+  **zero additional requests**. Five irrelevant webhook events and four duplicate
+  deliveries (including one after a restart) added **zero requests**. There were
+  **15 outbound reads** overall: nine while warming/refilling expired content
+  and six refreshing a sitemap and article after a genuine test publish. All
+  used the anonymous, tagged CDN transport. The webhook
   test used an isolated snapshot copy and did not publish or modify CMS content.
   The [runtime request report](../artifacts/sanity-request-audit/runtime-check.json)
-  records the checked routes and the six outbound query tags.
+  records the checked routes and outbound query tags.
 - The repository's pre-existing ESLint configuration reports a circular-config
   error during the build. A separate check using the installed flat config
   passed all 16 changed backend files with zero warnings/errors. Existing

@@ -1,0 +1,27 @@
+@keyframes badge-heartbeat {
+  0%,
+  12%,
+  24%,
+  100% {
+    transform: scale(1);
+  }
+
+  6%,
+  18% {
+    transform: scale(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .badgeHeartbeat {
+    /* Two pulses over 1.2s, then 3.8s of rest: one cycle every 5s. */
+    animation: badge-heartbeat 5s ease-in-out infinite;
+    transform-origin: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badgeHeartbeat {
+    animation: none;
+  }
+}
