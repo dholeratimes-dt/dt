@@ -232,9 +232,25 @@ export default function WhyDT() {
             relative
 
             mx-auto
-            mt-10
+            mt-7
+
+            flex
+            flex-col
+            gap-3
+            rounded-3xl
+            bg-slate-50
+            p-3.5
+            ring-1
+            ring-slate-200/60
 
             max-w-[720px]
+
+            sm:mt-10
+            sm:block
+            sm:rounded-none
+            sm:bg-transparent
+            sm:p-0
+            sm:ring-0
 
             lg:mt-0
             lg:min-h-[575px]
@@ -254,6 +270,9 @@ export default function WhyDT() {
 
               absolute
               inset-0
+
+              hidden
+              sm:block
 
               h-full
               w-full
@@ -346,7 +365,17 @@ export default function WhyDT() {
                     relative
                     z-10
 
-                    min-h-[176px]
+                    min-h-0
+
+                    before:pointer-events-none
+                    before:absolute
+                    before:left-[22px]
+                    before:top-[22px]
+                    before:-bottom-8
+                    before:w-px
+                    before:bg-brand/25
+                    last:before:hidden
+                    sm:before:hidden
 
                     sm:min-h-[168px]
 
@@ -361,13 +390,14 @@ export default function WhyDT() {
                     className={`
                       grid
 
-                      min-h-[176px]
+                      grid-cols-[44px_minmax(0,1fr)]
 
-                      items-center
+                      items-start
 
-                      gap-4
+                      gap-3
 
                       sm:min-h-[168px]
+                      sm:items-center
                       sm:gap-6
 
                       lg:block
@@ -376,11 +406,9 @@ export default function WhyDT() {
                       ${
                         isRight
                           ? `
-                            grid-cols-[minmax(0,1fr)_58px]
                             sm:grid-cols-[minmax(0,1fr)_64px]
                           `
                           : `
-                            grid-cols-[58px_minmax(0,1fr)]
                             sm:grid-cols-[64px_minmax(0,1fr)]
                           `
                       }
@@ -394,10 +422,13 @@ export default function WhyDT() {
                       className={`
                         flex
 
+                        order-1
+                        justify-start
+
                         ${
                           isRight
-                            ? "order-2 justify-end"
-                            : "order-1 justify-start"
+                            ? "sm:order-2 sm:justify-end"
+                            : "sm:order-1 sm:justify-start"
                         }
 
                         lg:order-none
@@ -411,8 +442,8 @@ export default function WhyDT() {
 
                           flex
 
-                          h-[58px]
-                          w-[58px]
+                          h-11
+                          w-11
 
                           shrink-0
 
@@ -421,24 +452,29 @@ export default function WhyDT() {
 
                           rounded-full
 
-                          border-[5px]
-                          border-white
+                          border
+                          border-brand/25
 
-                          bg-brand
+                          bg-brand/[0.07]
 
-                          text-white
+                          text-brand
 
-                          shadow-[0_8px_22px_rgb(var(--brand-accent,255_160_0)/0.22)]
+                          shadow-none
 
                           transition-transform
                           duration-300
                           ease-out
 
-                          hover:-translate-y-1
-                          hover:scale-[1.03]
+                          sm:hover:-translate-y-1
+                          sm:hover:scale-[1.03]
 
                           sm:h-16
                           sm:w-16
+                          sm:border-[5px]
+                          sm:border-white
+                          sm:bg-brand
+                          sm:text-white
+                          sm:shadow-[0_8px_22px_rgb(var(--brand-accent,255_160_0)/0.22)]
 
                           lg:h-[72px]
                           lg:w-[72px]
@@ -458,6 +494,7 @@ export default function WhyDT() {
                           size={27}
                           strokeWidth={1.8}
                           aria-hidden="true"
+                          className="h-5 w-5 sm:h-[27px] sm:w-[27px]"
                         />
                       </span>
                     </div>
@@ -469,28 +506,31 @@ export default function WhyDT() {
                     <div
                       className={`
                         min-w-0
+                        order-2
 
                         rounded-2xl
 
                         border
-                        border-black/[0.07]
+                        border-slate-200/70
 
                         bg-white
 
-                        p-4
+                        p-3.5
 
-                        shadow-[0_10px_30px_-24px_rgba(0,0,0,0.22)]
+                        shadow-[0_3px_14px_-8px_rgba(15,23,42,0.16)]
 
                         transition-[transform,border-color]
                         duration-300
                         ease-out
 
                         sm:p-5
+                        sm:border-black/[0.07]
+                        sm:shadow-[0_10px_30px_-24px_rgba(0,0,0,0.22)]
 
                         ${
                           isRight
-                            ? "order-1"
-                            : "order-2"
+                            ? "sm:order-1"
+                            : "sm:order-2"
                         }
 
                         lg:order-none
@@ -510,15 +550,18 @@ export default function WhyDT() {
                     >
                       <h3
                         className="
-                          text-[17px]
-                          font-bold
-                          leading-6
+                          text-[15px]
+                          font-semibold
+                          leading-5
 
                           tracking-[-0.015em]
 
-                          text-black
+                          text-slate-900
 
                           sm:text-[18px]
+                          sm:font-bold
+                          sm:leading-6
+                          sm:text-black
 
                           lg:text-[17px]
 
@@ -530,15 +573,17 @@ export default function WhyDT() {
 
                       <p
                         className="
-                          mt-2
+                          mt-1.5
 
-                          text-[14px]
-                          leading-6
+                          text-[13px]
+                          leading-5
 
-                          text-black/60
+                          text-slate-600
 
+                          sm:mt-2
                           sm:text-[15px]
                           sm:leading-7
+                          sm:text-black/60
 
                           lg:text-[13.5px]
                           lg:leading-6

@@ -217,6 +217,80 @@ function resolveElementTheme(element) {
   return null;
 }
 
+// Desktop text needs a clearly dark backdrop. Composite transparent paints
+// over their ancestors so a faint black tint on white stays a light surface.
+function resolveDesktopElementTheme(element, styleCache = new WeakMap()) {
+  let luminance = 0;
+  let alpha = 0;
+
+  const paintBehind = (value, opacity) => {
+    const visibleAlpha = Math.max(0, Math.min(1, opacity)) * (1 - alpha);
+    luminance += value * visibleAlpha;
+    alpha += visibleAlpha;
+  };
+
+  for (let current = element; current; current = current.parentElement) {
+    const manualTheme = current.getAttribute?.("data-navbar-theme");
+    if (manualTheme === "dark" || manualTheme === "light") {
+      paintBehind(manualTheme === "dark" ? 0 : 255, 1);
+      break;
+    }
+
+    if (!styleCache.has(current)) {
+      styleCache.set(current, window.getComputedStyle(current));
+    }
+    const style = styleCache.get(current);
+    const image = style.backgroundImage || "none";
+
+    // Do not guess the brightness of photos or request their pixels.
+    if (["IMG", "VIDEO"].includes(current.tagName)) paintBehind(255, 1);
+
+    const colors = (image.match(/rgba?\([^)]+\)/gi) || [])
+      .map(parseCssColor).filter(Boolean);
+    const gradientAlpha = colors.reduce((sum, color) => sum + color.a, 0);
+    if (gradientAlpha > 0) {
+      paintBehind(
+        colors.reduce((sum, color) => sum + getLuminance(color) * color.a, 0) / gradientAlpha,
+        gradientAlpha / colors.length,
+      );
+    }
+
+    const color = parseCssColor(style.backgroundColor);
+    if (/url\(/i.test(image)) paintBehind(255, 1);
+    else if (color) paintBehind(getLuminance(color), color.a);
+
+    const opacity = Number.parseFloat(style.opacity);
+    if (Number.isFinite(opacity)) {
+      luminance *= opacity;
+      alpha *= opacity;
+    }
+  }
+
+  return luminance + (1 - alpha) * 255 <= 90 ? "dark" : "light";
+}
+
+function isDesktopBackdropDark(header, rect) {
+  const styles = new WeakMap();
+  const themes = new WeakMap();
+  let darkSamples = 0;
+
+  for (const y of [0.25, 0.75]) {
+    const sampleY = Math.max(1, Math.min(window.innerHeight - 1, rect.top + rect.height * y));
+    for (const x of [0.18, 0.38, 0.62, 0.82]) {
+      const sampleX = Math.max(1, Math.min(window.innerWidth - 1, window.innerWidth * x));
+      for (const element of document.elementsFromPoint(sampleX, sampleY)) {
+        if (header.contains(element) || element.closest?.("[data-navbar-ui='true']")) continue;
+        if (!themes.has(element)) themes.set(element, resolveDesktopElementTheme(element, styles));
+        if (themes.get(element) === "dark") darkSamples += 1;
+        break;
+      }
+    }
+  }
+
+  // White text only when at least three quarters of the navbar is very dark.
+  return darkSamples >= 6;
+}
+
 /* ============================================================
    NAVBAR
 ============================================================ */
@@ -246,6 +320,7 @@ export default function Navbar({ whatsappNumber = "" }) {
   ========================================================== */
 
   const [navbarTheme, setNavbarTheme] = useState("light");
+  const [isDarkDesktopNavbar, setIsDarkDesktopNavbar] = useState(false);
 
   const closeTimerRef = useRef(null);
 
@@ -361,6 +436,7 @@ export default function Navbar({ whatsappNumber = "" }) {
     setNavbarTheme("light");
 
     setScrolled(false);
+    setIsDarkDesktopNavbar(false);
   }, [pathname]);
 
   /* ==========================================================
@@ -369,6 +445,7 @@ export default function Navbar({ whatsappNumber = "" }) {
 
   useEffect(() => {
     let mounted = true;
+    const desktop = window.matchMedia("(min-width: 1280px)");
 
     /* ======================================================
        DETECT CURRENT SECTION UNDER NAVBAR
@@ -378,6 +455,11 @@ export default function Navbar({ whatsappNumber = "" }) {
       themeFrameRef.current = null;
 
       if (!mounted || !headerRef.current) {
+        return;
+      }
+
+      // A modal's dimmed backdrop is temporary UI, not the page background.
+      if (desktop.matches && document.querySelector('[aria-modal="true"]')) {
         return;
       }
 
@@ -393,6 +475,7 @@ export default function Navbar({ whatsappNumber = "" }) {
         navbarThemeRef.current = "light";
 
         setNavbarTheme("light");
+        setIsDarkDesktopNavbar(false);
 
         return;
       }
@@ -401,6 +484,10 @@ export default function Navbar({ whatsappNumber = "" }) {
 
       if (headerRect.height <= 0) {
         return;
+      }
+
+      if (desktop.matches) {
+        setIsDarkDesktopNavbar(isDesktopBackdropDark(headerRef.current, headerRect));
       }
 
       /*
@@ -524,6 +611,7 @@ export default function Navbar({ whatsappNumber = "" }) {
       =================================================== */
 
       if (scrollY <= 8) {
+        setIsDarkDesktopNavbar(false);
         if (navbarThemeRef.current !== "light") {
           navbarThemeRef.current = "light";
 
@@ -571,8 +659,21 @@ export default function Navbar({ whatsappNumber = "" }) {
       passive: true,
     });
 
+    // The common popup is portaled directly into body. Its DOM remains during
+    // the exit animation, so refresh after removal rather than on the close click.
+    let modalWasOpen = Boolean(document.querySelector('[aria-modal="true"]'));
+    const popupObserver = new window.MutationObserver(() => {
+      const modalIsOpen = Boolean(document.querySelector('[aria-modal="true"]'));
+      if (desktop.matches && modalWasOpen && !modalIsOpen) {
+        scheduleThemeDetection();
+      }
+      modalWasOpen = modalIsOpen;
+    });
+    popupObserver.observe(document.body, { childList: true });
+
     return () => {
       mounted = false;
+      popupObserver.disconnect();
 
       window.removeEventListener("scroll", handleScroll);
 
@@ -768,7 +869,7 @@ export default function Navbar({ whatsappNumber = "" }) {
     min-[1440px]:px-4
 
     ${
-      isDarkNavbar
+      isDarkDesktopNavbar
         ? `
             text-white
             focus-visible:ring-offset-black
@@ -848,7 +949,7 @@ export default function Navbar({ whatsappNumber = "" }) {
               min-[1440px]:px-4
 
               ${
-                isDarkNavbar
+                isDarkDesktopNavbar
                   ? `
                       text-white
                       focus-visible:ring-offset-black
@@ -1297,7 +1398,7 @@ export default function Navbar({ whatsappNumber = "" }) {
                         bg-brand
                         text-white
                       `
-                    : isDarkNavbar
+                    : isDarkDesktopNavbar
                       ? `
                           border-white/70
 
@@ -1330,7 +1431,7 @@ export default function Navbar({ whatsappNumber = "" }) {
                 }
 
                 ${
-                  isDarkNavbar
+                  isDarkDesktopNavbar
                     ? "focus-visible:ring-offset-black"
                     : "focus-visible:ring-offset-white"
                 }
