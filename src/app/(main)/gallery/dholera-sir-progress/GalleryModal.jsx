@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 /* YOUTUBE URL HELPER*/
@@ -35,6 +35,7 @@ function getYouTubeInfo(link) {
 export default function GalleryModal({ image, onClose }) {
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
+  const [isPlayerLoaded, setIsPlayerLoaded] = useState(false);
   const video = getYouTubeInfo(image.link);
 
   /* FOCUS, ESCAPE AND SCROLL LOCK*/
@@ -92,12 +93,13 @@ export default function GalleryModal({ image, onClose }) {
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-[1000] flex items-center justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-[5px] sm:p-5 lg:p-6"
+      className="fixed inset-0 z-[1000] flex items-center justify-center overflow-y-auto bg-black/80 p-3 sm:p-5 sm:backdrop-blur-[5px] lg:p-6"
     >
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
+        aria-busy={video ? !isPlayerLoaded : undefined}
         aria-label={video ? `${image.alt} video` : image.alt}
         style={videoStyle}
         className={video
@@ -130,13 +132,22 @@ export default function GalleryModal({ image, onClose }) {
         </button>
         {/* VIDEO*/}
         {video ? (
-          <iframe
-            src={video.src}
-            title={`${image.alt} video`}
-            className="absolute inset-0 h-full w-full border-0 bg-black"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-          />
+          <>
+            {!isPlayerLoaded && (
+              <span role="status" className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-black text-sm text-white/80">
+                Loading video…
+              </span>
+            )}
+            <iframe
+              src={video.src}
+              title={`${image.alt} video`}
+              loading="eager"
+              onLoad={() => setIsPlayerLoaded(true)}
+              className="absolute inset-0 h-full w-full border-0 bg-black"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </>
         ) : (
           <>
             {/* IMAGE*/}

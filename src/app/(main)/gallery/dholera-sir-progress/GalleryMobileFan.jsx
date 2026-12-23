@@ -1,15 +1,28 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
-import Image from "next/image";
-
-const GalleryModal = dynamic(() => import("./GalleryModal"), { ssr: false });
+import { getImageProps } from "next/image";
+import GalleryVideoOverlay from "./GalleryVideoOverlay";
+import GalleryModal from "./GalleryModal";
 
 const MOBILE_VISIBLE_CARDS = 6;
 const ANIMATION_MS = 280;
 const CARD_TRANSITION = "transform 360ms cubic-bezier(0.22,1,0.36,1), opacity 260ms ease";
 const EXIT_TRANSITION = "transform 280ms cubic-bezier(0.22,1,0.36,1), opacity 220ms ease";
+const MOBILE_IMAGE_SIZES = "(max-width: 323px) 246px, (max-width: 403px) 76vw, 306px";
+const EMPTY_IMAGE = "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
+
+function getMobileImageProps(image) {
+  return getImageProps({
+    src: image.src,
+    alt: image.alt,
+    fill: true,
+    quality: 65,
+    sizes: MOBILE_IMAGE_SIZES,
+    draggable: false,
+    className: "pointer-events-none select-none object-cover object-center",
+  }).props;
+}
 
 /* FAN POSITIONS*/
 
@@ -61,47 +74,27 @@ function getTransform(position, dragX, width) {
 /* MOBILE CARD*/
 
 function MobileGalleryCard({ image, position }) {
+  const imageProps = getMobileImageProps(image);
+
   return (
     <>
       <span className="relative block aspect-[4/3] w-full shrink-0 overflow-hidden bg-black/[0.035]">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          loading={position === 0 ? "eager" : "lazy"}
-          fetchPriority={position === 0 ? "auto" : "low"}
-          quality={position <= 1 ? 65 : 50}
-          sizes={position <= 1
-            ? "(max-width: 323px) 246px, (max-width: 403px) 76vw, 306px"
-            : "128px"}
-          draggable={false}
-          className="pointer-events-none select-none object-cover object-center"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/70 bg-white/95 text-[#FFA000] shadow-[0_5px_18px_rgba(0,0,0,0.16)] backdrop-blur-md"
-        >
-          <svg
-            aria-hidden="true"
-            width="17"
-            height="17"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <circle cx="12" cy="12" r="10" />
-            <path d="m10 8 6 4-6 4V8Z" />
-          </svg>
-        </span>
+        <picture>
+          <source media="(max-width: 639px)" srcSet={imageProps.srcSet} sizes={imageProps.sizes} />
+          {/* The media source avoids downloading hidden phone thumbnails on desktop. */}
+          <img
+            {...imageProps}
+            alt={image.alt}
+            srcSet={undefined}
+            sizes={undefined}
+            src={EMPTY_IMAGE}
+            loading={position <= 1 ? "eager" : "lazy"}
+            fetchPriority={position === 0 ? "auto" : "low"}
+          />
+        </picture>
+        {image.link && <GalleryVideoOverlay />}
       </span>
-      <span className="flex h-[52px] min-h-[52px] items-center bg-white px-4">
+      <span className="flex h-[68px] min-h-[68px] items-center bg-gradient-to-b from-[#F1F1F1] to-[#D8D8D8] px-5">
         <span className="line-clamp-2 text-[14.5px] font-semibold leading-[1.28] tracking-[-0.012em] text-black min-[390px]:text-[15px]">
           {image.alt}
         </span>
@@ -145,6 +138,8 @@ export default function GalleryMobileFan({ items }) {
   const activeCardRef = useRef(null);
   const pointerStartRef = useRef({ x: 0, y: 0 });
   const pointerActiveRef = useRef(false);
+  const pointerIdRef = useRef(null);
+  const gestureAxisRef = useRef(null);
   const animatingRef = useRef(false);
   const suppressClickRef = useRef(false);
   const cardWidthRef = useRef(290);
@@ -152,6 +147,7 @@ export default function GalleryMobileFan({ items }) {
   const frameRef = useRef(null);
   const timerRef = useRef(null);
   const suppressTimerRef = useRef(null);
+  const restoreFocusRef = useRef(false);
 
   const visibleCount = Math.min(MOBILE_VISIBLE_CARDS, items.length);
   const visibleItems = Array.from(
@@ -168,6 +164,37 @@ export default function GalleryMobileFan({ items }) {
       if (suppressTimerRef.current !== null) clearTimeout(suppressTimerRef.current);
     };
   }, []);
+
+  /* KEEP THE PREVIOUS IMAGE READY WITHOUT DELAYING THE FIRST PAINT */
+
+  useEffect(() => {
+    if (restoreFocusRef.current) {
+      activeCardRef.current?.focus({ preventScroll: true });
+      restoreFocusRef.current = false;
+    }
+    if (items.length <= 1 || !window.matchMedia("(max-width: 639px)").matches) return;
+
+    const connection = window.navigator.connection;
+    if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType || "")) return;
+
+    const preloadPrevious = () => {
+      const props = getMobileImageProps(items[wrap(currentIndex - 1, items.length)]);
+      const thumbnail = new window.Image();
+      thumbnail.decoding = "async";
+      thumbnail.fetchPriority = "low";
+      thumbnail.sizes = props.sizes;
+      thumbnail.srcset = props.srcSet;
+      thumbnail.src = props.src;
+      thumbnail.decode?.().catch(() => {});
+    };
+
+    if (window.requestIdleCallback) {
+      const idle = window.requestIdleCallback(preloadPrevious, { timeout: 1500 });
+      return () => window.cancelIdleCallback(idle);
+    }
+    const timer = setTimeout(preloadPrevious, 500);
+    return () => clearTimeout(timer);
+  }, [currentIndex, items]);
 
   /* UPDATE TRANSFORMS WITHOUT REACT RENDERING*/
 
@@ -211,7 +238,9 @@ export default function GalleryMobileFan({ items }) {
     if (animatingRef.current || items.length <= 1) return;
 
     cancelFrame();
+    restoreFocusRef.current = document.activeElement === activeCardRef.current;
     pointerActiveRef.current = false;
+    pointerIdRef.current = null;
     animatingRef.current = true;
     suppressClickRef.current = true;
     setIsAnimating(true);
@@ -242,13 +271,15 @@ export default function GalleryMobileFan({ items }) {
   /* POINTER EVENTS*/
 
   function handlePointerDown(event) {
-    if (animatingRef.current || (event.pointerType === "mouse" && event.button !== 0)) return;
+    if (animatingRef.current || pointerActiveRef.current || event.isPrimary === false || (event.pointerType === "mouse" && event.button !== 0)) return;
 
     if (suppressTimerRef.current !== null) {
       clearTimeout(suppressTimerRef.current);
       suppressTimerRef.current = null;
     }
     pointerStartRef.current = { x: event.clientX, y: event.clientY };
+    pointerIdRef.current = event.pointerId;
+    gestureAxisRef.current = null;
     cardWidthRef.current = activeCardRef.current?.getBoundingClientRect().width || 290;
     dragRef.current = 0;
     suppressClickRef.current = false;
@@ -257,11 +288,16 @@ export default function GalleryMobileFan({ items }) {
   }
 
   function handlePointerMove(event) {
-    if (!pointerActiveRef.current || animatingRef.current) return;
+    if (!pointerActiveRef.current || event.pointerId !== pointerIdRef.current || animatingRef.current) return;
 
     const dx = event.clientX - pointerStartRef.current.x;
     const dy = event.clientY - pointerStartRef.current.y;
-    if (Math.abs(dx) <= 5 || Math.abs(dx) <= Math.abs(dy)) return;
+    if (!gestureAxisRef.current) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) <= 8) return;
+      gestureAxisRef.current = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      suppressClickRef.current = true;
+    }
+    if (gestureAxisRef.current !== "x") return;
 
     suppressClickRef.current = true;
     dragRef.current = dx;
@@ -274,20 +310,21 @@ export default function GalleryMobileFan({ items }) {
   }
 
   function handlePointerEnd(event) {
-    if (!pointerActiveRef.current || animatingRef.current) return;
+    if (!pointerActiveRef.current || event.pointerId !== pointerIdRef.current || animatingRef.current) return;
 
     pointerActiveRef.current = false;
+    pointerIdRef.current = null;
     if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
 
     cancelFrame();
-    const dx = event.clientX - pointerStartRef.current.x;
+    const dx = gestureAxisRef.current === "x" ? event.clientX - pointerStartRef.current.x : 0;
     const threshold = Math.max(60, cardWidthRef.current * 0.2);
 
-    if (dx <= -threshold) {
+    if (items.length > 1 && dx <= -threshold) {
       navigate(-1);
-    } else if (dx >= threshold) {
+    } else if (items.length > 1 && dx >= threshold) {
       navigate(1);
     } else {
       dragRef.current = 0;
@@ -296,8 +333,10 @@ export default function GalleryMobileFan({ items }) {
     }
   }
 
-  function handlePointerCancel() {
+  function handlePointerCancel(event) {
+    if (event.pointerId !== pointerIdRef.current) return;
     pointerActiveRef.current = false;
+    pointerIdRef.current = null;
     dragRef.current = 0;
     suppressClickRef.current = true;
     cancelFrame();
@@ -326,11 +365,11 @@ export default function GalleryMobileFan({ items }) {
       {/* BACKGROUND GLOW*/}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-[300px] w-[300px] -translate-x-1/2 rounded-full bg-[#FFA000]/10 blur-[90px]"
+        className="pointer-events-none absolute left-1/2 top-0 h-[300px] w-[300px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,160,0,0.1),transparent_70%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -right-24 h-[290px] w-[290px] rounded-full bg-[#FFA000]/10 blur-[95px]"
+        className="pointer-events-none absolute -bottom-24 -right-24 h-[290px] w-[290px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,160,0,0.1),transparent_70%)]"
       />
       <div className="relative z-20 mx-auto w-full max-w-[460px] px-3 pb-7">
         {/* FAN CARDS*/}
@@ -342,7 +381,7 @@ export default function GalleryMobileFan({ items }) {
         >
           {visibleItems.map((image, position) => (
             <button
-              key={`${currentIndex}-${image.id}-${position}`}
+              key={image.id}
               ref={position === 0 ? activeCardRef : null}
               type="button"
               tabIndex={position === 0 ? 0 : -1}
@@ -355,6 +394,7 @@ export default function GalleryMobileFan({ items }) {
               onPointerMove={position === 0 ? handlePointerMove : undefined}
               onPointerUp={position === 0 ? handlePointerEnd : undefined}
               onPointerCancel={position === 0 ? handlePointerCancel : undefined}
+              onLostPointerCapture={position === 0 ? handlePointerCancel : undefined}
               onClick={position === 0 ? () => handleActiveClick(image) : undefined}
               onKeyDown={position === 0 ? (event) => {
                 if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
@@ -372,10 +412,11 @@ export default function GalleryMobileFan({ items }) {
                 userSelect: "none",
                 WebkitUserSelect: "none",
                 WebkitTouchCallout: "none",
-                willChange: position === 0 ? "transform" : "auto",
+                willChange: position <= 1 ? "transform" : "auto",
+                boxShadow: position === 0 ? "0 18px 48px rgba(0,0,0,0.4)" : "none",
                 backfaceVisibility: "hidden",
               }}
-              className="absolute left-1/2 top-[36px] flex w-[76vw] min-w-[246px] max-w-[306px] flex-col overflow-hidden rounded-[18px] border border-white/10 bg-white text-left shadow-[0_18px_48px_rgba(0,0,0,0.40)] outline-none focus-visible:ring-2 focus-visible:ring-[#FFA000] focus-visible:ring-offset-3 focus-visible:ring-offset-black"
+              className="group absolute left-1/2 top-[36px] flex w-[76vw] min-w-[246px] max-w-[306px] flex-col overflow-hidden rounded-[18px] bg-white text-left outline-none focus-visible:ring-2 focus-visible:ring-[#FFA000] focus-visible:ring-offset-2 focus-visible:ring-offset-black motion-reduce:!transition-none"
             >
               <MobileGalleryCard image={image} position={position} />
             </button>
@@ -386,7 +427,7 @@ export default function GalleryMobileFan({ items }) {
           <button
             type="button"
             onClick={() => navigate(1)}
-            disabled={isAnimating}
+            disabled={isAnimating || items.length <= 1}
             aria-label="Previous gallery image"
             className="group flex h-8 w-8 shrink-0 touch-manipulation items-center justify-center rounded-full border border-white/10 bg-white/10 text-white/80 shadow-[0_4px_14px_rgba(0,0,0,0.18)] backdrop-blur-sm transition-[background-color,border-color,color,transform,opacity] duration-200 active:scale-90 hover:border-white/20 hover:bg-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA000] focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:cursor-not-allowed disabled:opacity-35 motion-reduce:transform-none"
           >
@@ -406,7 +447,7 @@ export default function GalleryMobileFan({ items }) {
           <button
             type="button"
             onClick={() => navigate(-1)}
-            disabled={isAnimating}
+            disabled={isAnimating || items.length <= 1}
             aria-label="Next gallery image"
             className="group flex h-8 w-8 shrink-0 touch-manipulation items-center justify-center rounded-full border border-white/10 bg-white/10 text-white/80 shadow-[0_4px_14px_rgba(0,0,0,0.18)] backdrop-blur-sm transition-[background-color,border-color,color,transform,opacity] duration-200 active:scale-90 hover:border-white/20 hover:bg-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA000] focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:cursor-not-allowed disabled:opacity-35 motion-reduce:transform-none"
           >

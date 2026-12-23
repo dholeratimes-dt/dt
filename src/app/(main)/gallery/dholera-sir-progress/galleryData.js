@@ -1,17 +1,15 @@
 import img1 from "@/assets/gallery/sir/5000mw-solar-park-dholera-times.webp";
-import img2 from "@/assets/gallery/sir/ahmedabad-dholera-expressway-butterfly-dholera-times.webp";
+import img2 from "@/assets/gallery/sir/Dholera-Times-express-way.webp";
 import img3 from "@/assets/gallery/sir/ahmedabad-dholera-expressway-dholera-times.webp";
 import img4 from "@/assets/gallery/sir/cargo-terminal-dholera-international-airport-dholera-times.webp";
-import img5 from "@/assets/gallery/sir/infrastruction-activation-area-dholera-times.webp";
+import img5 from "@/assets/gallery/sir/Dholera-Times-activation.webp";
 import img6 from "@/assets/gallery/sir/main-gate-tata-semiconductor-plant-dholera-times.webp";
 import img7 from "@/assets/gallery/sir/renew-solar-cell-manufacturing-plant-dholera-times.webp";
 import img8 from "@/assets/gallery/sir/riverfront-dholera-activation-area-dholera-times.webp";
 import img9 from "@/assets/gallery/sir/runway-dholera-international-airport-dholera-times.webp";
 import img10 from "@/assets/gallery/sir/silk-route-park-activation-area-dholera-times.webp";
-import img11 from "@/assets/gallery/sir/tata-semiconductor-plant-construction-dholera-times.webp";
 import img12 from "@/assets/gallery/sir/tata-solar-park-dholera-times.webp";
 import img13 from "@/assets/gallery/sir/water-treatment-plant-dholera-times.webp";
-import img14 from "@/assets/gallery/sir/westwyn-estate-dholera-residential-plots.webp";
 
 /* GALLERY DATA*/
 
@@ -49,6 +47,7 @@ export const galleryImages = [
     src: img5,
     alt: "Dholera Activation Area Infrastructure",
     caption: "Infrastructure – Dholera Activation Area",
+    link: "https://www.youtube.com/shorts/oF5vM0C3f5Y",
   },
   {
     id: 6,
@@ -64,12 +63,12 @@ export const galleryImages = [
     caption: "ReNew Solar Cell Manufacturing Plant",
     link: "https://www.youtube.com/shorts/8xulcipgb1w",
   },
-  {
-    id: 8,
-    src: img8,
-    alt: "Dholera Riverfront Development",
-    caption: "Riverfront – Dholera Activation Area",
-  },
+  // {
+  //   id: 8,
+  //   src: img8,
+  //   alt: "Dholera Riverfront Development",
+  //   caption: "Riverfront – Dholera Activation Area",
+  // },
   {
     id: 9,
     src: img9,
@@ -77,19 +76,12 @@ export const galleryImages = [
     caption: "Runway – Dholera International Airport",
     link: "https://www.youtube.com/shorts/8xulcipgb1w",
   },
-  {
-    id: 10,
-    src: img10,
-    alt: "Dholera Silk Route Park",
-    caption: "Silk Route Park – Activation Area",
-  },
-  {
-    id: 11,
-    src: img11,
-    alt: "Semiconductor Plant in Dholera",
-    caption: "Tata Semiconductor Plant – Construction Phase",
-    link: "https://www.youtube.com/shorts/Qmyg21f-h0U",
-  },
+  // {
+  //   id: 10,
+  //   src: img10,
+  //   alt: "Dholera Silk Route Park",
+  //   caption: "Silk Route Park – Activation Area",
+  // },
   {
     id: 12,
     src: img12,
@@ -103,12 +95,6 @@ export const galleryImages = [
     alt: "Water Treatment Plant Dholera",
     caption: "Water Treatment Plant – Dholera",
     link: "https://www.youtube.com/shorts/eQSdLClaJ6g",
-  },
-  {
-    id: 14,
-    src: img14,
-    alt: "Residential Plots in Dholera",
-    caption: "WestWyn Estate – Dholera Residential Plots",
   },
 ];
 

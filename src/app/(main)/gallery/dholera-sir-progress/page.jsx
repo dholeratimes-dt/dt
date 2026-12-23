@@ -57,6 +57,8 @@ function GalleryHero() {
 export default function DholeraProgressPage() {
   return (
     <main className="overflow-x-clip bg-black text-black selection:bg-[#FFA000]/15 selection:text-black sm:min-h-screen sm:bg-white">
+      <link rel="preconnect" href="https://www.youtube.com" />
+      <link rel="preconnect" href="https://i.ytimg.com" />
       {/* HERO*/}
       <GalleryHero />
       {/* MOBILE GALLERY*/}

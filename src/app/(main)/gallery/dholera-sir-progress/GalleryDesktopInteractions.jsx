@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import dynamic from "next/dynamic";
-
-const GalleryModal = dynamic(() => import("./GalleryModal"), { ssr: false });
+import GalleryModal from "./GalleryModal";
 
 /* DESKTOP CLICK CONTROLLER*/
 
