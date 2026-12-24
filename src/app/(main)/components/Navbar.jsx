@@ -1262,21 +1262,11 @@ export default function Navbar({ whatsappNumber = "" }) {
               }
             `}
           >
-            <Image
-              src={logo}
-              alt="Dholera Times logo"
-              width={150}
-              height={150}
-              priority
+            <span
               className={`
-                h-[50px]
-                w-auto
-
-                object-contain
-
-                min-[480px]:h-[52px]
-
-                min-[1280px]:h-[54px]
+                relative isolate block h-[56px] w-[112px] shrink-0
+                min-[480px]:h-[60px] min-[480px]:w-[120px]
+                min-[1280px]:h-[64px] min-[1280px]:w-[128px]
 
                 ${
                   isDarkNavbar
@@ -1284,7 +1274,41 @@ export default function Navbar({ whatsappNumber = "" }) {
                     : "drop-shadow-[0_2px_6px_rgba(0,0,0,0.10)]"
                 }
               `}
-            />
+            >
+              <Image
+                src={logo}
+                alt="Dholera Times logo"
+                width={1600}
+                height={800}
+                sizes="(min-width: 1280px) 108px, (min-width: 480px) 102px, 95px"
+                priority
+                draggable={false}
+                className="absolute left-[3.333%] top-[13.333%] h-[84.444%] w-[84.444%] select-none object-contain"
+              />
+              <Image
+                src="/navbar-christmas-decor.svg"
+                alt=""
+                aria-hidden="true"
+                fill
+                sizes="(min-width: 1280px) 128px, (min-width: 480px) 120px, 112px"
+                priority
+                unoptimized
+                draggable={false}
+                className="pointer-events-none select-none object-contain"
+              />
+              <Image
+                src="/navbar-santa-cap.webp"
+                alt=""
+                aria-hidden="true"
+                width={320}
+                height={256}
+                sizes="(min-width: 1280px) 37px, (min-width: 480px) 35px, 33px"
+                quality={90}
+                priority
+                draggable={false}
+                className="pointer-events-none absolute -top-[9%] left-[10%] h-auto w-[28.889%] origin-[60%_80%] -rotate-[15deg] select-none"
+              />
+            </span>
           </Link>
 
           {/* DESKTOP NAVIGATION */}

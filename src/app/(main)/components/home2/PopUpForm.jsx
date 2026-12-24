@@ -108,7 +108,8 @@ export default function PopupForm({ initiallyOpen = false }) {
         ↓
      Blogs
 
-     Every pathname change starts a NEW popup visit.
+     DeferredPopupForm skips automatic reopening on listing returns.
+     Other pathname changes start a NEW popup visit.
   ============================================================ */
 
   useEffect(() => {
@@ -201,7 +202,7 @@ export default function PopupForm({ initiallyOpen = false }) {
      - Opens at 30% scroll
      - Once during CURRENT page visit
      - Navigate to another page = reset
-     - Return to previous page = reset
+     - Listing returns after reading are handled by DeferredPopupForm
      - NO sessionStorage
      - NO localStorage
   ============================================================ */

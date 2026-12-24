@@ -441,7 +441,7 @@ test("configuration failures can retry without refreshing the page", async () =>
   } finally { await ui.close(); }
 });
 
-test("callback popup opens at 30% on every page, once per visit, and supports manual reopening", async () => {
+test("callback popup opens at 30% on fresh page visits and supports manual reopening", async () => {
   const ui = uiHarness();
   const closedPopup = { path: "app/(main)/components/home2/DeferredPopupForm.jsx" };
   const isOpen = () => Boolean(document.querySelector("#common-popup-callback-btn"));
@@ -463,7 +463,7 @@ test("callback popup opens at 30% on every page, once per visit, and supports ma
     assert.equal(isOpen(), false);
     await scroll(300);
     assert.equal(isOpen(), true);
-    assert.match(document.querySelector("#dholera-popup-heading").textContent, /Registry Ready Plots\s+in Dholera Starting\s+from ₹10 Lakh/);
+    assert.match(document.querySelector("#dholera-popup-heading").textContent, /Invest in Dholera with Expert Guidance/);
     assert.equal(document.querySelectorAll('[role="dialog"]').length, 1);
     await React.act(async () => document.querySelector('[aria-label="Close popup"]').click());
     await scroll(600);
@@ -493,6 +493,79 @@ test("callback popup opens at 30% on every page, once per visit, and supports ma
       assert.equal(document.querySelectorAll('[role="dialog"]').length, 1, pathname);
     }
   } finally { await ui.close(); }
+});
+
+test("reading content suppresses automatic popup reopening on its originating listing", async (t) => {
+  for (const [listing, article] of [
+    ["/dholera-updates/blogs", "/dholera-updates/blogs/example"],
+    ["/dholera-updates/blogs", "/legal-document/example"],
+    ["/dholera-updates/latest-updates", "/dholera-updates/latest-updates/example"],
+    ["/legal-document", "/legal-document/example"],
+  ]) {
+    for (const firstPopupShown of [false, true]) {
+      await t.test(`${listing} to ${article}, first popup ${firstPopupShown ? "shown" : "not shown"}`, async () => {
+        const ui = uiHarness();
+        const closedPopup = { path: "app/(main)/components/home2/DeferredPopupForm.jsx" };
+        const isOpen = () => Boolean(document.querySelector("#common-popup-callback-btn"));
+        const navigate = async (path) => { ui.setPath(path); await ui.mount(closedPopup); };
+        const scroll = async (offset) => {
+          await React.act(async () => {
+            window.pageYOffset = offset;
+            window.scrollY = offset;
+            window.dispatchEvent(new window.Event("scroll"));
+            await tick();
+          });
+        };
+        const dismiss = async () => {
+          await React.act(async () => document.querySelector('[aria-label="Close popup"]').click());
+        };
+        try {
+          Object.defineProperty(document.documentElement, "scrollHeight", { value: 2000 });
+          Object.defineProperty(document.documentElement, "clientHeight", { value: 1000 });
+          window.innerHeight = 1000;
+          await navigate(listing);
+          await scroll(firstPopupShown ? 300 : 299);
+          assert.equal(isOpen(), firstPopupShown, "first listing visit keeps the 30% trigger");
+          if (firstPopupShown) await dismiss();
+
+          await navigate(article);
+          await scroll(300);
+          assert.equal(isOpen(), true, "article pages retain their automatic popup");
+
+          await navigate(listing);
+          assert.equal(isOpen(), false, "returning clears the article popup");
+          assert.notEqual(document.body.style.overflow, "hidden", "returning unlocks scrolling");
+          await scroll(600);
+          await scroll(900);
+          assert.equal(isOpen(), false, "restored scroll and further scrolling cannot reopen it");
+
+          await React.act(async () => document.querySelector('[data-open-dholera-popup]').click());
+          assert.equal(isOpen(), true, "manual buttons remain available on the listing");
+          await dismiss();
+          await scroll(900);
+          assert.equal(isOpen(), false);
+
+          await navigate("/about");
+          await scroll(300);
+          assert.equal(isOpen(), true, "other pages retain their normal trigger");
+          await navigate(listing === "/legal-document" ? "/dholera-updates/blogs" : "/legal-document");
+          await scroll(300);
+          assert.equal(isOpen(), true, "other listings keep their first-visit popup");
+          await navigate(listing);
+          await scroll(600);
+          assert.equal(isOpen(), false, "the listing stays quiet during continued browsing");
+
+          // Blogs can link to documents that use a different route family.
+          await navigate("/legal-document/another-example");
+          await scroll(300);
+          assert.equal(isOpen(), true);
+          await navigate(listing);
+          await scroll(600);
+          assert.equal(isOpen(), false, "repeated reading and returns stay quiet");
+        } finally { await ui.close(); }
+      });
+    }
+  }
 });
 
 test("expired CAPTCHA releases the form and invalid phone numbers never start verification", async () => {

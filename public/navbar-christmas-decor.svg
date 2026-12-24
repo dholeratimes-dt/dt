@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="90" viewBox="0 0 180 90" fill="none">
+  <defs>
+    <linearGradient id="fur" x1="47" y1="19" x2="51" y2="34" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white"/>
+      <stop offset=".55" stop-color="#FAFCFD"/>
+      <stop offset="1" stop-color="#D4DFE6"/>
+    </linearGradient>
+    <linearGradient id="pine" x1="138" y1="46" x2="168" y2="77" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#348746"/>
+      <stop offset=".5" stop-color="#1B6337"/>
+      <stop offset="1" stop-color="#0B3C27"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#FFF1AF"/>
+      <stop offset=".45" stop-color="#EAC258"/>
+      <stop offset="1" stop-color="#B78023"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ED463A"/>
+      <stop offset="1" stop-color="#A31324"/>
+    </linearGradient>
+    <linearGradient id="snow" x1="92" y1="80" x2="92" y2="89" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="#DAE5EC" stop-opacity=".7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Snow rests beneath the mark and on the top of the T. -->
+  <ellipse cx="93" cy="85.5" rx="80" ry="3.5" fill="#728695" opacity=".12"/>
+  <path d="M12 84c4-3 9-3 13-2 5-3 10-2 15 0 9-1 15 0 20 1 14-1 23-2 34-1 13-2 20 0 30-1 10-3 15-1 22-1 6-4 12-3 16 0 8-1 13 1 14 4-12 3-30 4-46 3-20 2-34 1-51 1-22 1-48 0-67-4Z" fill="url(#snow)"/>
+  <path d="M91 19c3-2 6-2 9-1 4-3 8-2 11-1 6-2 10 0 15 0 5-1 9 0 11 2l-1 2c-4 0-6-1-9 0-4 2-6-1-10-1-4 0-5 2-8 1-3-2-5-1-8 0-4 1-6-2-10-1Z" fill="#8F9EA9" opacity=".24"/>
+  <path d="M91 17c3-2 6-2 9-1 4-3 8-2 11-1 6-2 10 0 15 0 5-1 9 0 11 2l-1 2c-4 0-6-1-9 0-4 2-6-1-10-1-4 0-5 2-8 1-3-2-5-1-8 0-4 1-6-2-10-1Z" fill="url(#fur)"/>
+
+  <!-- Layered evergreen, golden garland and small red ornaments. -->
+  <path d="M151 73h6v11h-6Z" fill="#795034"/>
+  <path d="m154 33 7 15-3-1 8 15-4-1 10 18c-11 6-25 6-36 0l10-18-5 1 9-15-3 1Z" fill="url(#pine)"/>
+  <path d="m154 35-4 12 4-2-6 15 5-3-7 16 8-5-6 13-10-3 10-18-5 1 9-15-3 1Z" fill="#499B4C" opacity=".55"/>
+  <path d="m155 40 5 10-4-1 7 15-5-2 9 17" stroke="#0A3F28" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="m148 48 6-3 6 4m-15 12 9-4 9 5m-23 14 12-5 15 6" stroke="#74A25A" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+  <path d="M150 46c3 3 6 5 11 6m-16 6c5 5 11 8 19 9m-25 6c9 7 18 9 30 8" stroke="#DBB247" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="m154 29 1.9 4 4.4.6-3.2 3.1.8 4.3-3.9-2-3.9 2 .8-4.3-3.2-3.1 4.4-.6Z" fill="url(#gold)"/>
+  <path d="m154 30.5.5 4.5 3.7-.4-3.5 1.6-.7 3 .1-3.4-3.6-1.1 3.5.3Z" fill="#FFF4C4"/>
+  <g fill="url(#red)">
+    <circle cx="153" cy="49" r="2.2"/>
+    <circle cx="149" cy="61" r="2.5"/>
+    <circle cx="160" cy="64" r="2.3"/>
+    <circle cx="145" cy="74" r="2.7"/>
+    <circle cx="156" cy="78" r="2.5"/>
+    <circle cx="166" cy="77" r="2"/>
+  </g>
+  <g fill="#FFF0B5">
+    <circle cx="157" cy="45" r="1"/>
+    <circle cx="156" cy="58" r="1.4"/>
+    <circle cx="144" cy="67" r="1.2"/>
+    <circle cx="163" cy="71" r="1.2"/>
+    <circle cx="152" cy="72" r="1.1"/>
+  </g>
+  <g fill="white" opacity=".8">
+    <circle cx="152.4" cy="48.3" r=".6"/>
+    <circle cx="148.3" cy="60.2" r=".7"/>
+    <circle cx="159.4" cy="63.3" r=".6"/>
+    <circle cx="144.3" cy="73.2" r=".7"/>
+    <path d="m148 52 3-1m-9 14 4-1m15 3 3 1m-13 12 4-1" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Wrapped presents at the foot of the logo and the tree. -->
+  <g>
+    <rect x="13" y="74" width="12" height="12" rx="1" fill="url(#red)"/>
+    <path d="M12 73h14v4H12Z" fill="#EC4235"/>
+    <path d="M18 73h2v13h-2Z" fill="url(#gold)"/>
+    <path d="M19 73c-8 0-6-6-3-4l3 4Zm0 0c8 0 6-6 3-4l-3 4Z" stroke="#EAC258" stroke-width="1.3"/>
+    <rect x="27" y="77" width="10" height="9" rx="1" fill="url(#gold)"/>
+    <path d="M26 76h12v3H26Zm5 0h2v10h-2Z" fill="#BB2530"/>
+    <path d="M32 76c-6-1-4-5-2-3l2 3Zm0 0c6-1 4-5 2-3l-2 3Z" stroke="#BB2530" stroke-width="1.2"/>
+    <rect x="38" y="75" width="8" height="11" rx="1" fill="#B9202B"/>
+    <path d="M37 74h10v3H37Z" fill="#EB473A"/>
+    <path d="M41 74h2v12h-2Z" fill="#F3CE6D"/>
+    <rect x="132" y="79" width="12" height="7" rx="1" fill="url(#red)"/>
+    <path d="M131 78h14v3h-14Zm6 0h2v8h-2Z" fill="url(#gold)"/>
+    <path d="M138 78c-7 0-5-5-2-3l2 3Zm0 0c7 0 5-5 2-3l-2 3Z" stroke="#D8B653" stroke-width="1.2"/>
+    <rect x="163" y="81" width="10" height="5" rx="1" fill="#C32C30"/>
+    <path d="M162 80h12v2h-12Zm5 0h2v6h-2Z" fill="#E4BC58"/>
+  </g>
+</svg>
