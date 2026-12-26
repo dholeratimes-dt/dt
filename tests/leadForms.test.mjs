@@ -116,7 +116,7 @@ test("existing forms without CAPTCHA keep their API contract and CRM errors rema
 
 const tick = () => new Promise((resolve) => setImmediate(resolve));
 
-function uiHarness() {
+function uiHarness({ deferPaint = false } = {}) {
   const dom = new JSDOM('<body><div id="root"></div><button data-open-dholera-popup>Open</button></body>', {
     url: "https://www.dholeratimes.com/contact/inquiry?gad_source=test",
   });
@@ -131,6 +131,7 @@ function uiHarness() {
   const calls = [];
   const widgets = [];
   const resets = [];
+  const paintCallbacks = [];
   let respond = () => Response.json({ success: true });
   let configure = () => Response.json({ siteKey: "public-site-key" });
   let pathname = "/contact/inquiry";
@@ -161,7 +162,9 @@ function uiHarness() {
     vm.runInNewContext(compile(path), {
       module: compiledModule, exports: compiledModule.exports,
       window, document, Element, HTMLElement, URLSearchParams, AbortSignal,
-      requestAnimationFrame: (callback) => setImmediate(callback),
+      requestAnimationFrame: (callback) => deferPaint
+        ? paintCallbacks.push(callback)
+        : setImmediate(callback),
       cancelAnimationFrame: clearImmediate,
       localStorage: window.localStorage,
       console,
@@ -197,6 +200,12 @@ function uiHarness() {
 
   return {
     dom, calls, widgets, resets, api, load,
+    async paint() {
+      await React.act(async () => {
+        paintCallbacks.splice(0).forEach((callback) => callback());
+        await new Promise((resolve) => setTimeout(resolve, 10));
+      });
+    },
     respondWith: (fn) => { respond = fn; },
     configureWith: (fn) => { configure = fn; },
     setPath: (value) => { pathname = value; },
@@ -225,6 +234,8 @@ function uiHarness() {
       await React.act(async () => {
         form.dispatchEvent(new window.Event("submit", { bubbles: true, cancelable: true }));
         await tick();
+        // Verification yields until after the submitting state can paint.
+        await new Promise((resolve) => setTimeout(resolve, 10));
       });
     },
     async complete(id, token = `token-${id}`) {
@@ -241,6 +252,41 @@ const popup = "app/(main)/components/home2/PopUpForm.jsx";
 const sidebar = "app/(main)/dholera-updates/latest-updates/Sidebar.jsx";
 const contact = "app/(main)/components/NewContactForm.jsx";
 const posts = (ui) => ui.calls.filter(({ init }) => init?.method === "POST");
+
+test("opening and editing forms does not load CAPTCHA; valid submit paints before verification", async () => {
+  const ui = uiHarness({ deferPaint: true });
+  try {
+    await ui.mount(popup, sidebar, contact);
+    const form = document.querySelector("#common-popup-callback-btn").form;
+    await ui.fill(form, { fullName: "Test Person", mobileNumber: "9999999999" });
+    assert.equal(ui.calls.length, 0, "typing must not start configuration or CAPTCHA requests");
+    assert.equal(ui.widgets.length, 0);
+    await ui.submit(form);
+    assert.equal(form.querySelector('[type="submit"]').disabled, true, "show immediate submitting feedback");
+    assert.equal(ui.calls.length, 0, "verification waits until after feedback can paint");
+    await ui.paint();
+    assert.equal(ui.widgets.length, 1, "a valid submission still requires CAPTCHA");
+    assert.equal(posts(ui).length, 0, "no lead is sent without successful verification");
+    await ui.complete(0);
+    assert.equal(posts(ui).length, 1);
+  } finally { await ui.close(); }
+});
+
+test("closing the popup before verification paints cancels without downloading CAPTCHA or sending a lead", async () => {
+  const ui = uiHarness({ deferPaint: true });
+  try {
+    await ui.mount(popup);
+    const form = document.querySelector("#common-popup-callback-btn").form;
+    await ui.fill(form, { fullName: "Cancel Person", mobileNumber: "9999999999" });
+    await ui.submit(form);
+    await React.act(async () => document.querySelector('[aria-label="Close popup"]').click());
+    await ui.paint();
+    assert.equal(ui.calls.length, 0);
+    assert.equal(ui.widgets.length, 0);
+    assert.equal(posts(ui).length, 0);
+    assert.equal(document.querySelector("#common-popup-callback-btn"), null);
+  } finally { await ui.close(); }
+});
 
 test("phone inputs keep only ten digits for typing, autofill, and formatted pastes", async () => {
   const ui = uiHarness();

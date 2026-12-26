@@ -101,6 +101,23 @@ test("the existing mobile color detector keeps its original gray and overlay beh
   }
 });
 
+test("mobile background sampling shares style reads only within the current frame", () => {
+  const env = backgroundEnvironment();
+  const parent = env.element({ backgroundColor: "rgb(255, 255, 255)" }, env.html);
+  const children = [env.element({}, parent), env.element({}, parent)];
+  const getStyle = env.window.getComputedStyle;
+  const reads = new Map();
+  env.window.getComputedStyle = (element) => {
+    reads.set(element, (reads.get(element) || 0) + 1);
+    return getStyle(element);
+  };
+  const frameStyles = new WeakMap();
+  for (const element of children) assert.equal(env.resolveElementTheme(element, frameStyles), "light");
+  assert.equal(reads.get(parent), 1, "shared ancestors are read once per animation frame");
+  getStyle(parent).backgroundColor = "rgb(0, 0, 0)";
+  assert.equal(env.resolveElementTheme(children[0], new WeakMap()), "dark", "the next frame must see the current background");
+});
+
 test("desktop colors follow scrolling and popup dismissal; dropdowns, mobile and tracking remain intact", async t => {
   const dom = new JSDOM('<body><div id="root"></div><main id="backdrop"></main></body>', { url: "https://www.dholeratimes.com" });
   const previous = Object.fromEntries(["window", "document", "IS_REACT_ACT_ENVIRONMENT"].map(key => [key, globalThis[key]]));

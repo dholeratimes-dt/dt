@@ -34,6 +34,14 @@ export default function useRecaptcha(enabled = true) {
 
   const verifyRecaptcha = useCallback(async () => {
     const visit = visitRef.current;
+    // Let the submitting state paint before loading or rendering the widget.
+    // A cached API can otherwise do its initialization inside the click task.
+    await new Promise((resolve) => {
+      requestAnimationFrame(() => setTimeout(resolve, 0));
+    });
+    if (!activeRef.current || visitRef.current !== visit || !recaptchaRef.current) {
+      throw new Error("Verification cancelled.");
+    }
     const { api, siteKey } = await loadRecaptcha();
     const element = recaptchaRef.current;
     if (!activeRef.current || visitRef.current !== visit || !element) {

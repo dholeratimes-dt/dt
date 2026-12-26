@@ -37,10 +37,24 @@ session, using the mobile preset and both Performance and SEO categories. Check
 `http://localhost:3100/robots.txt` directly as well. The static file needs no
 route compilation or CMS access and is cached for one hour.
 
-Production builds inline CSS to remove the initial stylesheet request waterfall.
-This uses Next.js 15's experimental `inlineCss` option: styles are included with
-each HTML response rather than cached separately. Recheck first visits and
-repeat visits when changing this setting or upgrading Next.js.
+Production builds use Next.js's shared, hashed CSS files. The full Tailwind
+bundle is no longer inlined into every HTML response and its React payload.
+This reduces document parsing and allows styles to stay cached between pages.
+Keep the page's hero image at high priority; navbar artwork loads eagerly at
+low priority without adding preloads ahead of the hero.
+
+The common popup, news sidebar and contact form load reCAPTCHA only after a
+valid submission. Verification yields until the submitting state can paint;
+the server still requires a verified token before sending a lead. Opening a
+popup or editing these forms no longer starts the CAPTCHA bundle while typing.
+Navbar links disable speculative route prefetching on every public page, and
+its background detector shares computed styles within each animation frame.
+
+See [the mobile INP investigation](artifacts/performance/mobile-inp-review-2026-12-26.md)
+and [December 22 regression follow-up](artifacts/performance/mobile-inp-dec22-followup.md)
+for interaction measurements, the remaining Google tag work and Search Console
+validation requirements. A local interaction test cannot certify Google's
+rolling real-user Core Web Vitals result for all URLs.
 
 Tracking remains enabled on page load. The GTM container includes Google Ads,
 GA4, Meta and Clarity; their network requests and main-thread work contribute to

@@ -1,0 +1,285 @@
+{
+  "date": "2026-12-26",
+  "firstObservedFailure": {
+    "source": "User supplied Search Console tooltip",
+    "date": "2026-12-22",
+    "poor": 0,
+    "needsImprovement": 118,
+    "good": 0
+  },
+  "historicalReplay": {
+    "revision": "7c23539",
+    "commitDate": "2026-12-21",
+    "method": "Isolated Git archive, current installed dependencies and current external tracking, mobile viewport 412x823, CPU slowdown 4x. This tests a rollback today, not actual historical CrUX or the historical Google configuration.",
+    "path": "/about",
+    "maxInteraction": 488,
+    "slowEvents": [
+      {
+        "name": "pointerup",
+        "start": 3363.0999999940395,
+        "duration": 112,
+        "inputDelay": 0.5,
+        "processing": 0.5,
+        "presentation": 111,
+        "id": 645,
+        "target": "<span class=\"\n                block\n\n                h-[2px]\n                w-[28px]\n\n                rounded-full\n\n                bg-current\n\n               "
+      },
+      {
+        "name": "click",
+        "start": 3363.0999999940395,
+        "duration": 112,
+        "inputDelay": 1.4000000059604645,
+        "processing": 43.69999998807907,
+        "presentation": 66.90000000596046,
+        "id": 645,
+        "target": "<span class=\"\n                block\n\n                h-[2px]\n                w-[28px]\n\n                rounded-full\n\n                bg-current\n\n               "
+      },
+      {
+        "name": "pointerdown",
+        "start": 9455.09999999404,
+        "duration": 488,
+        "inputDelay": 7.300000011920929,
+        "processing": 0.699999988079071,
+        "presentation": 480,
+        "id": 694,
+        "target": "<path d=\"m6 6 12 12\"></path>"
+      }
+    ],
+    "longFrames": [
+      {
+        "duration": 100.4,
+        "scripts": [
+          {
+            "url": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+            "function": "",
+            "invoker": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+            "duration": 99.80000001192093,
+            "layout": 0
+          }
+        ]
+      },
+      {
+        "duration": 445.09999999403954,
+        "scripts": [
+          {
+            "url": "https://www.googletagmanager.com/gtag/js?id=AW-18098009906&cx=c&gtm=4e6cg1",
+            "function": "",
+            "invoker": "#document.onchange",
+            "duration": 377.09999999403954,
+            "layout": 1
+          },
+          {
+            "url": "https://www.googletagmanager.com/gtm.js?id=GTM-NLL6M3PL",
+            "function": "",
+            "invoker": "#document.onclick",
+            "duration": 12.5,
+            "layout": 0
+          },
+          {
+            "url": "https://www.googletagmanager.com/gtag/js?id=AW-18098009906&cx=c&gtm=4e6cg1",
+            "function": "",
+            "invoker": "#document.onclick",
+            "duration": 16.80000001192093,
+            "layout": 0.8
+          },
+          {
+            "url": "http://127.0.0.1:3123/_next/static/chunks/87c73c54-dd8d81ac9604067c.js",
+            "function": "ci",
+            "invoker": "BODY.onclick",
+            "duration": 10.800000011920929,
+            "layout": 0
+          },
+          {
+            "url": "http://127.0.0.1:3123/_next/static/chunks/7121-a551ba7e8ae26dff.js",
+            "function": "f",
+            "invoker": "FrameRequestCallback",
+            "duration": 6.200000017881393,
+            "layout": 0
+          }
+        ]
+      }
+    ],
+    "cls": 0.00028532664648335196,
+    "prefetch": 8,
+    "captchaRequests": 2
+  },
+  "currentProfile": {
+    "revision": "3feafe3 plus working tree fixes before cancellation-only follow-up",
+    "path": "/about",
+    "maxInteraction": 296,
+    "slowEvents": [
+      {
+        "name": "pointerdown",
+        "start": 8713.59999999404,
+        "duration": 296,
+        "inputDelay": 4.9000000059604645,
+        "processing": 0.5,
+        "presentation": 290.59999999403954,
+        "id": 9800,
+        "target": "<path d=\"m6 6 12 12\"></path>"
+      }
+    ],
+    "longFrames": [
+      {
+        "duration": 261.90000000596046,
+        "scripts": [
+          {
+            "url": "https://www.googletagmanager.com/gtag/js?id=G-7TB2TDXYX0&cx=c&gtm=4e6cg1",
+            "function": "",
+            "invoker": "#document.onchange",
+            "duration": 200.5,
+            "layout": 0.3
+          },
+          {
+            "url": "https://www.googletagmanager.com/gtm.js?id=GTM-NLL6M3PL",
+            "function": "",
+            "invoker": "#document.onclick",
+            "duration": 6.9000000059604645,
+            "layout": 0
+          },
+          {
+            "url": "https://www.googletagmanager.com/gtag/js?id=GT-T5PQ3QDN&cx=c&gtm=4e6cg1",
+            "function": "",
+            "invoker": "#document.onclick",
+            "duration": 22.099999994039536,
+            "layout": 0.4
+          },
+          {
+            "url": "http://127.0.0.1:3122/_next/static/chunks/4bd1b696-182b6b13bdad92e3.js",
+            "function": "ci",
+            "invoker": "BODY.onclick",
+            "duration": 9.5,
+            "layout": 0
+          }
+        ]
+      }
+    ],
+    "cls": 0,
+    "prefetch": 2,
+    "captchaRequests": 0
+  },
+  "diagnostic": {
+    "method": "Browser-only filter of exactly gtm.formInteract after the popup opened. All other dataLayer pushes use the original push function. Not shipped, not a production passing-INP claim.",
+    "suppressedMessages": 1,
+    "path": "/about",
+    "maxInteraction": 88,
+    "slowEvents": [],
+    "longFrames": [],
+    "cls": 0,
+    "prefetch": 2,
+    "captchaRequests": 0
+  },
+  "safety": {
+    "productionBuild": "passed: tmp/cwv-followup-build",
+    "nodeTests": {
+      "passed": 154,
+      "failed": 0
+    },
+    "responsiveCases": [
+      {
+        "path": "/about",
+        "width": 320,
+        "geometry": "within 1 CSS pixel",
+        "styles": "unchanged",
+        "navigationAndFooterLinks": "unchanged",
+        "overflow": false
+      },
+      {
+        "path": "/about",
+        "width": 390,
+        "geometry": "within 1 CSS pixel",
+        "styles": "unchanged",
+        "navigationAndFooterLinks": "unchanged",
+        "overflow": false
+      },
+      {
+        "path": "/about",
+        "width": 768,
+        "geometry": "within 1 CSS pixel",
+        "styles": "unchanged",
+        "navigationAndFooterLinks": "unchanged",
+        "overflow": false
+      },
+      {
+        "path": "/about",
+        "width": 1440,
+        "geometry": "within 1 CSS pixel",
+        "styles": "unchanged",
+        "navigationAndFooterLinks": "unchanged",
+        "overflow": false
+      },
+      {
+        "path": "/contact/inquiry",
+        "width": 320,
+        "geometry": "within 1 CSS pixel",
+        "styles": "unchanged",
+        "navigationAndFooterLinks": "unchanged",
+        "overflow": false
+      },
+      {
+        "path": "/contact/inquiry",
+        "width": 390,
+        "geometry": "within 1 CSS pixel",
+        "styles": "unchanged",
+        "navigationAndFooterLinks": "unchanged",
+        "overflow": false
+      },
+      {
+        "path": "/contact/inquiry",
+        "width": 768,
+        "geometry": "within 1 CSS pixel",
+        "styles": "unchanged",
+        "navigationAndFooterLinks": "unchanged",
+        "overflow": false
+      },
+      {
+        "path": "/contact/inquiry",
+        "width": 1440,
+        "geometry": "within 1 CSS pixel",
+        "styles": "unchanged",
+        "navigationAndFooterLinks": "unchanged",
+        "overflow": false
+      },
+      {
+        "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+        "width": 320,
+        "geometry": "within 1 CSS pixel",
+        "styles": "unchanged",
+        "navigationAndFooterLinks": "unchanged",
+        "overflow": false
+      },
+      {
+        "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+        "width": 390,
+        "geometry": "within 1 CSS pixel",
+        "styles": "unchanged",
+        "navigationAndFooterLinks": "unchanged",
+        "overflow": false
+      },
+      {
+        "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+        "width": 768,
+        "geometry": "within 1 CSS pixel",
+        "styles": "unchanged",
+        "navigationAndFooterLinks": "unchanged",
+        "overflow": false
+      },
+      {
+        "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+        "width": 1440,
+        "geometry": "within 1 CSS pixel",
+        "styles": "unchanged",
+        "navigationAndFooterLinks": "unchanged",
+        "overflow": false
+      }
+    ],
+    "lint": "No new diagnostics compared with HEAD. Existing 2 navbar set-state-in-effect diagnostics and existing repository config compatibility issue remain."
+  },
+  "unresolved": {
+    "applicationDeployed": false,
+    "googleTagSettingsChanged": false,
+    "rootCauseOfCurrentSlowInteraction": "Synchronous processing of automatic gtm.formInteract by the shared Google tracking stack.",
+    "exactHistoricalTrigger": "Unconfirmed: Google tag/GA4 configuration change history, deployments and historical CrUX group values unavailable.",
+    "requiredNextStep": "Review automatic Form interactions in GA4 and Google tag settings, preserve intended Ads/user-data/lead tracking, verify in preview, and remeasure with real tracking before deploying account configuration."
+  }
+}

@@ -132,7 +132,7 @@ function getLuminance({ r, g, b }) {
    data-navbar-theme="light"
 ============================================================ */
 
-function resolveElementTheme(element) {
+function resolveElementTheme(element, styleCache = new WeakMap()) {
   if (!element || typeof window === "undefined") {
     return null;
   }
@@ -150,7 +150,10 @@ function resolveElementTheme(element) {
       return manualTheme;
     }
 
-    const style = window.getComputedStyle(current);
+    if (!styleCache.has(current)) {
+      styleCache.set(current, window.getComputedStyle(current));
+    }
+    const style = styleCache.get(current);
 
     /* ======================================================
        SOLID / TRANSPARENT BACKGROUND
@@ -297,10 +300,6 @@ function isDesktopBackdropDark(header, rect) {
 
 export default function Navbar({ whatsappNumber = "" }) {
   const pathname = usePathname() || "/";
-  const disablePrefetch = pathname === "/" ||
-    pathname.startsWith("/dholera-updates/blogs") ||
-    pathname.startsWith("/legal-document");
-
   const uid = useId().replace(/:/g, "");
 
   const [dropdown, setDropdown] = useState(null);
@@ -517,6 +516,10 @@ export default function Navbar({ whatsappNumber = "" }) {
 
       let darkVotes = 0;
       let lightVotes = 0;
+      // Sample points often hit the same ancestors. Read each style/theme
+      // once per frame, including on mobile, instead of repeating layout work.
+      const styles = new WeakMap();
+      const themes = new WeakMap();
 
       sampleYs.forEach((sampleY) => {
         sampleXs.forEach((position) => {
@@ -548,7 +551,10 @@ export default function Navbar({ whatsappNumber = "" }) {
               continue;
             }
 
-            const theme = resolveElementTheme(element);
+            if (!themes.has(element)) {
+              themes.set(element, resolveElementTheme(element, styles));
+            }
+            const theme = themes.get(element);
 
             if (theme === "dark") {
               darkVotes += 1;
@@ -1064,7 +1070,7 @@ export default function Navbar({ whatsappNumber = "" }) {
 
                 return (
                   <Link
-                    prefetch={disablePrefetch ? false : null}
+                    prefetch={false}
                     key={item.path}
                     href={item.path}
                     onClick={() => setDropdown(null)}
@@ -1239,7 +1245,7 @@ export default function Navbar({ whatsappNumber = "" }) {
           {/* LOGO */}
 
           <Link
-            prefetch={disablePrefetch ? false : null}
+            prefetch={false}
             href="/"
             aria-label="Dholera Times home"
             className={`
@@ -1281,7 +1287,8 @@ export default function Navbar({ whatsappNumber = "" }) {
                 width={1600}
                 height={800}
                 sizes="(min-width: 1280px) 108px, (min-width: 480px) 102px, 95px"
-                priority
+                loading="eager"
+                fetchPriority="low"
                 draggable={false}
                 className="absolute left-[3.333%] top-[13.333%] h-[84.444%] w-[84.444%] select-none object-contain"
               />
@@ -1291,7 +1298,8 @@ export default function Navbar({ whatsappNumber = "" }) {
                 aria-hidden="true"
                 fill
                 sizes="(min-width: 1280px) 128px, (min-width: 480px) 120px, 112px"
-                priority
+                loading="eager"
+                fetchPriority="low"
                 unoptimized
                 draggable={false}
                 className="pointer-events-none select-none object-contain"
@@ -1304,7 +1312,8 @@ export default function Navbar({ whatsappNumber = "" }) {
                 height={256}
                 sizes="(min-width: 1280px) 37px, (min-width: 480px) 35px, 33px"
                 quality={90}
-                priority
+                loading="eager"
+                fetchPriority="low"
                 draggable={false}
                 className="pointer-events-none absolute -top-[9%] left-[10%] h-auto w-[28.889%] origin-[60%_80%] -rotate-[15deg] select-none"
               />
@@ -1335,7 +1344,7 @@ export default function Navbar({ whatsappNumber = "" }) {
 
               return (
                 <Link
-                  prefetch={disablePrefetch ? false : null}
+                  prefetch={false}
                   key={item.path}
                   href={item.path}
                   aria-current={current(item.path)}
@@ -1380,7 +1389,7 @@ export default function Navbar({ whatsappNumber = "" }) {
             {/* CONTACT */}
 
             <Link
-              prefetch={disablePrefetch ? false : null}
+              prefetch={false}
               href={CONTACT.path}
               aria-current={current(CONTACT.path)}
               onClick={() => setDropdown(null)}
@@ -1792,7 +1801,7 @@ export default function Navbar({ whatsappNumber = "" }) {
 
                   return (
                     <Link
-                      prefetch={disablePrefetch ? false : null}
+                      prefetch={false}
                       key={item.path}
                       href={item.path}
                       aria-current={current(item.path)}
@@ -1952,7 +1961,7 @@ export default function Navbar({ whatsappNumber = "" }) {
 
                     return (
                       <Link
-                        prefetch={disablePrefetch ? false : null}
+                        prefetch={false}
                         key={item.path}
                         href={item.path}
                         aria-current={current(item.path)}
@@ -2091,7 +2100,7 @@ export default function Navbar({ whatsappNumber = "" }) {
               `}
             >
               <Link
-                prefetch={disablePrefetch ? false : null}
+                prefetch={false}
                 href={enquiryHref}
                 target={hasWhatsApp ? "_blank" : undefined}
                 rel={hasWhatsApp ? "noopener noreferrer" : undefined}

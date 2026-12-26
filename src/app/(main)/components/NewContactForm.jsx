@@ -54,10 +54,9 @@ export default function ContactForm({
   ] = useState("");
 
   const submittingRef = useRef(false);
-  const { recaptchaRef, loadRecaptcha, verifyRecaptcha, resetRecaptcha } =
+  const { recaptchaRef, verifyRecaptcha, resetRecaptcha } =
     useRecaptcha();
 
-  const preloadRecaptcha = () => loadRecaptcha().catch(() => {});
 
   const [formData, setFormData] =
     useState({
@@ -682,15 +681,6 @@ export default function ContactForm({
           <form
             onSubmit={
               handleSubmit
-            }
-            onFocus={
-              preloadRecaptcha
-            }
-            onPointerEnter={
-              preloadRecaptcha
-            }
-            onTouchStart={
-              preloadRecaptcha
             }
             className="
               flex

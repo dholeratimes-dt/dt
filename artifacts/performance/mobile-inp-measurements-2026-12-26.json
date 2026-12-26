@@ -1,0 +1,1108 @@
+{
+  "date": "2026-12-26",
+  "revision": "3feafe3",
+  "fieldIssue": {
+    "source": "User supplied Search Console issue details",
+    "device": "mobile",
+    "metric": "INP",
+    "thresholdMs": 200,
+    "affectedUrls": 117,
+    "validation": "Not Started",
+    "lcpAffectedUrls": 0,
+    "lcpValidation": "Passed"
+  },
+  "method": {
+    "interaction": "Trusted Chrome input, 412x823 mobile viewport, 4x CPU slowdown; menu open/close, popup at 32% scroll, typing Test and closing popup; no lead submissions. Cold page resource cache; all tracking enabled. Highest observed Event Timing interaction per page, not CrUX p75 or a field INP verdict. Builds use available CMS content; home/news lists refreshed during the online build, so timings are diagnostic observations, not a controlled causal comparison.",
+    "lighthouse": "Lighthouse mobile defaults, simulated throttling, tracking enabled. Local and live are separate environments; TBT is not INP. Content/cache differences and third-party variation limit comparisons.",
+    "html": "Uncompressed production build HTML bytes. Full document counts include available content/cache differences; these are not isolated CSS-only byte savings."
+  },
+  "html": [
+    {
+      "path": "/",
+      "baseline": {
+        "bytes": 733406,
+        "inlineStyleBytes": 181802,
+        "stylesheets": 0,
+        "decorPreloads": 2
+      },
+      "final": {
+        "bytes": 360609,
+        "inlineStyleBytes": 0,
+        "stylesheets": 2,
+        "decorPreloads": 0
+      },
+      "reductionPercent": 50.8
+    },
+    {
+      "path": "/about",
+      "baseline": {
+        "bytes": 553563,
+        "inlineStyleBytes": 181802,
+        "stylesheets": 0,
+        "decorPreloads": 2
+      },
+      "final": {
+        "bytes": 180676,
+        "inlineStyleBytes": 0,
+        "stylesheets": 2,
+        "decorPreloads": 0
+      },
+      "reductionPercent": 67.4
+    },
+    {
+      "path": "/dholera-updates/blogs",
+      "baseline": {
+        "bytes": 1277108,
+        "inlineStyleBytes": 181802,
+        "stylesheets": 0,
+        "decorPreloads": 2
+      },
+      "final": {
+        "bytes": 904221,
+        "inlineStyleBytes": 0,
+        "stylesheets": 2,
+        "decorPreloads": 0
+      },
+      "reductionPercent": 29.2
+    },
+    {
+      "path": "/dholera-updates/latest-updates",
+      "baseline": {
+        "bytes": 840268,
+        "inlineStyleBytes": 181802,
+        "stylesheets": 0,
+        "decorPreloads": 2
+      },
+      "final": {
+        "bytes": 474426,
+        "inlineStyleBytes": 0,
+        "stylesheets": 2,
+        "decorPreloads": 0
+      },
+      "reductionPercent": 43.5
+    },
+    {
+      "path": "/legal-document",
+      "baseline": {
+        "bytes": 537281,
+        "inlineStyleBytes": 181802,
+        "stylesheets": 0,
+        "decorPreloads": 2
+      },
+      "final": {
+        "bytes": 164394,
+        "inlineStyleBytes": 0,
+        "stylesheets": 2,
+        "decorPreloads": 0
+      },
+      "reductionPercent": 69.4
+    }
+  ],
+  "interactions": {
+    "baseline": [
+      {
+        "path": "/",
+        "maxInteraction": 96,
+        "slowEvents": [],
+        "longFrames": [],
+        "cls": 0,
+        "prefetch": 0
+      },
+      {
+        "path": "/about",
+        "maxInteraction": 264,
+        "slowEvents": [
+          {
+            "name": "keydown",
+            "start": 7294,
+            "duration": 264,
+            "inputDelay": 245.80000001192093,
+            "processing": 0.4000000059604645,
+            "presentation": 17.799999982118607,
+            "id": 5044,
+            "target": "<input id=\"fullName\" required=\"\" autocomplete=\"name\" placeholder=\"Enter your full name\" class=\"   h-[54px]   w-full      rounded-[10px]      border   border-bla"
+          },
+          {
+            "name": "keypress",
+            "start": 7294,
+            "duration": 264,
+            "inputDelay": 246.2000000178814,
+            "processing": 4.399999976158142,
+            "presentation": 13.400000005960464,
+            "id": 5044,
+            "target": "<input id=\"fullName\" required=\"\" autocomplete=\"name\" placeholder=\"Enter your full name\" class=\"   h-[54px]   w-full      rounded-[10px]      border   border-bla"
+          },
+          {
+            "name": "keydown",
+            "start": 7794.200000017881,
+            "duration": 104,
+            "inputDelay": 90.2999999821186,
+            "processing": 0.4000000059604645,
+            "presentation": 13.300000011920929,
+            "id": 5058,
+            "target": "<input id=\"fullName\" required=\"\" autocomplete=\"name\" placeholder=\"Enter your full name\" class=\"   h-[54px]   w-full      rounded-[10px]      border   border-bla"
+          },
+          {
+            "name": "keypress",
+            "start": 7794.200000017881,
+            "duration": 104,
+            "inputDelay": 90.69999998807907,
+            "processing": 5.699999988079071,
+            "presentation": 7.600000023841858,
+            "id": 5058,
+            "target": "<input id=\"fullName\" required=\"\" autocomplete=\"name\" placeholder=\"Enter your full name\" class=\"   h-[54px]   w-full      rounded-[10px]      border   border-bla"
+          }
+        ],
+        "longFrames": [
+          {
+            "duration": 358.1,
+            "scripts": [
+              {
+                "url": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+                "function": "",
+                "invoker": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+                "duration": 357.90000000596046,
+                "layout": 0
+              }
+            ]
+          },
+          {
+            "duration": 149.9,
+            "scripts": [
+              {
+                "url": "https://www.googletagmanager.com/gtm.js?id=GTM-NLL6M3PL",
+                "function": "",
+                "invoker": "https://www.googletagmanager.com/gtm.js?id=GTM-NLL6M3PL",
+                "duration": 149.59999999403954,
+                "layout": 0
+              }
+            ]
+          }
+        ],
+        "cls": 0,
+        "prefetch": 8
+      },
+      {
+        "path": "/dholera-updates/blogs",
+        "maxInteraction": 360,
+        "slowEvents": [
+          {
+            "name": "pointerdown",
+            "start": 9529.699999988079,
+            "duration": 360,
+            "inputDelay": 5.5,
+            "processing": 0.4000000059604645,
+            "presentation": 354.09999999403954,
+            "id": 2111,
+            "target": "<path d=\"m6 6 12 12\"></path>"
+          }
+        ],
+        "longFrames": [
+          {
+            "duration": 328.5,
+            "scripts": [
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=AW-18098009906&cx=c&gtm=4e6cg1h1",
+                "function": "",
+                "invoker": "#document.onchange",
+                "duration": 284.30000001192093,
+                "layout": 0.4
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtm.js?id=GTM-NLL6M3PL",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 9.5,
+                "layout": 0
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=AW-18098009906&cx=c&gtm=4e6cg1h1",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 6.699999988079071,
+                "layout": 0
+              }
+            ]
+          }
+        ],
+        "cls": 0,
+        "prefetch": 0
+      },
+      {
+        "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+        "maxInteraction": 616,
+        "slowEvents": [
+          {
+            "name": "pointerdown",
+            "start": 9614.5,
+            "duration": 616,
+            "inputDelay": 15.800000011920929,
+            "processing": 0.5,
+            "presentation": 599.6999999880791,
+            "id": 4125,
+            "target": "<path d=\"m6 6 12 12\"></path>"
+          },
+          {
+            "name": "pointerup",
+            "start": 10126.59999999404,
+            "duration": 104,
+            "inputDelay": 6.9000000059604645,
+            "processing": 1.5999999940395355,
+            "presentation": 95.5,
+            "id": 4125,
+            "target": "<path d=\"m6 6 12 12\"></path>"
+          },
+          {
+            "name": "click",
+            "start": 10126.59999999404,
+            "duration": 104,
+            "inputDelay": 9.800000011920929,
+            "processing": 48.69999998807907,
+            "presentation": 45.5,
+            "id": 4125,
+            "target": "<path d=\"m6 6 12 12\"></path>"
+          }
+        ],
+        "longFrames": [
+          {
+            "duration": 569.0999999940395,
+            "scripts": [
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=GT-T5PQ3QDN&cx=c&gtm=4e6cg1",
+                "function": "",
+                "invoker": "#document.onchange",
+                "duration": 487.5,
+                "layout": 0.4
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtm.js?id=GTM-NLL6M3PL",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 12.699999988079071,
+                "layout": 0
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=GT-T5PQ3QDN&cx=c&gtm=4e6cg1",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 27.700000017881393,
+                "layout": 1.4
+              },
+              {
+                "url": "http://127.0.0.1:3120/_next/static/chunks/4bd1b696-182b6b13bdad92e3.js",
+                "function": "ci",
+                "invoker": "BODY.onclick",
+                "duration": 6.9000000059604645,
+                "layout": 0
+              }
+            ]
+          }
+        ],
+        "cls": 0,
+        "prefetch": 0
+      },
+      {
+        "path": "/dholera-updates/latest-updates/ahmedabad-dholera-expressway-9-lakh-tonnes-waste",
+        "maxInteraction": 632,
+        "slowEvents": [
+          {
+            "name": "pointerdown",
+            "start": 8913.300000011921,
+            "duration": 632,
+            "inputDelay": 8.699999988079071,
+            "processing": 0.800000011920929,
+            "presentation": 622.5,
+            "id": 4785,
+            "target": "<path d=\"m6 6 12 12\"></path>"
+          },
+          {
+            "name": "pointerup",
+            "start": 9410.40000000596,
+            "duration": 136,
+            "inputDelay": 3.9000000059604645,
+            "processing": 2,
+            "presentation": 130.09999999403954,
+            "id": 4785,
+            "target": "<path d=\"m6 6 12 12\"></path>"
+          },
+          {
+            "name": "click",
+            "start": 9410.40000000596,
+            "duration": 136,
+            "inputDelay": 6.799999982118607,
+            "processing": 79.2000000178814,
+            "presentation": 50,
+            "id": 4785,
+            "target": "<path d=\"m6 6 12 12\"></path>"
+          }
+        ],
+        "longFrames": [
+          {
+            "duration": 117.59999999403954,
+            "scripts": [
+              {
+                "url": "http://127.0.0.1:3120/_next/static/chunks/1255-b9eeadd10e2e2471.js",
+                "function": "w",
+                "invoker": "MessagePort.onmessage",
+                "duration": 9.300000011920929,
+                "layout": 0
+              },
+              {
+                "url": "http://127.0.0.1:3120/_next/static/chunks/1255-b9eeadd10e2e2471.js",
+                "function": "w",
+                "invoker": "MessagePort.onmessage",
+                "duration": 39,
+                "layout": 0
+              }
+            ]
+          },
+          {
+            "duration": 594.7000000178814,
+            "scripts": [
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=GT-T5PQ3QDN&cx=c&gtm=4e6cg1",
+                "function": "",
+                "invoker": "#document.onchange",
+                "duration": 474.80000001192093,
+                "layout": 0.8
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtm.js?id=GTM-NLL6M3PL",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 23.099999994039536,
+                "layout": 0
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=GT-T5PQ3QDN&cx=c&gtm=4e6cg1",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 35.19999998807907,
+                "layout": 1.4
+              },
+              {
+                "url": "http://127.0.0.1:3120/_next/static/chunks/4bd1b696-182b6b13bdad92e3.js",
+                "function": "ci",
+                "invoker": "BODY.onclick",
+                "duration": 18.200000017881393,
+                "layout": 0.4
+              },
+              {
+                "url": "http://127.0.0.1:3120/_next/static/chunks/4492-8e37731ad670cbed.js",
+                "function": "f",
+                "invoker": "FrameRequestCallback",
+                "duration": 11.5,
+                "layout": 2.6
+              }
+            ]
+          }
+        ],
+        "cls": 0,
+        "prefetch": 9
+      }
+    ],
+    "shared-css": [
+      {
+        "path": "/",
+        "maxInteraction": 256,
+        "slowEvents": [
+          {
+            "name": "pointerdown",
+            "start": 8986.699999988079,
+            "duration": 256,
+            "inputDelay": 5.200000017881393,
+            "processing": 0.3999999761581421,
+            "presentation": 250.40000000596046,
+            "id": 4734,
+            "target": "<path d=\"m6 6 12 12\"></path>"
+          }
+        ],
+        "longFrames": [
+          {
+            "duration": 107.09999999403954,
+            "scripts": [
+              {
+                "url": "http://127.0.0.1:3121/_next/static/chunks/4492-8e37731ad670cbed.js",
+                "function": "",
+                "invoker": "http://127.0.0.1:3121/_next/static/chunks/4492-8e37731ad670cbed.js",
+                "duration": 96.90000000596046,
+                "layout": 0
+              }
+            ]
+          },
+          {
+            "duration": 253.69999998807907,
+            "scripts": [
+              {
+                "url": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+                "function": "",
+                "invoker": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+                "duration": 247.5,
+                "layout": 0
+              }
+            ]
+          },
+          {
+            "duration": 228.90000000596046,
+            "scripts": [
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=GT-T5PQ3QDN&cx=c&gtm=4e6cg1",
+                "function": "",
+                "invoker": "#document.onchange",
+                "duration": 178.90000000596046,
+                "layout": 0.2
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtm.js?id=GTM-NLL6M3PL",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 7.199999988079071,
+                "layout": 0
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=GT-T5PQ3QDN&cx=c&gtm=4e6cg1",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 11.200000017881393,
+                "layout": 0.6
+              },
+              {
+                "url": "http://127.0.0.1:3121/_next/static/chunks/4bd1b696-182b6b13bdad92e3.js",
+                "function": "ci",
+                "invoker": "BODY.onclick",
+                "duration": 8.5,
+                "layout": 0
+              }
+            ]
+          }
+        ],
+        "cls": 0,
+        "prefetch": 0
+      },
+      {
+        "path": "/about",
+        "maxInteraction": 256,
+        "slowEvents": [
+          {
+            "name": "pointerup",
+            "start": 2188.7000000178814,
+            "duration": 120,
+            "inputDelay": 1.5999999940395355,
+            "processing": 0.5999999940395355,
+            "presentation": 117.80000001192093,
+            "id": 8410,
+            "target": "<span class=\"\n                block\n\n                h-[2px]\n                w-[28px]\n\n                rounded-full\n\n                bg-current\n\n               "
+          },
+          {
+            "name": "click",
+            "start": 2188.7000000178814,
+            "duration": 120,
+            "inputDelay": 3.5999999940395355,
+            "processing": 87.30000001192093,
+            "presentation": 29.099999994039536,
+            "id": 8410,
+            "target": "<span class=\"\n                block\n\n                h-[2px]\n                w-[28px]\n\n                rounded-full\n\n                bg-current\n\n               "
+          },
+          {
+            "name": "pointerdown",
+            "start": 7756.200000017881,
+            "duration": 256,
+            "inputDelay": 10.299999982118607,
+            "processing": 0.4000000059604645,
+            "presentation": 245.30000001192093,
+            "id": 8459,
+            "target": "<path d=\"m6 6 12 12\"></path>"
+          }
+        ],
+        "longFrames": [
+          {
+            "duration": 223.19999998807907,
+            "scripts": [
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=GT-T5PQ3QDN&cx=c&gtm=4e6cg1",
+                "function": "",
+                "invoker": "#document.onchange",
+                "duration": 184.69999998807907,
+                "layout": 0.4
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtm.js?id=GTM-NLL6M3PL",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 9.200000017881393,
+                "layout": 0
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=GT-T5PQ3QDN&cx=c&gtm=4e6cg1",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 5.0999999940395355,
+                "layout": 0
+              },
+              {
+                "url": "http://127.0.0.1:3121/_next/static/chunks/4bd1b696-182b6b13bdad92e3.js",
+                "function": "ci",
+                "invoker": "BODY.onclick",
+                "duration": 5.699999988079071,
+                "layout": 0
+              }
+            ]
+          }
+        ],
+        "cls": 0,
+        "prefetch": 2
+      },
+      {
+        "path": "/dholera-updates/blogs",
+        "maxInteraction": 280,
+        "slowEvents": [
+          {
+            "name": "pointerdown",
+            "start": 7847.9000000059605,
+            "duration": 280,
+            "inputDelay": 1.300000011920929,
+            "processing": 0.19999998807907104,
+            "presentation": 278.5,
+            "id": 2676,
+            "target": "<path d=\"m6 6 12 12\"></path>"
+          }
+        ],
+        "longFrames": [
+          {
+            "duration": 112.19999998807907,
+            "scripts": [
+              {
+                "url": "http://127.0.0.1:3121/_next/static/chunks/1255-b9eeadd10e2e2471.js",
+                "function": "w",
+                "invoker": "MessagePort.onmessage",
+                "duration": 57.79999998211861,
+                "layout": 0
+              }
+            ]
+          },
+          {
+            "duration": 254.40000000596046,
+            "scripts": [
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=AW-18098009906&cx=c&gtm=4e6cg1",
+                "function": "",
+                "invoker": "#document.onchange",
+                "duration": 222.30000001192093,
+                "layout": 0.4
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtm.js?id=GTM-NLL6M3PL",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 5.5,
+                "layout": 0
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=AW-18098009906&cx=c&gtm=4e6cg1",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 6.299999982118607,
+                "layout": 0
+              }
+            ]
+          }
+        ],
+        "cls": 0,
+        "prefetch": 0
+      },
+      {
+        "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+        "maxInteraction": 240,
+        "slowEvents": [
+          {
+            "name": "pointerdown",
+            "start": 7955.800000011921,
+            "duration": 240,
+            "inputDelay": 3.9000000059604645,
+            "processing": 1.5,
+            "presentation": 234.59999999403954,
+            "id": 6475,
+            "target": "<path d=\"m6 6 12 12\"></path>"
+          }
+        ],
+        "longFrames": [
+          {
+            "duration": 192,
+            "scripts": [
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=G-7TB2TDXYX0&cx=c&gtm=4e6cg1",
+                "function": "",
+                "invoker": "#document.onchange",
+                "duration": 145.19999998807907,
+                "layout": 0.4
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtm.js?id=GTM-NLL6M3PL",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 7.300000011920929,
+                "layout": 0
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=GT-T5PQ3QDN&cx=c&gtm=4e6cg1",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 11.599999994039536,
+                "layout": 0
+              }
+            ]
+          }
+        ],
+        "cls": 0,
+        "prefetch": 0
+      },
+      {
+        "path": "/dholera-updates/latest-updates/ahmedabad-dholera-expressway-9-lakh-tonnes-waste",
+        "maxInteraction": 240,
+        "slowEvents": [
+          {
+            "name": "pointerup",
+            "start": 2149.5,
+            "duration": 120,
+            "inputDelay": 1.5,
+            "processing": 0.7000000178813934,
+            "presentation": 117.7999999821186,
+            "id": 1119,
+            "target": "<span class=\"\n                block\n\n                h-[2px]\n                w-[28px]\n\n                rounded-full\n\n                bg-current\n\n               "
+          },
+          {
+            "name": "click",
+            "start": 2149.5,
+            "duration": 120,
+            "inputDelay": 3.2000000178813934,
+            "processing": 52.599999994039536,
+            "presentation": 64.19999998807907,
+            "id": 1119,
+            "target": "<span class=\"\n                block\n\n                h-[2px]\n                w-[28px]\n\n                rounded-full\n\n                bg-current\n\n               "
+          },
+          {
+            "name": "pointerdown",
+            "start": 7729.9000000059605,
+            "duration": 240,
+            "inputDelay": 5,
+            "processing": 0.7000000178813934,
+            "presentation": 234.2999999821186,
+            "id": 1168,
+            "target": "<path d=\"m6 6 12 12\"></path>"
+          }
+        ],
+        "longFrames": [
+          {
+            "duration": 195.2999999821186,
+            "scripts": [
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=AW-18098009906&cx=c&gtm=4e6cg1",
+                "function": "",
+                "invoker": "#document.onchange",
+                "duration": 159.5,
+                "layout": 0.4
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtm.js?id=GTM-NLL6M3PL",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 7.5,
+                "layout": 0
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=AW-18098009906&cx=c&gtm=4e6cg1",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 5,
+                "layout": 0
+              },
+              {
+                "url": "http://127.0.0.1:3121/_next/static/chunks/4492-8e37731ad670cbed.js",
+                "function": "f",
+                "invoker": "FrameRequestCallback",
+                "duration": 5,
+                "layout": 0
+              }
+            ]
+          }
+        ],
+        "cls": 0,
+        "prefetch": 2
+      }
+    ],
+    "final": [
+      {
+        "path": "/",
+        "maxInteraction": 312,
+        "slowEvents": [
+          {
+            "name": "pointerdown",
+            "start": 3045.800000011921,
+            "duration": 112,
+            "inputDelay": 1.300000011920929,
+            "processing": 0.3999999761581421,
+            "presentation": 110.30000001192093,
+            "id": 1279,
+            "target": "<span class=\"\n                block\n\n                h-[2px]\n                w-[28px]\n\n                rounded-full\n\n                bg-current\n\n               "
+          },
+          {
+            "name": "pointerup",
+            "start": 3049.9000000059605,
+            "duration": 104,
+            "inputDelay": 0.4000000059604645,
+            "processing": 0.4000000059604645,
+            "presentation": 103.19999998807907,
+            "id": 1279,
+            "target": "<span class=\"\n                block\n\n                h-[2px]\n                w-[28px]\n\n                rounded-full\n\n                bg-current\n\n               "
+          },
+          {
+            "name": "click",
+            "start": 3049.9000000059605,
+            "duration": 104,
+            "inputDelay": 1.0999999940395355,
+            "processing": 29,
+            "presentation": 73.90000000596046,
+            "id": 1279,
+            "target": "<span class=\"\n                block\n\n                h-[2px]\n                w-[28px]\n\n                rounded-full\n\n                bg-current\n\n               "
+          },
+          {
+            "name": "pointerdown",
+            "start": 8711.5,
+            "duration": 312,
+            "inputDelay": 5.100000023841858,
+            "processing": 0.3999999761581421,
+            "presentation": 306.5,
+            "id": 1328,
+            "target": "<path d=\"m6 6 12 12\"></path>"
+          }
+        ],
+        "longFrames": [
+          {
+            "duration": 269.80000001192093,
+            "scripts": [
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=GT-T5PQ3QDN&cx=c&gtm=4e6cg1",
+                "function": "",
+                "invoker": "#document.onchange",
+                "duration": 228.19999998807907,
+                "layout": 0.2
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtm.js?id=GTM-NLL6M3PL",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 8,
+                "layout": 0
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=GT-T5PQ3QDN&cx=c&gtm=4e6cg1",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 7.4000000059604645,
+                "layout": 0.4
+              },
+              {
+                "url": "http://127.0.0.1:3122/_next/static/chunks/4bd1b696-182b6b13bdad92e3.js",
+                "function": "ci",
+                "invoker": "BODY.onclick",
+                "duration": 5.200000017881393,
+                "layout": 0
+              }
+            ]
+          }
+        ],
+        "cls": 0,
+        "prefetch": 0,
+        "captchaRequests": 0
+      },
+      {
+        "path": "/about",
+        "maxInteraction": 360,
+        "slowEvents": [
+          {
+            "name": "pointerdown",
+            "start": 7767.5999999940395,
+            "duration": 360,
+            "inputDelay": 4.800000011920929,
+            "processing": 0.29999998211860657,
+            "presentation": 354.90000000596046,
+            "id": 2519,
+            "target": "<path d=\"m6 6 12 12\"></path>"
+          }
+        ],
+        "longFrames": [
+          {
+            "duration": 329.80000001192093,
+            "scripts": [
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=AW-18098009906&cx=c&gtm=4e6cg1",
+                "function": "",
+                "invoker": "#document.onchange",
+                "duration": 271.09999999403954,
+                "layout": 0.4
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtm.js?id=GTM-NLL6M3PL",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 12.400000005960464,
+                "layout": 0
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=AW-18098009906&cx=c&gtm=4e6cg1",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 15,
+                "layout": 0
+              }
+            ]
+          }
+        ],
+        "cls": 0,
+        "prefetch": 2,
+        "captchaRequests": 0
+      },
+      {
+        "path": "/dholera-updates/blogs",
+        "maxInteraction": 256,
+        "slowEvents": [
+          {
+            "name": "pointerup",
+            "start": 4412.200000017881,
+            "duration": 160,
+            "inputDelay": 1.5999999940395355,
+            "processing": 0.5999999940395355,
+            "presentation": 157.80000001192093,
+            "id": 186,
+            "target": "<span class=\"\n              absolute\n              left-0\n\n              h-[2px]\n              w-[28px]\n\n              rounded-full\n\n              bg-current\n\n "
+          },
+          {
+            "name": "click",
+            "start": 4412.200000017881,
+            "duration": 160,
+            "inputDelay": 3.2999999821186066,
+            "processing": 106,
+            "presentation": 50.70000001788139,
+            "id": 186,
+            "target": "<span class=\"\n              absolute\n              left-0\n\n              h-[2px]\n              w-[28px]\n\n              rounded-full\n\n              bg-current\n\n "
+          },
+          {
+            "name": "pointerdown",
+            "start": 8364.40000000596,
+            "duration": 256,
+            "inputDelay": 6,
+            "processing": 0.5,
+            "presentation": 249.5,
+            "id": 228,
+            "target": "<path d=\"m6 6 12 12\"></path>"
+          }
+        ],
+        "longFrames": [
+          {
+            "duration": 229.2000000178814,
+            "scripts": [
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=GT-T5PQ3QDN&cx=c&gtm=4e6cg1h1",
+                "function": "",
+                "invoker": "#document.onchange",
+                "duration": 190.10000002384186,
+                "layout": 0.4
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtm.js?id=GTM-NLL6M3PL",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 8.400000005960464,
+                "layout": 0
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=GT-T5PQ3QDN&cx=c&gtm=4e6cg1h1",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 7.199999988079071,
+                "layout": 0.6
+              }
+            ]
+          }
+        ],
+        "cls": 0,
+        "prefetch": 0,
+        "captchaRequests": 0
+      },
+      {
+        "path": "/dholera-updates/blogs/2026-game-changer-residential-plots-dholera",
+        "maxInteraction": 280,
+        "slowEvents": [
+          {
+            "name": "pointerdown",
+            "start": 8216.09999999404,
+            "duration": 280,
+            "inputDelay": 5.5,
+            "processing": 0.4000000059604645,
+            "presentation": 274.09999999403954,
+            "id": 2044,
+            "target": "<path d=\"m6 6 12 12\"></path>"
+          }
+        ],
+        "longFrames": [
+          {
+            "duration": 243,
+            "scripts": [
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=GT-T5PQ3QDN&cx=c&gtm=4e6ch0h2",
+                "function": "",
+                "invoker": "#document.onchange",
+                "duration": 202,
+                "layout": 0.2
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtm.js?id=GTM-NLL6M3PL",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 5.9000000059604645,
+                "layout": 0
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=GT-T5PQ3QDN&cx=c&gtm=4e6ch0h2",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 10.099999994039536,
+                "layout": 0.4
+              }
+            ]
+          }
+        ],
+        "cls": 0,
+        "prefetch": 0,
+        "captchaRequests": 0
+      },
+      {
+        "path": "/dholera-updates/latest-updates/ahmedabad-dholera-expressway-9-lakh-tonnes-waste",
+        "maxInteraction": 256,
+        "slowEvents": [
+          {
+            "name": "pointerdown",
+            "start": 7548.600000023842,
+            "duration": 256,
+            "inputDelay": 5.299999982118607,
+            "processing": 0.4000000059604645,
+            "presentation": 250.30000001192093,
+            "id": 6685,
+            "target": "<path d=\"m6 6 12 12\"></path>"
+          }
+        ],
+        "longFrames": [
+          {
+            "duration": 209.40000000596046,
+            "scripts": [
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=G-7TB2TDXYX0&cx=c&gtm=4e6cg1h1",
+                "function": "",
+                "invoker": "#document.onchange",
+                "duration": 166.5,
+                "layout": 0.4
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtm.js?id=GTM-NLL6M3PL",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 6.699999988079071,
+                "layout": 0
+              },
+              {
+                "url": "https://www.googletagmanager.com/gtag/js?id=AW-18098009906&cx=c&gtm=4e6cg1h1",
+                "function": "",
+                "invoker": "#document.onclick",
+                "duration": 9.5,
+                "layout": 0
+              }
+            ]
+          }
+        ],
+        "cls": 0,
+        "prefetch": 2,
+        "captchaRequests": 0
+      }
+    ]
+  },
+  "lighthouse": {
+    "live": [
+      {
+        "url": "https://www.dholeratimes.com/",
+        "time": "2026-12-26T06:29:56.304Z",
+        "performanceScore": 0.63,
+        "metrics": {
+          "largest-contentful-paint": 6110.5879,
+          "cumulative-layout-shift": 0,
+          "total-blocking-time": 530.5,
+          "first-contentful-paint": 2052.3098,
+          "total-byte-weight": 1727803
+        }
+      },
+      {
+        "url": "https://www.dholeratimes.com/dholera-updates/blogs",
+        "time": "2026-12-26T06:30:07.441Z",
+        "performanceScore": 0.86,
+        "metrics": {
+          "largest-contentful-paint": 2686.8455000000004,
+          "cumulative-layout-shift": 0,
+          "total-blocking-time": 404,
+          "first-contentful-paint": 1647.1930000000002,
+          "total-byte-weight": 1851917
+        }
+      }
+    ],
+    "baseline": [
+      {
+        "url": "http://127.0.0.1:3120/",
+        "time": "2026-12-26T06:32:11.745Z",
+        "performanceScore": 0.8,
+        "metrics": {
+          "largest-contentful-paint": 3549.5787,
+          "cumulative-layout-shift": 0,
+          "total-blocking-time": 384.5,
+          "first-contentful-paint": 1974.5787,
+          "total-byte-weight": 1421434
+        }
+      },
+      {
+        "url": "http://127.0.0.1:3120/dholera-updates/blogs",
+        "time": "2026-12-26T06:32:25.547Z",
+        "performanceScore": 0.62,
+        "metrics": {
+          "largest-contentful-paint": 3642.45835,
+          "cumulative-layout-shift": 0,
+          "total-blocking-time": 1553.999999999999,
+          "first-contentful-paint": 2136.1677,
+          "total-byte-weight": 1544010
+        }
+      }
+    ],
+    "final": [
+      {
+        "url": "http://127.0.0.1:3122/",
+        "time": "2026-12-26T06:43:22.515Z",
+        "performanceScore": 0.78,
+        "metrics": {
+          "largest-contentful-paint": 3397.72215,
+          "cumulative-layout-shift": 0,
+          "total-blocking-time": 483,
+          "first-contentful-paint": 1972.7221499999998,
+          "total-byte-weight": 1394872
+        }
+      },
+      {
+        "url": "http://127.0.0.1:3122/dholera-updates/blogs",
+        "time": "2026-12-26T06:43:33.658Z",
+        "performanceScore": 0.81,
+        "metrics": {
+          "largest-contentful-paint": 3123.9272499999997,
+          "cumulative-layout-shift": 0,
+          "total-blocking-time": 430,
+          "first-contentful-paint": 2125.4391,
+          "total-byte-weight": 1513904
+        }
+      }
+    ]
+  }
+}

@@ -75,7 +75,7 @@ export default function PopupForm({ initiallyOpen = false }) {
   ============================================================ */
 
   const submittingRef = useRef(false);
-  const { recaptchaRef, loadRecaptcha, verifyRecaptcha, resetRecaptcha } =
+  const { recaptchaRef, verifyRecaptcha, resetRecaptcha } =
     useRecaptcha(showFormPopup);
 
   /*
@@ -309,14 +309,6 @@ export default function PopupForm({ initiallyOpen = false }) {
   }, [
     pathname,
   ]);
-
-  /* ============================================================
-     LOAD RECAPTCHA
-  ============================================================ */
-
-  useEffect(() => {
-    if (showFormPopup) loadRecaptcha().catch(() => {});
-  }, [showFormPopup, loadRecaptcha]);
 
   /* ============================================================
      CLOSE POPUP

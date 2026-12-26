@@ -753,6 +753,7 @@ export default function ExploreDholera() {
                       "
                     >
                       {button}
+                      <span className="sr-only"> about {title}</span>
                     </Link>
                   </div>
                 </article>

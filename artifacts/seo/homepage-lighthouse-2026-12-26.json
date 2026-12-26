@@ -1,0 +1,388 @@
+{
+  "date": "2026-12-26",
+  "scope": "Homepage Lighthouse SEO category on production builds, using normal tracking and content.",
+  "change": {
+    "file": "src/app/(main)/components/home2/ExploreDholera.jsx",
+    "description": "Add screen-reader text about the destination topic to each of four generic Read More links, preserving visible labels, URLs, styling and prefetch behavior."
+  },
+  "before": [
+    {
+      "label": "before",
+      "device": "mobile",
+      "time": "2026-12-26T07:28:39.049Z",
+      "lighthouseVersion": "13.5.0",
+      "url": "http://127.0.0.1:3125/",
+      "seoScore": 92,
+      "failed": [
+        {
+          "id": "link-text",
+          "title": "Links do not have descriptive text",
+          "score": 0,
+          "details": {
+            "type": "table",
+            "headings": [
+              {
+                "key": "href",
+                "valueType": "url",
+                "label": "Link destination"
+              },
+              {
+                "key": "text",
+                "valueType": "text",
+                "label": "Link Text"
+              }
+            ],
+            "items": [
+              {
+                "href": "http://127.0.0.1:3125/dholera-sir",
+                "text": "Read More",
+                "textLang": "en"
+              },
+              {
+                "href": "http://127.0.0.1:3125/dholera-updates/blogs/the-top-10-companies-invested-in-dholera-smart-city",
+                "text": "Read More",
+                "textLang": "en"
+              },
+              {
+                "href": "http://127.0.0.1:3125/dholera-updates/blogs/dholera-real-estate-market-outlook",
+                "text": "Read More",
+                "textLang": "en"
+              },
+              {
+                "href": "http://127.0.0.1:3125/nri-investment-guide-dholera",
+                "text": "Read More",
+                "textLang": "en"
+              }
+            ]
+          }
+        }
+      ],
+      "linkText": {
+        "id": "link-text",
+        "title": "Links do not have descriptive text",
+        "description": "Descriptive link text helps search engines understand your content. [Learn how to make links more accessible](https://developer.chrome.com/docs/lighthouse/seo/link-text/).",
+        "score": 0,
+        "scoreDisplayMode": "binary",
+        "displayValue": "4 links found",
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "key": "href",
+              "valueType": "url",
+              "label": "Link destination"
+            },
+            {
+              "key": "text",
+              "valueType": "text",
+              "label": "Link Text"
+            }
+          ],
+          "items": [
+            {
+              "href": "http://127.0.0.1:3125/dholera-sir",
+              "text": "Read More",
+              "textLang": "en"
+            },
+            {
+              "href": "http://127.0.0.1:3125/dholera-updates/blogs/the-top-10-companies-invested-in-dholera-smart-city",
+              "text": "Read More",
+              "textLang": "en"
+            },
+            {
+              "href": "http://127.0.0.1:3125/dholera-updates/blogs/dholera-real-estate-market-outlook",
+              "text": "Read More",
+              "textLang": "en"
+            },
+            {
+              "href": "http://127.0.0.1:3125/nri-investment-guide-dholera",
+              "text": "Read More",
+              "textLang": "en"
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "id": "is-crawlable",
+          "weight": 4.043478260869565,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "document-title",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "meta-description",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "http-status-code",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "link-text",
+          "weight": 1,
+          "score": 0,
+          "mode": "binary"
+        },
+        {
+          "id": "crawlable-anchors",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "robots-txt",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "image-alt",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "hreflang",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "canonical",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "structured-data",
+          "weight": 0,
+          "score": null,
+          "mode": "manual"
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "after": [
+    {
+      "label": "after",
+      "device": "mobile",
+      "time": "2026-12-26T07:31:31.158Z",
+      "lighthouseVersion": "13.5.0",
+      "url": "http://127.0.0.1:3126/",
+      "seoScore": 100,
+      "failed": [],
+      "linkText": {
+        "id": "link-text",
+        "title": "Links have descriptive text",
+        "description": "Descriptive link text helps search engines understand your content. [Learn how to make links more accessible](https://developer.chrome.com/docs/lighthouse/seo/link-text/).",
+        "score": 1,
+        "scoreDisplayMode": "binary",
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "key": "href",
+              "valueType": "url",
+              "label": "Link destination"
+            },
+            {
+              "key": "text",
+              "valueType": "text",
+              "label": "Link Text"
+            }
+          ],
+          "items": []
+        }
+      },
+      "checks": [
+        {
+          "id": "is-crawlable",
+          "weight": 4.043478260869565,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "document-title",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "meta-description",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "http-status-code",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "link-text",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "crawlable-anchors",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "robots-txt",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "image-alt",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "hreflang",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "canonical",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "structured-data",
+          "weight": 0,
+          "score": null,
+          "mode": "manual"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "label": "after",
+      "device": "desktop",
+      "time": "2026-12-26T07:31:39.950Z",
+      "lighthouseVersion": "13.5.0",
+      "url": "http://127.0.0.1:3126/",
+      "seoScore": 100,
+      "failed": [],
+      "linkText": {
+        "id": "link-text",
+        "title": "Links have descriptive text",
+        "description": "Descriptive link text helps search engines understand your content. [Learn how to make links more accessible](https://developer.chrome.com/docs/lighthouse/seo/link-text/).",
+        "score": 1,
+        "scoreDisplayMode": "binary",
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "key": "href",
+              "valueType": "url",
+              "label": "Link destination"
+            },
+            {
+              "key": "text",
+              "valueType": "text",
+              "label": "Link Text"
+            }
+          ],
+          "items": []
+        }
+      },
+      "checks": [
+        {
+          "id": "is-crawlable",
+          "weight": 4.043478260869565,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "document-title",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "meta-description",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "http-status-code",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "link-text",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "crawlable-anchors",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "robots-txt",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "image-alt",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "hreflang",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "canonical",
+          "weight": 1,
+          "score": 1,
+          "mode": "binary"
+        },
+        {
+          "id": "structured-data",
+          "weight": 0,
+          "score": null,
+          "mode": "manual"
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "validation": {
+    "productionBuild": "passed",
+    "nodeTests": {
+      "passed": 154,
+      "failed": 0
+    },
+    "deployed": false
+  }
+}

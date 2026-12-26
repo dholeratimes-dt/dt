@@ -72,7 +72,7 @@ export default function SidebarWithForm({
     useState("");
 
   const submittingRef = useRef(false);
-  const { recaptchaRef, loadRecaptcha, verifyRecaptcha, resetRecaptcha } =
+  const { recaptchaRef, verifyRecaptcha, resetRecaptcha } =
     useRecaptcha();
 
   /* ============================================================
@@ -168,8 +168,6 @@ export default function SidebarWithForm({
   ============================================================ */
 
   useEffect(() => {
-    loadRecaptcha().catch(() => {});
-
     if (
       typeof window !== "undefined"
     ) {
@@ -191,7 +189,7 @@ export default function SidebarWithForm({
         ),
       );
     }
-  }, [loadRecaptcha]);
+  }, []);
 
   /* ============================================================
      INPUT

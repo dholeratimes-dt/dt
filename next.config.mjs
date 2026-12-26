@@ -11,11 +11,8 @@ const nextConfig = {
   // Middleware resolves the final path, host and protocol together. Next's
   // automatic slash redirect would otherwise run before that resolution.
   skipTrailingSlashRedirect: true,
-  // Deliver the Tailwind styles with the first HTML response, avoiding a
-  // render-blocking stylesheet round trip on slow mobile connections.
-  experimental: {
-    inlineCss: true,
-  },
+  // Use Next's shared, hashed stylesheets so CSS is cached across pages.
+  // Inlining the full Tailwind bundle also duplicates it in the RSC payload.
   // Keep titles, descriptions and canonical links in the initial <head> for
   // HTML validators and crawlers that do not execute streamed metadata scripts.
   htmlLimitedBots: /.*/,
